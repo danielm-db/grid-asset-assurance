@@ -1,131 +1,97 @@
-# LGC Storm Readiness app smoke test  2026-12-15T18:36:21Z
-## GET /api/health
-{"ok":true,"time":"2026-12-15T18:36:22.548830+00:00"}
-## GET /api/scenarios
-[{"id":"LIVE","label":"Live forecast","kind":"live"},{"id":"REPLAY_2013-12-22","label":"Toronto ice storm (2013-12-22)","kind":"past"},{"id":"REPLAY_2022-05-21","label":"Derecho (ON/QC) (2022-05-21)","kind":"past"},{"id":"REPLAY_2023-04-05","label":"Québec ice storm (2023-04-05)","kind":"past"},{"id":"REPLAY_2023-06-03","label":"Québec wildfires (peak hotspot day near assets) (2023-06-03)","kind":"past"},{"id":"REPLAY_2025-03-30","label":"Ontario ice storm (Orillia/Peterborough) (2025-03-30)","kind":"past"},{"id":"REPLAY_2025-03-31","label":"Ontario ice storm day 2 (2025-03-31)","kind":"past"}]
-## GET /api/overview?scenario=LIVE (event + outside-crew decision)
-{
- "as_of": "2026-12-15T13:00:00-05:00",
- "event": {
-  "hazard": "Freezing rain",
-  "hazards": {
-   "Freezing rain": 41
-  },
-  "onset": "2026-12-15T14:00:00-05:00",
-  "peak": "2026-12-16T09:00:00-05:00",
-  "end": "2026-12-16T13:00:00-05:00",
-  "assets_at_risk": 41,
-  "very_high": 5,
-  "high": 36,
-  "watch": 66,
-  "customers_on_at_risk_feeders": 38068,
-  "customers_expected_out": 10027
- },
- "outside_crews": {
-  "state": "too_late",
-  "line_crews_needed_24h": 7,
-  "line_crews_available": 4,
-  "shortfall": 3,
-  "surplus_at_affected_depots": 0,
-  "depot_gaps": [
-   {
-    "depot_id": "DEP-19",
-    "town": "La Malbaie",
-    "short": 3
-   }
-  ],
-  "spare_at_unaffected_depots": [
-   {
-    "depot_id": "DEP-01",
-    "town": "Toronto",
-    "line_crews": 6
-   },
-   {
-    "depot_id": "DEP-02",
-    "town": "Montréal",
-    "line_crews": 3
-   },
-   {
-    "depot_id": "DEP-03",
-    "town": "Gatineau",
-    "line_crews": 2
-   },
-   {
-    "depot_id": "DEP-05",
-    "town": "Lake of Two Rivers",
-    "line_crews": 2
-   },
-   {
-    "depot_id": "DEP-06",
-    "town": "Saint-Michel-des-Saints",
-    "line_crews": 2
-   }
-  ],
-  "spare_total": 73,
-  "decide_by": "2026-12-13T14:00:00-05:00",
-  "arrival_if_requested_now": "2026-12-17T13:00:00-05:00",
-  "arrives_before_onset": false,
-  "lead_time_h": 48,
-  "planning_rate": 1.5
- }
-}
-depots: [('DEP-19', 'La Malbaie', 5, 2, 3), ('DEP-04', 'Québec', 2, 2, 0)]
-## GET /api/assets?scenario=REPLAY_2023-04-05 (top 5 by expected customer outage hours)
-assets returned: 521
-LGC-DS-0019 Toronto substation high 0.125 None 0.5 87664
-LGC-FD-0140-07 Mascouche feeder 7 very_high 0.821 2023-04-05T08:00:00-04:00 1.0 12577
-LGC-FD-0149-03 Rosemère feeder 3 very_high 0.937 2023-04-05T08:00:00-04:00 1.0 7244
-LGC-FD-0167-02 Saint-Timothée feeder 2 very_high 0.738 2023-04-05T08:00:00-04:00 0.6 7108
-LGC-FD-0065-01 Morrisburg feeder 1 very_high 0.678 2023-04-05T09:00:00-04:00 0.9 7130
-## POST /api/workorders  (create INSPECT for LGC-FD-0065-01)
-{"created":["WO-90541683"],"skipped_existing":[]}
-## POST again (duplicate guard: must skip)
-{"created":[],"skipped_existing":["LGC-FD-0065-01"]}
-## POST /api/workorders/WO-90541683/status -> ASSIGNED (crew DEP-12-L01)
-{"ok":true}
-## POST backward transition ASSIGNED -> APPROVED (must be rejected: 409)
-{"detail":"cannot move from ASSIGNED to APPROVED"}HTTP 409
-## POST -> COMPLETED
-{"ok":true}
-## GET /api/asset (work order history read back from Lakebase)
-Morrisburg feeder 1 very_high 0.678 onset 2023-04-05T09:00:00-04:00 drive_h 0.9
-[
- {
-  "id": "WO-90541683",
-  "action": "Inspect",
-  "status": "COMPLETED",
-  "crew": "DEP-12-L01",
-  "created_at": "2026-12-15T13:36:26.525062-05:00",
-  "assigned_at": "2026-12-15T13:36:29.459770-05:00",
-  "completed_at": "2026-12-15T13:36:30.821188-05:00",
-  "created_by": "builder@example.com"
- }
-]
-## GET /api/workorders summary (REPLAY_2023-04-05)
-{'open': 85, 'assigned': 2, 'completed': 1, 'median_create_to_assign_h': 0.11}
-## GET /api/briefs?scenario=LIVE (first brief)
-6 briefs
-Baie-Saint-Paul area
-### Situation
-Freezing rain (ICE) is expected from Wed 16 Dec 09:00 ET to 13:00 ET at the latest, with 4,334 customers on high-risk or critical feeders; asset files show a 14:00 onset, so plan to the earlier 09:00.
+# LGC Storm Readiness: end-to-end app test  2026-12-15T21:27:41Z   scenario=REPLAY_2025-03-30 (training)
 
-### Actions
-1. DEP-19 (La Malbaie): stage line crew 1 of 2 for Dufour F02 (2,231 customers) and F03 (480 customers) by Wed 07:00 ET, 2 h before onset.
-2. DEP-19: send the inspection crew (1) to patrol Dufour F01 and Baie-Saint-Paul F01 and F03 by Tue 20:00 ET.
-3. DEP-19: assign line crew 2 of 2 to line segs 00233 and 00283 (10,853 customers each) by Wed 07:00 ET.
-4. DEP-19: hold the vegetation crew (1) for Dufour F02 and F03 by Wed 07:00 ET.
-5. DEP-04 (Québec): stage 2 line crews for line seg 00186 (936 customers, 1.8 h travel) by Wed 06:30 ET.
+## 1. Readiness before any action
+{'assets_at_risk': 430, 'coverage_pct': 11.1, 'planned_pct': 0.0, 'customers_ready': 60127, 'est_outage_hours_avoided': 92186, 'est_cost_avoided_cad': 387181, 'crews_staged_before_onset': 6, 'crews_needed': 165}
 
-### Outside crews
-No request. The deadline (Mon 14 Dec 09:00 ET) passed 28 h ago, so move the DEP-04 vegetation and inspection crews to DEP-19 instead.
+## 2. Assistant: one request -> one proposal to create orders AND assign crews (nothing written yet)
+USER: Position crews now at the 6 feeders with the most customers at risk that have no work order yet
+TOOLS: Found 6 assets -> Read the situation -> Prepared work orders and crews for your confirmation
+ASSISTANT: I've proposed position-crew work orders for the 6 feeders with the most customers and no open work order. They're awaiting your confirmation (proposal P-F8D18309). Nothing is created or assigned yet.
 
-### Watch
-- Dufour F03 serves 1 critical facility.
-- Overdue trims (over 1,095 days): Dufour F02 (1,964), Baie-Saint-Paul F03 (1,630), Dufour F01 (1,455), seg 00233 (1,378), Dufour F03 (1,153).
-## POST /api/ask (Genie)
-You want to see which depots currently have fewer line crews than the number of critical or high-risk assets they need to cover in the live forecast scenario.
-['depot_id', 'town', 'line_crews', 'critical_high_assets', 'shortfall']
-['DEP-19', 'La Malbaie', '2', '29', '27']
-['DEP-04', 'Québec', '2', '12', '10']
-## GET /api/model
-[{"event":"Toronto ice storm","event_date":"2013-12-22","assets_failed":"77","model_top10pct_recall":"0.506","baseline_top10pct_recall":"0.13","model_top10pct_customer_hours_share":"0.593"},{"event":"Derecho (ON/QC)","event_date":"2022-05-21","assets_failed":"114","model_top10pct_recall":"0.632","baseline_top10pct_recall":"0.114","model_top10pct_customer_hours_share":"0.736"},{"event":"Québec ice storm","event_date":"2023-04-05","assets_failed":"131","model_top10pct_recall":"0.443","baseline_top10pct_recall":"0.122","model_top10pct_customer_hours_share":"0.422"},{"event":"Québec wildfires (peak hotspot day near assets)","event_date":"2023-06-03","assets_failed":"10","model_top10pct_recall":"0.8","baseline_top10pct_recall":"0.2","model_top10pct_customer_hours_share":"0.879"},{"event":"Ontario ice storm (Orillia/Peterborough)","event_date":"2025-03-30","assets_failed":"161","model_top10pct_recall":"0.472","baseline_top10pct_recall":"0.143","model_top10pct_customer_hours_share":"0.517"},{"event":"Ontario ice storm day 2","event_date":"2025-03-31","assets_failed":"20","model_top10pct_recall":"0.8","baseline_top10pct_recall":"0.2","model_top10pct_customer_hours_share":"0.67"}]
+| Feeder | Depot | Customers | Outage chance | Hazard onset | Crew (drive) |
+|---|---|---|---|---|---|
+| Deep River feeder 2 | DEP-15 | 7,237 | 91% | Mar 30, 07:00 | DEP-15-L01 (0.8 h) |
+| Morrisburg feeder 1 | DEP-12 | 7,130 | 98% | Mar 30, 02:00 | DEP-12-L01 (0.9 h) |
+| Saint-Timothée feeder 2 | DEP-16 | 7,108 | 96% | Mar 30, 08:00 | DEP-16-L01 (0.6 h) |
+| Winchester feeder 1 | DEP-12 | 7,098 | 91% | Mar 30, 02:00 | DEP-12-L02 (0.6 h) |
+| Vanier (Québec) feeder 1 | DEP-04 | 6,279 | 18% | Mar 30, 17:00 | DEP-04-L02 (0.8 h) |
+| Sainte-Sophie feeder 1 | DEP-02 | 5,789 | 94% | Mar 30, 08:00 | DEP-16-L02 (1.9 h) |
+
+**Impact:** The orders cover **40,641 customers** and **250,078 expected custom
+PROPOSAL: P-F8D18309 CREATE_WORK_ORDERS 6 items
+IMPACT: {"assets": 6, "customers": 40641, "expected_customer_hours": 250078, "customer_hours_protected": 75023, "cost_avoided_cad": 315098, "effectiveness_assumed": 0.3, "crew_type": "LINE", "capacity": [{"depot_id": "DEP-02", "town": "Montr\u00e9al", "orders": 1, "free_line_crews": 0, "short": 1}, {"depot_id": "DEP-04", "town": "Qu\u00e9bec", "orders": 1, "free_line_crews": 1, "short": 0}, {"depot_id": "DEP-12", "town": "Winchester", "orders": 2, "free_line_crews": 2, "short": 0}, {"depot_id": "DEP-15", "town": "Deep River", "orders": 1, "free_line_crews": 2, "short": 0}, {"depot_id": "DEP-16", "town": "Saint-Timoth\u00e9e", "orders": 1, "free_line_crews": 2, "short": 0}], "cannot_reach_before_onse
+
+## 3. Work orders before confirm (must be unchanged)
+open orders: 6
+
+## 4. User confirms proposal P-F8D18309
+created: 6 assigned: 6 skipped: 0
+CREW COVERAGE %: 11.1 -> 20.1 | customers readied: 60127 -> 100768 | customer-hours avoided (est): 92186 -> 167209 | value C$ 387181 -> 702278
+## 4b. Confirming the same proposal twice is rejected
+{"detail":"proposal is confirmed"} HTTP 409
+
+## 5. Two-step variant: create vegetation orders without crews, then ask the assistant to assign crews
+TOOLS: Found 10 assets -> Prepared work orders for your confirmation
+PROPOSAL: P-D76E9EED CREATE_WORK_ORDERS 3 items; crews planned: None
+created: 3 assigned: 0
+USER: Assign crews to the approved work orders, borrowing from the nearest depot if one is short
+TOOLS: Prepared crew assignments for your confirmation -> Checked crew availability -> Read the situation
+ASSISTANT: I've proposed crew assignments for the 3 approved work orders (proposal P-1567C0A3). They're awaiting your confirmation, and nothing is assigned yet.
+
+| Work order | Asset | Crew | Drive | Hazard onset |
+|---|---|---|---|---|
+| WO-1354BF30 | Quinte West feeder 2 | DEP-18-V01 (DEP-18) | 0.6 h | Mar 29, 08:00 |
+| WO-3625350C | Delson feeder 3 | DEP-02-V01 (DEP-02) | 1.0 h | Mar 30, 08:00 |
+| WO-F0CE6A12 | Bernières feeder 1 | DEP-04-V01 (DEP-04) | 1.1 h | Mar 30, 17:00 |
+
+- **No borrowing needed.** Each depot had a free crew of the right type, so **0** crews come from other depots and **0** orde
+PROPOSAL: P-1567C0A3 ASSIGN_CREWS
+IMPACT: {"assignments": 3, "unassigned_no_free_crew": [], "borrowed_from_other_depots": 0, "arrive_before_onset": 3, "customer_hours_protected": 5437, "cost_avoided_cad": 22835}
+assigned: 3 skipped: 0
+READINESS %: 20.1 -> 20.7 | customers readied: 100768 -> 113890 | outage hours avoided (est): 167209 -> 172646 | C$ 702278 -> 725113 | crews staged: 12 / 165
+
+## 6. Guard rails
+skip a step ASSIGNED -> COMPLETED (expect 409):
+{"detail":"cannot move from ASSIGNED to COMPLETED; next step is IN_PROGRESS"} HTTP 409
+cancel without a reason (expect 400):
+{"detail":"a reason is required to cancel"} HTTP 400
+assign a crew that is already busy (DEP-02-V01) (expect 409):
+{"detail":"DEP-02-V01 is already on another open order"} HTTP 409
+low-risk / unknown asset in a proposal is dropped (expect 409 No eligible assets):
+{"detail":"No eligible assets"} HTTP 409
+cancel with a reason (expect 200):
+{"ok":true,"readiness":{"scenario":"REPLAY_2025-03-30","assets_at_risk":430,"exposure_total_customer_hours":2779347,"customers_at_risk":427515,"planning_factors":{"PRE_STAGE_CREW":0.3,"VEGETATION_CLEAR":0.3,"PROTECT_ASSET":0.25,"PATROL":0.1,"INSPECT":0.1,"MUTUAL_AID_REQUEST":0.0},"voll_cad_per_kwh":4.2,"crews_needed":165,"coverage_pct":20.7,"planned_pct":0.0,"assets_ready":15,"assets_planned":0,"customers_ready":113890,"exposure_addressed_customer_hours":575487,"est_outage_hours_avoided":172646,"est_cost_avoided_cad":725113,"crews_staged_before_onset":12,"margin_h_median":82.8,"margin_h_min":59.4,"late_assignments":0,"assign_h_median":null,"assign_h_p90":null,"training":true,"unassigned_open":0,"oldest_unassigned_h":null,"orders_open":15}} HTTP 200
+
+## 7. Assistant answers an analytical question through Genie
+TOOLS: Asked Genie
+ASSISTANT: The risk list beat the condition-only ranking on all **6** past storms. The comparison uses the top 10% of assets on each list.
+
+| Storm | Failed assets | Recall (risk list vs condition-only) | Outage hours captured (risk list vs condition-only) |
+|---|---|---|---|
+| 2013-12-22 Toronto ice storm | 77 | **50.6%** vs 13.0% (+37.6 pts) | **59.3%** vs 10.8% (+48.5 pts) |
+| 2022-05-21 Derecho (ON/QC) | 114 | **63.2%** vs 11.4% (+51.8 pts) | **73.6%** vs 12.3% (+61.3 pts) |
+| 2023-04-05 Québec ice storm | 131 | **44.3%** vs 12.2% (+32.1 pts) | **42.2%** vs 5.7% (+36.5 pts) |
+| 2023-06-03 Québec wildfires | 10 | **80.0%** vs 20.0% (+60.0 pts) | **87.9%** vs 17.5% (+70.4 pts) |
+| 2025-03-30 Ontario ice storm (Orillia/Peterborough) | 161 | **47.2%** vs 14.3% (+32.9 pts) | **51.7%** vs 11.9% (+39.8 pts) |
+| 2025-03-31 Ontario ice storm, day 2 | 20 | **80.0%** vs 20.0% (+60.0 pts) | **67.0%** vs 10
+
+## 8. Audit trail: proposals and work-order events
+WO-2DB9A6F2 CANCELLED None app:training P-877C6FBC builder@example.com
+WO-3625350C ASSIGNED DEP-02-V01 assistant:training P-D76E9EED builder@example.com
+WO-1354BF30 ASSIGNED DEP-18-V01 assistant:training P-D76E9EED builder@example.com
+WO-F0CE6A12 ASSIGNED DEP-04-V01 assistant:training P-D76E9EED builder@example.com
+WO-2C1E2E17 ASSIGNED DEP-16-L02 assistant:training P-F8D18309 builder@example.com
+WO-3764E705 ASSIGNED DEP-04-L02 assistant:training P-F8D18309 builder@example.com
+WO-C9CDBA01 ASSIGNED DEP-12-L02 assistant:training P-F8D18309 builder@example.com
+WO-3DD62BBD ASSIGNED DEP-16-L01 assistant:training P-F8D18309 builder@example.com
+WO-D55BF3C5 ASSIGNED DEP-12-L01 assistant:training P-F8D18309 builder@example.com
+WO-F0D03F11 ASSIGNED DEP-15-L01 assistant:training P-F8D18309 builder@example.com
+WO-B36AD812 CANCELLED None app:training P-F161FBC1 builder@example.com
+WO-2E25EEB5 ASSIGNED DEP-02-L03 assistant:training P-70287CE8 builder@example.com
+
+## 9. Handover export (first lines)
+work_order,asset,depot,action,status,crew,hazard_starts,created,assigned,created_by,source,notes
+"WO-3625350C","Delson feeder 3","DEP-02","Clear vegetation","ASSIGNED","DEP-02-V01","2025-03-30T08:00:00-04:00","2026-12-15T16:28:05.908759-05:00","2026-12-15T16:28:15.334713-05:00","builder@example.com","assistant:training","Overdue trim, high tier, no open work order; top 3 by customers. Crews not assigned."
+"WO-1354BF30","Quinte West feeder 2","DEP-18","Clear vegetation","ASSIGNED","DEP-18-V01","2025-03-29T08:00:00-04:00","2026-12-15T16:28:05.776921-05:00","2026-12-15T16:28:15.469711-05:00","builder@example.com","assistant:training","Overdue trim, high tier, no open work order; top 3 by customers. Crews not assigned."
+"WO-F0CE6A12","Bernières feeder 1","DEP-04","Clear vegetation","ASSIGNED","DEP-04-V01","2025-03-30T17:00:00-04:00","2026-12-15T16:28:05.621619-05:00","2026-12-15T16:28:15.178489-05:00","builder@example.com","assistant:training","Overdue trim, high tier, no open work order; top 3 by customers. Crews not assigned."
+"WO-2C1E2E17","Sainte-Sophie (La Rivière-du-Nord) feeder 1","DEP-02","Position crew","ASSIGNED","DEP-16-L02","2025-03-30T08:00:00-04:00","2026-12-15T16:27:56.391119-05:00","2026-12-15T16:27:56.482471-05:00","builder@example.com","assistant:training","Top 6 feeders by customers at risk with no open work order"

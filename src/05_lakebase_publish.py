@@ -110,6 +110,37 @@ CREATE TABLE IF NOT EXISTS ops.work_orders (
   notes           TEXT
 );
 CREATE INDEX IF NOT EXISTS wo_scenario_status ON ops.work_orders (scenario, status);
+ALTER TABLE ops.work_orders ADD COLUMN IF NOT EXISTS source TEXT DEFAULT 'manual';
+ALTER TABLE ops.work_orders ADD COLUMN IF NOT EXISTS proposal_id TEXT;
+CREATE TABLE IF NOT EXISTS ops.ai_proposals (
+  proposal_id   TEXT PRIMARY KEY,
+  scenario      TEXT NOT NULL,
+  kind          TEXT NOT NULL CHECK (kind IN ('CREATE_WORK_ORDERS','ASSIGN_CREWS')),
+  requested_by  TEXT NOT NULL,
+  prompt        TEXT,
+  payload       JSONB NOT NULL,
+  impact        JSONB,
+  status        TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','CONFIRMED','DISCARDED','EXPIRED')),
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  decided_at    TIMESTAMPTZ,
+  decided_by    TEXT,
+  result        JSONB
+);
+CREATE UNIQUE INDEX IF NOT EXISTS wo_one_open_order_per_crew ON ops.work_orders (scenario, crew_id)
+  WHERE crew_id IS NOT NULL AND status IN ('ASSIGNED','IN_PROGRESS');
+CREATE OR REPLACE FUNCTION ops.reset_training(p_scenario TEXT) RETURNS INTEGER
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = ops, pg_temp AS $$
+DECLARE n INTEGER;
+BEGIN
+  IF p_scenario = 'LIVE' OR p_scenario NOT LIKE 'REPLAY_%' THEN
+    RAISE EXCEPTION 'only training (replay) scenarios can be reset';
+  END IF;
+  DELETE FROM ops.work_order_events e USING ops.work_orders w WHERE e.work_order_id = w.work_order_id AND w.scenario = p_scenario;
+  DELETE FROM ops.work_orders WHERE scenario = p_scenario;
+  GET DIAGNOSTICS n = ROW_COUNT;
+  UPDATE ops.ai_proposals SET status = 'EXPIRED', decided_at = now() WHERE scenario = p_scenario AND status = 'PENDING';
+  RETURN n;
+END $$;
 CREATE TABLE IF NOT EXISTS ops.work_order_events (
   event_id      BIGSERIAL PRIMARY KEY,
   work_order_id TEXT REFERENCES ops.work_orders(work_order_id),
@@ -125,29 +156,16 @@ print("ops schema ready")
 
 # COMMAND ----------
 
-# MAGIC %md ### Seed: the risk engine proposes work orders for the top CRITICAL/HIGH assets (LIVE + Apr-2023 replay)
+# MAGIC %md ### Work orders now come from planners via the in-app assistant (human-confirmed proposals).
+# MAGIC Remove legacy auto-seeded "PROPOSED" orders that nobody acted on, so readiness reflects real decisions.
 
 # COMMAND ----------
 
-ACTION = {"ICE": "PRE_STAGE_CREW", "WIND": "PRE_STAGE_CREW", "FIRE": "PATROL", "FLOOD": "PROTECT_ASSET", "BACKGROUND": "INSPECT"}
-seed = spark.sql(f"""
-  SELECT scenario, asset_id, region, dominant_hazard, risk_tier, risk_probability, customers_served, depot_id, days_since_trim
-  FROM {FQ}.gold_asset_risk_scored
-  WHERE scenario IN ('LIVE','REPLAY_2023-04-05') AND risk_tier IN ('CRITICAL','HIGH') AND risk_rank <= 25
-""").collect()
 with conn.cursor() as cur:
-    for r in seed:
-        act = "VEGETATION_CLEAR" if (r.dominant_hazard in ("ICE", "WIND") and (r.days_since_trim or 0) > 1095) else ACTION.get(r.dominant_hazard, "INSPECT")
-        wo = f"WO-{r.scenario.replace('REPLAY_', 'R')}-{r.asset_id}"
-        cur.execute("""INSERT INTO ops.work_orders (work_order_id, scenario, asset_id, region, action_type, hazard, risk_tier,
-                       risk_probability, customers_served, depot_id, created_by, notes)
-                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,'risk-engine', %s) ON CONFLICT (work_order_id) DO NOTHING""",
-                    (wo, r.scenario, r.asset_id, r.region, act, r.dominant_hazard, r.risk_tier, float(r.risk_probability),
-                     int(r.customers_served or 0), r.depot_id, "Auto-proposed from model score; awaiting planner approval"))
-        if cur.rowcount:
-            cur.execute("INSERT INTO ops.work_order_events (work_order_id, event_type, actor, details) VALUES (%s,'CREATED','risk-engine',%s)",
-                        (wo, json.dumps({"risk_probability": float(r.risk_probability), "tier": r.risk_tier})))
-print("seeded proposals:", len(seed))
+    cur.execute("""DELETE FROM ops.work_order_events e USING ops.work_orders w
+                   WHERE e.work_order_id = w.work_order_id AND w.created_by = 'risk-engine' AND w.status = 'PROPOSED'""")
+    cur.execute("DELETE FROM ops.work_orders WHERE created_by = 'risk-engine' AND status = 'PROPOSED'")
+    print("removed untouched auto-seeded proposals:", cur.rowcount)
 
 # least-privilege Postgres grants for the app's service principal (role created by the app's database resource)
 APP_SP = dbutils.widgets.get("app_principal")
@@ -160,7 +178,10 @@ if APP_SP:
                         f'ALTER DEFAULT PRIVILEGES IN SCHEMA "{SCHEMA}" GRANT SELECT ON TABLES TO "{APP_SP}"',
                         f'GRANT USAGE ON SCHEMA ops TO "{APP_SP}"',
                         f'GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA ops TO "{APP_SP}"',
-                        f'GRANT USAGE ON ALL SEQUENCES IN SCHEMA ops TO "{APP_SP}"']:
+                        f'GRANT USAGE ON ALL SEQUENCES IN SCHEMA ops TO "{APP_SP}"',
+                        f'GRANT SELECT, INSERT, UPDATE ON ops.ai_proposals TO "{APP_SP}"',
+                        f'REVOKE ALL ON FUNCTION ops.reset_training(TEXT) FROM PUBLIC',
+                        f'GRANT EXECUTE ON FUNCTION ops.reset_training(TEXT) TO "{APP_SP}"']:
                 cur.execute(sql)
             EVID["postgres_app_grants"] = f"granted read on {SCHEMA}.*, read/write on ops.* to app principal"
         else:

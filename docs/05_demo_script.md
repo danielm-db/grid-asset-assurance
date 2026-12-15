@@ -11,18 +11,16 @@
 ## SHOW (7 min)
 | Step | Screen | Say |
 |---|---|---|
-| 1 | App opens on **Live**. Read the event bar left to right | "Today's real Environment Canada forecast: freezing rain reaches our first asset at [time], peaks [time], clears [time]. N assets, M customers at risk." |
-| 2 | **Map → press Play** on the time slider | "Watch the ice footprint move hour by hour. Solid rings are assets under hazard right now; dashed are upcoming." |
-| 3 | **Outside crews** panel | "The director's call in one line. Here it's too late for outside crews before the ice, so it tells us to move spare local crews now and use outside crews for restoration." |
-| 4 | Switch to **Past storm replay → Québec ice storm (2023-04-05)** | "This is the real April 2023 storm, shown as it would have looked 60 hours ahead. The tool says: request 96 outside line crews by Monday 07:00, 13 hours left." Drag the slider to Wed 09:00: "165 assets under freezing rain, exactly where it hit." |
-| 5 | **Depots** → click DEP-02 Montréal (34 short) | "Depot supervisors see their own shortfall, drive times and open orders. The list filters to their assets." |
-| 6 | **At-risk assets** → *Select top 10* → *Clear vegetation* → *Create* | "Ranked by customers likely affected. One click writes work orders to Lakebase, our operational Postgres." |
-| 7 | Click an asset → **drawer** | "When the ice hits this feeder, how far the crew drives, what drives the risk, and its work-order history." |
-| 8 | **Work orders** → move one to *Assigned* with a crew | "Status only moves forward, and every change is time-stamped. Time from alert to crew assigned is the pilot KPI and the record a regulator asks for." |
-| 9 | **Shift briefing** | "AI-written, labelled as such, grounded only on these facts, with a deadline on every action." |
-| 10 | **Ask**: *"Which depots have a line-crew shortfall in the live forecast?"* | "Genie answers with governed SQL." |
-| 11 | **Model check** | "On real storm days, the risk list found 3–5× more of the failing assets than condition-only ranking." |
-| 12 (tech) | Workspace: job DAG → pipeline graph → UC lineage → model `@champion` → Lakebase synced tables | "One governed chain from raw public data to the app and Genie, refreshed every 6 hours." |
+| 1 | Opens on **Live**: event strip, readiness strip at 0%, assistant greeting with today's hazard | "This is today's real Environment Canada forecast. The assistant has already summarised it: what, where, when, and how ready we are, which is 0%." |
+| 2 | **Map, then Play** | "The ice footprint moves hour by hour. Solid rings are under hazard now; dashed are upcoming." |
+| 3 | Switch to **Training: past storms, Québec ice storm (2023-04-05)**. Point at **Outside crews** | "The real April 2023 storm, 60 hours ahead. The tool says request 96 outside crews by Monday 01:00, with 7 hours left including a safety buffer, and it shows the depot gaps behind the number." |
+| 4 | Type or click: *"Position crews now at the 10 feeders with the most customers at risk"* | "I tell it what I want in plain language. It looks up the assets and crews and comes back with a plan: 10 orders, 10 crews, all arriving before the ice, one borrowed from another depot. Nothing has happened yet." |
+| 5 | **Confirm** on the card | "One click. Watch the strip: crew coverage 0 to 13%, 87,000 customers readied, about 90,000 customer-hours of outage avoided. That's the value, measured as I act." |
+| 6 | *"Clear vegetation on the 6 overdue very-high feeders at DEP-16"* | "It warns me DEP-16 has one free vegetation crew for six jobs and suggests borrowing. Capacity is checked before I commit." |
+| 7 | **Work orders** tab: crew picker with drive times, Unassign, Cancel (reason required), Export handover | "Status only moves forward, a crew can't be double-booked, and every change is time-stamped. That's the record a regulator asks for." |
+| 8 | *"How did the model do on past storms?"* | "Analytical questions go to Genie: governed SQL over Unity Catalog, shown inline." |
+| 9 | **Reset this exercise** | "Training mode is a safe drill on real storms, kept apart from live, and resettable." |
+| 10 (tech) | Workspace: job DAG → pipeline → UC lineage → model `@champion` → Lakebase tables (`ops.ai_proposals`) | "One governed chain from raw public data to an assistant that acts, with a human in the loop." |
 
 ## TELL: recap (2 min)
 - **Executive:** C$21M conservative per event, regulatory prudence evidence, SAIDI on major-event days.

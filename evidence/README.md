@@ -11,4 +11,4 @@ All files are real outputs from runs on the Databricks workspace (FEVM serverles
 | `04_genai/` | **GenAI** (`ai_query`) | `ai_forecast_extraction_samples.txt`, `ai_briefs.md` | Structured hazard extraction from ECCC prose; grounded crew pre-staging briefs |
 | `05_genie/` | **Genie** | `genie_benchmark.md` / `.json` | Natural-language questions → Genie SQL → results |
 | `06_governance/` | **Unity Catalog** | `table_tags.txt`, `column_comments_*.txt`, `grants.txt`, `lineage_edges.txt` | Tags, comments, least-privilege grants, end-to-end lineage (raw → served) |
-| `07_app/` | **Databricks App** + Lakebase writes | `app_smoke_test.log` | App reachable; a work order written through Lakebase and read back |
+| `07_app/` | **Databricks App**: assistant, Lakebase writes, guard rails | `app_smoke_test.log` | Natural-language request → assistant tool calls → proposal (nothing written) → confirm → orders created and crews assigned in one step → crew coverage, customers readied and customer-hours avoided before/after. Guard rails: double confirm, skipped step, cancel without reason, busy crew, unknown asset. Genie via the assistant. Audit trail and handover export |

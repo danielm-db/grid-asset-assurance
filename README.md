@@ -10,23 +10,35 @@
 | April 2023 Québec ice storm, replayed with the observed weather | Tool's top-10% list contained **44%** of failed assets vs **12%** for condition-only ranking |
 | 2022 derecho / 2025 Ontario ice storm / 2013 Toronto ice storm | **63% vs 11% · 47% vs 14% · 51% vs 13%** |
 | Model on unseen 2023+ data | ROC-AUC **0.86** vs 0.59 baseline |
-| Lead time | 60 h before the 2023 storm: *"Request 96 outside line crews by Mon 07:00 (13 h left)"* |
+| Lead time | 60 h before the 2023 storm: *"Request 96 outside line crews by Mon 01:00 (7 h left, incl. 6 h buffer)"* |
+| Acting in the app (training replay) | One request + one confirm: 10 orders created, 10 crews assigned. Crew coverage 0% → 13.4%, 87,485 customers readied, ~90,766 customer-hours avoided (C$381k) |
 | Live today | Real ECCC forecast; freezing rain around Québec City and Charlevoix. 41 at-risk assets, 38k customers, refreshed every 6 h |
 
 > **Laurentian Grid Co. (LGC) is fictional.** Its assets (1,782), customers (1.4M), crews (153) and outage history are synthetic, anchored to real NRCan grid geometry and calibrated to realistic reliability (SAIFI 1.1–2.0, SAIDI 8–23 h/yr). All weather, wildfire, river and alert data is real open data (OGL-Canada). No customer data is used.
 
 **Evaluators: start with [`evidence/`](evidence/README.md)**. It holds text output from every stage of the real run. **Deck:** [`deck/deck.pdf`](deck/deck.pdf).
 
-## The app (Databricks App on Lakebase)
+## The app (Databricks App on Lakebase): an assistant you can give orders to
 Built for three personas: the **storm desk coordinator**, the **depot supervisor** and the **operations director**.
-- **Event bar:** hazard, first asset affected (countdown), peak, last asset clear, assets and customers at risk.
-- **Map with time slider:** play the storm hour by hour, using the forecast for live events and the observed record for past storms. Assets show as under hazard now, upcoming or passed, with the hazard footprint drawn for each hour.
-- **Outside-crew decision:** crews needed vs available, the request deadline, and arrival time. When outside crews would arrive too late, it says so and points to spare local crews.
-- **Depot readiness** with shortfall and drive times. Click a depot to filter the map and list.
-- **Prioritised asset list:** outage chance, hazard start, drive time, customers and overdue trims. Create work orders in bulk, written to Lakebase.
-- **Work orders:** forward-only status changes, crew assignment, and time from creation to assignment, with an audit trail in Lakebase.
-- **Shift briefing:** AI-written plan per region with deadlines, grounded only on scored facts and labelled as AI-generated.
-- **Ask:** Genie over governed gold tables. **Model check:** backtest on real storms.
+- **The assistant is the centerpiece.** Ask in plain language, for example *"Position crews now at the 10 feeders with the most customers at risk"*. It calls tools: situation, asset search, crew availability, and Genie for history and analytics. It returns **one proposal** to create the work orders *and* assign crews, with an impact preview: customers covered, customer-hours at stake and avoided, value to customers, crews arriving before the hazard, and depot capacity warnings. **Nothing is written until you click Confirm.** Every proposal and decision is logged in `ops.ai_proposals`.
+- **Value you can see and measure** in a live strip, updated after every confirmed action:
+  - crew coverage before the hazard (exposure-weighted);
+  - customers readied;
+  - customer-hours avoided and their value to customers;
+  - crews staged against crews needed;
+  - order-to-crew time (median and p90);
+  - orders waiting for a crew.
+
+  Each confirmation shows the before → after change, for example *crew coverage 0% → 13.4%, 87,485 customers readied, ~90,766 customer-hours avoided*.
+- **Map with time slider:** play the storm hour by hour, using the forecast for live events and the observed weather for past storms. Assets show as under hazard, upcoming, passed or crew assigned.
+- **Outside-crew decision:** shows the 24 h crew need, the depot gaps and their netting, the request deadline (48 h lead time plus a 6 h buffer), and the nearest spare local crews by drive time.
+- **Work orders:**
+  - adjacent-only status steps;
+  - crew picker across depots with drive times;
+  - unassign, and cancel with a required reason;
+  - a database constraint that prevents double-booking a crew;
+  - handover CSV export.
+- **Training mode:** real past storms replayed as if forecast. Records are tagged as training, kept apart from live, and resettable through a narrow database function that refuses LIVE.
 
 ## End-to-end journey (one connected chain)
 ```
@@ -59,7 +71,7 @@ Water Survey river gauges, NRCan CanVec grid              from the real hazard r
 | GenAI | `src/04a_ai_forecast_extraction.py`, `src/04b_ai_briefs.py` |
 | Lakebase | `src/05_lakebase_publish.py` |
 | Genie | `scripts/genie_setup.py`, `scripts/genie_benchmark.py` |
-| App | `app/main.py`, `app/static/`, `resources/app.yml` |
+| App + assistant | `app/main.py`, `app/assistant.py`, `app/static/`, `resources/app.yml` |
 | Evidence | `scripts/collect_evidence.py`, `scripts/app_smoke_test.sh` → `evidence/` |
 
 ## Docs

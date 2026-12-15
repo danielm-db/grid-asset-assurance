@@ -32,16 +32,18 @@ subtitle: "Grid Asset Assurance & Risk Evaluator · Laurentian Grid Co. (illustr
 
 ---
 
-# 3 · What the storm desk gets
+# 3 · What the storm desk gets: an assistant that acts, with value you can see
 
-**Opening screen: what is coming, where, when, and what to do now.**
-1. **Event bar:** hazard, first asset affected (and how soon), peak, last asset clear, assets and customers at risk.
-2. **Map with time slider:** play the storm hour by hour, using the hourly forecast for live events and the observed record for past storms. Each asset shows as under hazard now, upcoming or passed.
-3. **Outside-crew decision** for the operations director: crews needed vs available, the request deadline, and when crews would arrive. If it is too late for outside crews, it says so and points to spare local crews.
-4. **Depot readiness** for depot supervisors: crews needed vs available, the shortfall, drive times and open work orders.
-5. **Prioritised asset list** for the storm desk coordinator: outage chance, hazard start, drive time, customers and overdue trims. Select assets and create work orders in Lakebase.
-6. **Shift briefing:** an AI-written action plan per region, with a deadline on every action. It uses only the scored facts.
-7. **Ask:** plain-language questions answered by Genie over governed data.
+**Tell it what you need. It plans the work. You confirm. Readiness goes up.**
+1. *"Position crews now at the 10 feeders with the most customers at risk."* The assistant finds the assets, checks crews and drive times, and returns **one plan**: 10 work orders and 10 crews, all arriving before the ice, with depot capacity warnings.
+2. **One click to confirm.** Nothing is written before that, and every proposal and decision is audited.
+3. **Value updates on screen** after every action. In the April 2023 storm drill: crew coverage before the hazard **0% → 13.4%**, **87,485 customers readied**, **~90,766 customer-hours of outage avoided (C$381k)**, 10 of 134 crews staged.
+4. **Around the assistant:**
+   - a map with a time slider that plays the storm hour by hour;
+   - the outside-crew decision (request by when, how many, why);
+   - depot readiness;
+   - a prioritised asset list and work orders with crew assignment, unassign and handover export.
+5. **Training mode:** practise on real past storms, kept apart from live and resettable.
 
 ---
 
