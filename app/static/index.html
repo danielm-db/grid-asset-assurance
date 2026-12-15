@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storm Readiness · Laurentian Grid Co.</title>
+  <link rel="stylesheet" href="/static/vendor/leaflet.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Storm Readiness</span>
+      <span class="brand-org" title="Laurentian Grid Co. is a fictional utility. Weather, alert, wildfire and river data are real (ECCC, NRCan).">Laurentian Grid Co.</span>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-view="overview" class="active">Overview</button>
+      <button data-view="workorders">Work orders <span class="count" id="nav-wo-count"></span></button>
+      <button data-view="briefing">Shift briefing</button>
+      <button data-view="ask">Ask</button>
+      <button data-view="model">Model check</button>
+    </nav>
+    <div class="scenario">
+      <div class="seg" id="mode" role="group" aria-label="Data mode">
+        <button data-m="live" class="on" aria-pressed="true">Live</button>
+        <button data-m="past" aria-pressed="false">Past storm replay</button>
+      </div>
+      <label for="storm" class="sr-only">Past storm</label>
+      <select id="storm" hidden></select>
+    </div>
+  </header>
+
+  <section class="eventbar" id="eventbar"></section>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="ov-top">
+        <div class="mapwrap">
+          <div id="map"></div>
+          <div class="timectl" id="timectl">
+            <button id="tl-play" class="primary small" aria-label="Play timeline">Play</button>
+            <div class="tl-track">
+              <input type="range" id="tl-range" min="0" max="0" step="1" value="0" aria-label="Time">
+              <div class="tl-ends"><span id="tl-start"></span><span id="tl-end"></span></div>
+            </div>
+            <div class="tl-label"><div><b id="tl-time"></b> <span class="muted" id="tl-kind"></span></div><div id="tl-stat" class="muted"></div></div>
+            <button id="tl-reset" class="link">Now</button>
+          </div>
+          <div class="legend">
+            <span><i class="dot very_high"></i>Very high</span>
+            <span><i class="dot high"></i>High</span>
+            <span><i class="dot watch"></i>Watch</span>
+            <span class="sep"></span>
+            <span><i class="ring solid"></i>Hazard now</span>
+            <span><i class="ring faint"></i>Upcoming</span>
+            <span><i class="dot grey"></i>Passed</span>
+            <span><i class="haz"></i>Freezing rain / ice</span>
+            <span><i class="haz wind"></i>Wind</span>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="panel" id="outside-crews"></div>
+          <div class="panel depots">
+            <div class="panel-head"><h3>Depots</h3><span class="muted">Line crews, first 24 h: needed / available</span></div>
+            <div id="depot-list" class="depot-list"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="panel worklist">
+        <div class="wl-head">
+          <div>
+            <h3>At-risk assets <span class="muted" id="wl-count"></span></h3>
+            <div class="muted">Ordered by customers likely affected (outage chance × customers × restoration time). Select rows, then create work orders.</div>
+          </div>
+          <div class="filters">
+            <div class="seg" id="f-type">
+              <button data-v="feeder" class="on">Feeders</button>
+              <button data-v="backbone">Transmission and substations</button>
+              <button data-v="all">All</button>
+            </div>
+            <div class="seg" id="f-tier">
+              <button data-v="very_high" class="on">Very high</button>
+              <button data-v="high" class="on">High</button>
+              <button data-v="watch">Watch</button>
+            </div>
+            <span class="chip-filter" id="f-depot" hidden></span>
+          </div>
+        </div>
+        <div class="wl-actions">
+          <button class="ghost-dark small" id="sel-top">Select top 10</button>
+          <span id="sel-count" class="muted">No assets selected</span>
+          <label class="sr-only" for="act-type">Action</label>
+          <select id="act-type">
+            <option value="PRE_STAGE_CREW">Position crew</option>
+            <option value="PATROL">Patrol</option>
+            <option value="VEGETATION_CLEAR">Clear vegetation</option>
+            <option value="INSPECT">Inspect</option>
+            <option value="PROTECT_ASSET">Protect asset</option>
+          </select>
+          <input id="act-note" placeholder="Note (optional)" aria-label="Note">
+          <button class="primary" id="act-create" disabled>Create work orders</button>
+          <button class="link" id="act-clear" hidden>Clear selection</button>
+        </div>
+        <div class="tablewrap">
+          <table class="grid" id="asset-table">
+            <thead><tr>
+              <th class="cb"><input type="checkbox" id="cb-all" aria-label="Select all"></th>
+              <th>Asset</th><th>Depot</th><th title="Chance of at least one outage in this hazard window">Outage chance</th><th>Hazard</th><th>Hazard starts</th>
+              <th class="r" title="Road time for a crew from its home depot">Drive from depot</th><th class="r">Customers</th><th title="Vegetation not trimmed in more than 3 years">Trim overdue</th><th>Work order</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK ORDERS -->
+    <section class="view" id="view-workorders">
+      <div class="view-head"><h2>Work orders</h2>
+        <div class="filters"><label class="muted" for="wo-depot">Depot</label><select id="wo-depot"><option value="">All depots</option></select>
+          <label class="muted" for="wo-status">Status</label><select id="wo-status"><option value="open">Open</option><option value="">All</option><option value="COMPLETED">Completed</option></select></div></div>
+      <div class="stats" id="wo-stats"></div>
+      <div class="panel">
+        <div class="tablewrap">
+          <table class="grid" id="wo-table">
+            <thead><tr><th>Work order</th><th>Asset</th><th>Depot</th><th>Action</th><th>Status</th><th>Crew</th>
+              <th>Created</th><th>Time to assign</th><th>Update</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRIEFING -->
+    <section class="view" id="view-briefing">
+      <div class="brief-layout">
+        <div class="panel brief-list" id="brief-list"></div>
+        <article class="panel brief-body" id="brief-body"></article>
+      </div>
+    </section>
+
+    <!-- ASK -->
+    <section class="view" id="view-ask">
+      <div class="panel ask">
+        <form id="ask-form">
+          <input id="ask-q" placeholder="Ask about assets, depots, crews, past storms" autocomplete="off">
+          <button class="primary" type="submit">Ask</button>
+        </form>
+        <div class="examples" id="ask-examples"></div>
+        <div id="ask-out"></div>
+      </div>
+    </section>
+
+    <!-- MODEL -->
+    <section class="view" id="view-model">
+      <div class="panel">
+        <div class="panel-head"><h3>Past-storm check</h3>
+          <span class="muted">For each real storm day: of the assets that failed (simulated outage history), the share that were in the top 10% of the risk list, and in the top 10% of a ranking by vegetation and condition only. Assets in territory: 1,782.</span></div>
+        <div class="tablewrap"><table class="grid" id="model-table"><thead><tr>
+          <th>Storm</th><th>Date</th><th class="r">Assets failed (n)</th><th class="r">In top 10% of risk list</th><th class="r">In top 10% by condition only</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-inner" id="drawer-inner"></div>
+  </aside>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/static/vendor/leaflet.js"></script>
+  <script src="/static/vendor/marked.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

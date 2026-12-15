@@ -1,0 +1,31 @@
+bundle:
+  name: grid-asset-assurance
+
+variables:
+  catalog:
+    description: Unity Catalog catalog
+    default: serverless_stable_bm48c2_catalog
+  schema:
+    description: Schema for all prototype assets
+    default: grid_assurance
+  warehouse_id:
+    description: SQL warehouse used by Genie, the app and ai_query
+    default: 6559fbb705a9d2a9
+  lakebase_instance:
+    description: Lakebase (managed Postgres) instance name
+    default: grid-assurance-lb
+  app_principal:
+    description: Service principal (application id) of the Databricks App
+    default: 981d812e-2af2-46a1-8e0e-196f5f7cdba8
+  llm_endpoint:
+    description: Foundation Model API endpoint used for GenAI briefs
+    default: databricks-claude-sonnet-5-5
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    workspace:
+      profile: ct-demo

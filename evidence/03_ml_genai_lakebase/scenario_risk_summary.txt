@@ -1,0 +1,16 @@
+-- SELECT scenario_label, count_if(risk_tier='CRITICAL') critical, count_if(risk_tier='HIGH') high, count_if(risk_tier='ELEVATED') elevated,
+               sum(CASE WHEN risk_tier IN ('CRITICAL','HIGH') AND asset_type='FEEDER' THEN customers_served END) customers_on_critical_high_feeders,
+               round(sum(expected_customers_out)) expected_customers_out, round(sum(expected_customer_hours)) expected_customer_hours,
+               round(sum(value_at_risk_cad_conservative)/1e6, 2) var_cad_m_conservative, round(sum(value_at_risk_cad_base)/1e6, 2) var_cad_m_base
+        FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_risk_scored GROUP BY 1 ORDER BY 1
+-- rows: 7
+
+scenario_label                                               | critical | high | elevated | customers_on_critical_high_feeders | expected_customers_out | expected_customer_hours | var_cad_m_conservative | var_cad_m_base
+-------------------------------------------------------------+----------+------+----------+------------------------------------+------------------------+-------------------------+------------------------+---------------
+Live forecast 2026-12-15                                     | 5        | 36   | 66       | 38068                              | 25745.0                | 434333.0                | 1.82                   | 5.06          
+Replay: Derecho (ON/QC) (2022-05-21)                         | 192      | 117  | 154      | 413443                             | 225843.0               | 1557126.0               | 6.54                   | 18.12         
+Replay: Ontario ice storm (Orillia/Peterborough) (2025-03-30) | 307      | 123  | 201      | 427515                             | 266267.0               | 3033206.0               | 12.74                  | 35.31         
+Replay: Ontario ice storm day 2 (2025-03-31)                 | 2        | 35   | 58       | 17370                              | 11576.0                | 144092.0                | 0.61                   | 1.68          
+Replay: Québec ice storm (2023-04-05)                        | 230      | 184  | 107      | 432764                             | 195940.0               | 2485751.0               | 10.44                  | 28.93         
+Replay: Québec wildfires (peak hotspot day near assets) (2023-06-03) | 3        | 15   | 22       | 12484                              | 7812.0                 | 92031.0                 | 0.39                   | 1.07          
+Replay: Toronto ice storm (2013-12-22)                       | 49       | 181  | 265      | 329491                             | 94829.0                | 989145.0                | 4.15                   | 11.51         

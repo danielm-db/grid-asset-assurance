@@ -1,0 +1,22 @@
+-- SELECT obs_date, outages, customers_interrupted, round(customer_hours) customer_hours, round(avg_duration_hours,1) avg_duration_h,
+               round(max_duration_hours,1) max_duration_h, causes
+        FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary ORDER BY customer_hours DESC LIMIT 15
+-- rows: 15
+
+obs_date   | outages | customers_interrupted | customer_hours | avg_duration_h | max_duration_h | causes                  
+-----------+---------+-----------------------+----------------+----------------+----------------+-------------------------
+2023-03-17 | 2       | 89748                 | 6681995.0      | 39.0           | 76.2           | ["FLOOD","OTHER"]       
+2026-03-11 | 212     | 240582                | 4035877.0      | 16.7           | 47.7           | ["ICE","WIND"]          
+2021-09-23 | 2       | 87745                 | 3694369.0      | 22.4           | 42.1           | ["FLOOD","OTHER"]       
+2016-03-31 | 20      | 103633                | 3155868.0      | 9.4            | 35.1           | ["FLOOD","OTHER","ICE"] 
+2015-01-04 | 178     | 196565                | 2936082.0      | 15.3           | 48.9           | ["ICE"]                 
+2014-04-29 | 11      | 101854                | 2690737.0      | 7.1            | 29.8           | ["OTHER","FLOOD","WIND"]
+2015-10-28 | 1       | 87664                 | 2688655.0      | 30.7           | 30.7           | ["FLOOD"]               
+2025-03-30 | 161     | 167094                | 2644785.0      | 15.6           | 70.1           | ["ICE","OTHER"]         
+2020-01-12 | 95      | 116787                | 2565551.0      | 13.4           | 64.4           | ["FLOOD","WIND","ICE"]  
+2023-08-11 | 21      | 129631                | 2396241.0      | 15.1           | 33.3           | ["FIRE","OTHER"]        
+2018-04-15 | 117     | 167653                | 2332567.0      | 13.4           | 54.0           | ["WIND","OTHER","ICE"]  
+2018-05-04 | 155     | 207649                | 2263378.0      | 10.9           | 96.3           | ["WIND","OTHER","FLOOD"]
+2018-01-23 | 137     | 148835                | 2118434.0      | 13.9           | 58.0           | ["ICE","OTHER"]         
+2018-12-28 | 105     | 137793                | 2055496.0      | 13.2           | 49.0           | ["ICE"]                 
+2023-04-05 | 131     | 145439                | 1903461.0      | 12.7           | 52.4           | ["FLOOD","ICE"]         

@@ -1,0 +1,1753 @@
+{
+ "job": "grid-assurance-03-refresh-score-brief",
+ "run_id": 787422718992217,
+ "state": "SUCCESS",
+ "start_ms": 1797359861459,
+ "end_ms": 1797360334047,
+ "duration_s": 473,
+ "tasks": [
+  {
+   "task_key": "ai_forecast_extraction",
+   "result": "DISABLED",
+   "duration_s": 0,
+   "notebook_exit_value": null
+  },
+  {
+   "task_key": "ingest_incremental",
+   "result": "DISABLED",
+   "duration_s": 0,
+   "notebook_exit_value": null
+  },
+  {
+   "task_key": "ai_briefs",
+   "result": "SUCCESS",
+   "duration_s": 245,
+   "notebook_exit_value": {
+    "briefs": 157,
+    "samples": [
+     {
+      "scenario_label": "Replay: Ontario ice storm (Orillia/Peterborough) (2025-03-30)",
+      "region": "Sainte-Adèle - Saint-Sauveur area",
+      "brief_md": "### Situation\nAn ice storm with up to 15 h of freezing rain is forecast from Sun 30 Mar 08:00 ET to Sun 30 Mar 23:00 ET, with 10,143 customers on 6 critical feeders and 6,471 expected outages.\n\n### Actions\n1. Vegetation: send 2 DEP-02 crews to Prévost F03 then F02, and 1 DEP-16 crew to Saint-Sauveur F03, by Sat 29 Mar 17:00 ET.\n2. Vegetation: send the 1 DEP-32 crew to Line seg 00266 by Sat 29 Mar 17:00 ET.\n3. Inspection: send 1 DEP-02 crew to Sainte-Sophie F01 (5,789 customers) and Prévost F01, and 1 DEP-16 crew to Saint-Sauveur F01, by Fri 28 Mar 17:00 ET.\n4. Line: pre-stage 3 DEP-02, 2 DEP-16 and 2 DEP-32 crews by Sun 30 Mar 06:00 ET, 2 h before onset. Depot travel is 1.6-1.9 h.\n\n### Outside crews\nRequest: yes. The facts give no crew count, so size it against the 6,471 expected outages and decide by Fri 28 Mar 08:00 ET (36 h left). The 7 local line crews cover 8 critical assets.\n\n### Watch\n- Critical facilities on Saint-Sauveur F01, Prévost F01 and Prévost F02.\n- Overdue trims (over 1,095 days): Prévost F03 (1,810), Line seg 00266 (1,424), Prévost F02 (1,283) and Saint-Sauveur F03 (1,263)."
+     },
+     {
+      "scenario_label": "Replay: Québec ice storm (2023-04-05)",
+      "region": "Sainte-Adèle - Saint-Sauveur area",
+      "brief_md": "### Situation\nFreezing rain (ice) is forecast to start Wed 05 Apr 08:00 ET and end Thu 06 Apr 06:00 ET, with 10,143 customers on high or critical feeders in Sainte-Adèle - Saint-Sauveur.\n\n### Actions\n1. DEP-02: send 2 vegetation crews to Prévost F03 and F02 by Tue 04 Apr 18:00 ET.\n2. DEP-16: send 1 vegetation crew to Saint-Sauveur F03 by Tue 04 Apr 18:00 ET.\n3. DEP-32: send 1 vegetation crew to Line seg 00266, then 1 inspection crew to segs 00266 and 00951, by Tue 04 Apr 18:00 ET.\n4. Pre-stage line crews by Wed 05 Apr 06:00 ET, 2 h before onset: 3 at DEP-02 (Sainte-Sophie F01, Prévost F01-F03), 2 at DEP-16 (Saint-Sauveur F01, F03), and 2 at DEP-32 (segs 00266, 00951). Travel is up to 1.9 h.\n\n### Outside crews\nYes, request. The deadline is Mon 03 Apr 08:00 ET (14 h left), and 4,975 customers are expected out against 7 local line crews. The data gives no count, so size the request against that gap.\n\n### Watch\n- Critical facilities: Saint-Sauveur F01, Prévost F01 and Prévost F02 (1 each).\n- Overdue trims: Prévost F03 (1810 days), Line seg 00266 (1424), Prévost F02 (1283), Saint-Sauveur F03 (1263)."
+     },
+     {
+      "scenario_label": "Replay: Ontario ice storm (Orillia/Peterborough) (2025-03-30)",
+      "region": "Mont-Tremblant - Sainte-Agathe area",
+      "brief_md": "### Situation\nFreezing rain (ice) is forecast to hit the Mont-Tremblant – Sainte-Agathe area from Sun 30 Mar 08:00 ET to 23:00 ET, with 6,409 customers on high-risk or critical feeders and about 5,301 expected out.\n\n### Actions\n1. DEP-32 vegetation crew (1): trim Sainte-Agathe-des-Monts F01 and F02 by Sat 29 Mar 20:00 ET, 12 h before onset.\n2. DEP-34 vegetation crew (1): trim Mont-Tremblant F01 and F03 by Sat 29 Mar 20:00 ET.\n3. DEP-32 inspection crew (1): inspect Line seg 00325 and 00337 (9,784 customers each) by Sat 29 Mar 20:00 ET.\n4. DEP-06 line crews (2): pre-position for Sainte-Agathe-des-Monts F03 (2,354 customers, 1.8 h travel) by Sat 29 Mar 20:00 ET.\n5. DEP-32 line crews (2): pre-position for Mont-Tremblant F01/F02 and Sainte-Agathe-des-Monts F01/F02 by Sat 29 Mar 20:00 ET.\n\n### Outside crews\nRequest: yes, 6 line crews (my judgment, matching the 6 local line crews). Expected outages of 5,301 customers and 60,877 customer-hours exceed local capacity. The decision deadline is Fri 28 Mar 08:00 ET, 36 h from now.\n\n### Watch\n- Critical facilities are on Sainte-Agathe-des-Monts F01, F02 and F03, and on Mont-Tremblant F03.\n- Overdue trims (over 1,095 days): Sainte-Agathe F01 (1,961), F02 (1,703); Mont-Tremblant F03 (1,396), F01 (1,343); Line seg 00325 (1,237)."
+     }
+    ]
+   }
+  },
+  {
+   "task_key": "governance",
+   "result": "SUCCESS",
+   "duration_s": 63,
+   "notebook_exit_value": {
+    "tagged": [
+     "bronze_assets",
+     "bronze_crews",
+     "bronze_depots",
+     "bronze_fire_hotspots",
+     "bronze_forecast_hourly",
+     "bronze_forecast_text",
+     "bronze_hydro_daily",
+     "bronze_hydro_realtime",
+     "bronze_hydro_stations",
+     "bronze_oms_outages",
+     "bronze_weather_alerts",
+     "bronze_wx_daily",
+     "bronze_wx_hourly",
+     "bronze_wx_stations",
+     "gold_ai_briefs",
+     "gold_ai_forecast_hazards",
+     "gold_asset_forecast_features",
+     "gold_asset_hazard_daily",
+     "gold_asset_risk_scored",
+     "gold_assets",
+     "gold_crews",
+     "gold_event_day_summary",
+     "gold_hazard_timeline",
+     "gold_model_backtest",
+     "gold_outage_training",
+     "gold_region_risk_summary",
+     "lb_ai_briefs",
+     "lb_asset_risk",
+     "lb_crews",
+     "lb_hazard_timeline",
+     "lb_region_risk",
+     "silver_alerts_active",
+     "silver_assets",
+     "silver_fire_hotspots",
+     "silver_forecast_hourly",
+     "silver_forecast_text",
+     "silver_hydro_day",
+     "silver_oms_outages",
+     "silver_wx_hourly",
+     "silver_wx_site_day",
+     "silver_wx_sites"
+    ],
+    "grants": [
+     "SELECT gold_ai_briefs → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_ai_forecast_hazards → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_asset_forecast_features → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_asset_hazard_daily → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_asset_risk_scored → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_assets → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_crews → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_event_day_summary → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_hazard_timeline → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_model_backtest → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_outage_training → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_region_risk_summary → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT lb_ai_briefs → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT lb_asset_risk → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT lb_crews → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT lb_hazard_timeline → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT lb_region_risk → 981d812e-2af2-46a1-8e0e-196f5f7cdba8",
+     "SELECT gold_ai_briefs → account users",
+     "SELECT gold_ai_forecast_hazards → account users",
+     "SELECT gold_asset_forecast_features → account users",
+     "SELECT gold_asset_hazard_daily → account users",
+     "SELECT gold_asset_risk_scored → account users",
+     "SELECT gold_assets → account users",
+     "SELECT gold_crews → account users",
+     "SELECT gold_event_day_summary → account users",
+     "SELECT gold_hazard_timeline → account users",
+     "SELECT gold_model_backtest → account users",
+     "SELECT gold_outage_training → account users",
+     "SELECT gold_region_risk_summary → account users",
+     "SELECT lb_ai_briefs → account users",
+     "SELECT lb_asset_risk → account users",
+     "SELECT lb_crews → account users",
+     "SELECT lb_hazard_timeline → account users",
+     "SELECT lb_region_risk → account users"
+    ],
+    "errors": [],
+    "model_tags": {
+     "label_source": "synthetic_oms",
+     "training_data": "serverless_stable_bm48c2_catalog.grid_assurance.gold_outage_training",
+     "validation": "time_split_2023+_and_real_storm_backtests"
+    },
+    "lineage_edges": [
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_hourly",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_ai_forecast_hazards",
+      "entity_type": "JOB"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_alerts_active",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_ai_forecast_hazards",
+      "entity_type": "JOB"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_text",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_ai_forecast_hazards",
+      "entity_type": "JOB"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_alerts_active",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_assets",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_fire_hotspots",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_hourly",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_text",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_hydro_day",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_assets",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_fire_hotspots",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_hydro_day",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_site_day",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_assets",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_assets",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_crews",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_crews",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_depots",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_crews",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_oms_outages",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_oms_outages",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_oms_outages",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_outage_training",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_outage_training",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_oms_outages",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.gold_outage_training",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.gold_ai_briefs",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.lb_ai_briefs",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_risk_scored",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.lb_asset_risk",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.gold_crews",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.lb_crews",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.gold_region_risk_summary",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.lb_region_risk",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_weather_alerts",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_alerts_active",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_assets",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_assets",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_hourly",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_assets",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_stations",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_assets",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_sites",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_assets",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_fire_hotspots",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_fire_hotspots",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_hourly",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_hourly",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_text",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_text",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_daily",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_hydro_day",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_realtime",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_hydro_day",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_oms_outages",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_oms_outages",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_hourly",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_hourly",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_daily",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_site_day",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_hourly",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_site_day",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_sites",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_site_day",
+      "entity_type": "PIPELINE"
+     },
+     {
+      "source": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_stations",
+      "target": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_sites",
+      "entity_type": "PIPELINE"
+     }
+    ],
+    "table_tags": [
+     {
+      "table_name": "bronze_assets",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_assets",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "bronze_assets",
+      "tag_name": "data_source_type",
+      "tag_value": "synthetic"
+     },
+     {
+      "table_name": "bronze_assets",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_crews",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_crews",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "bronze_crews",
+      "tag_name": "data_source_type",
+      "tag_value": "synthetic"
+     },
+     {
+      "table_name": "bronze_crews",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_depots",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_depots",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "bronze_depots",
+      "tag_name": "data_source_type",
+      "tag_value": "synthetic"
+     },
+     {
+      "table_name": "bronze_depots",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_fire_hotspots",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_fire_hotspots",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_fire_hotspots",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_fire_hotspots",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_forecast_hourly",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_forecast_hourly",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_forecast_hourly",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_forecast_hourly",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_forecast_text",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_forecast_text",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_forecast_text",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_forecast_text",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_hydro_daily",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_hydro_daily",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_hydro_daily",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_hydro_daily",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_hydro_realtime",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_hydro_realtime",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_hydro_realtime",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_hydro_realtime",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_hydro_stations",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_hydro_stations",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_hydro_stations",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_hydro_stations",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_oms_outages",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_oms_outages",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "bronze_oms_outages",
+      "tag_name": "data_source_type",
+      "tag_value": "synthetic"
+     },
+     {
+      "table_name": "bronze_oms_outages",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_weather_alerts",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_weather_alerts",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_weather_alerts",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_weather_alerts",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_wx_daily",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_wx_daily",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_wx_daily",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_wx_daily",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_wx_hourly",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_wx_hourly",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_wx_hourly",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_wx_hourly",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "bronze_wx_stations",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "bronze_wx_stations",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_wx_stations",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "bronze_wx_stations",
+      "tag_name": "medallion_layer",
+      "tag_value": "bronze"
+     },
+     {
+      "table_name": "gold_ai_briefs",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_ai_briefs",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_ai_briefs",
+      "tag_name": "data_source_type",
+      "tag_value": "ai_generated"
+     },
+     {
+      "table_name": "gold_ai_briefs",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_ai_forecast_hazards",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_ai_forecast_hazards",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_ai_forecast_hazards",
+      "tag_name": "data_source_type",
+      "tag_value": "ai_generated"
+     },
+     {
+      "table_name": "gold_ai_forecast_hazards",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_asset_forecast_features",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_asset_forecast_features",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_asset_forecast_features",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "gold_asset_forecast_features",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_asset_hazard_daily",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_asset_hazard_daily",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_asset_hazard_daily",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "gold_asset_hazard_daily",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_asset_risk_scored",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_asset_risk_scored",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_asset_risk_scored",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "gold_asset_risk_scored",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_assets",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_assets",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_assets",
+      "tag_name": "data_source_type",
+      "tag_value": "synthetic"
+     },
+     {
+      "table_name": "gold_assets",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_crews",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_crews",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_crews",
+      "tag_name": "data_source_type",
+      "tag_value": "synthetic"
+     },
+     {
+      "table_name": "gold_crews",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_event_day_summary",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_event_day_summary",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_event_day_summary",
+      "tag_name": "data_source_type",
+      "tag_value": "synthetic"
+     },
+     {
+      "table_name": "gold_event_day_summary",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_hazard_timeline",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_hazard_timeline",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_hazard_timeline",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "gold_hazard_timeline",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_model_backtest",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_model_backtest",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_model_backtest",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "gold_model_backtest",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_outage_training",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_outage_training",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_outage_training",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "gold_outage_training",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "gold_region_risk_summary",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "gold_region_risk_summary",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "gold_region_risk_summary",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "gold_region_risk_summary",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "lb_ai_briefs",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "lb_ai_briefs",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "lb_ai_briefs",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "lb_ai_briefs",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "lb_asset_risk",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "lb_asset_risk",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "lb_asset_risk",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "lb_asset_risk",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "lb_crews",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "lb_crews",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "lb_crews",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "lb_crews",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "lb_hazard_timeline",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "lb_hazard_timeline",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "lb_hazard_timeline",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "lb_hazard_timeline",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "lb_region_risk",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "lb_region_risk",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "lb_region_risk",
+      "tag_name": "data_source_type",
+      "tag_value": "public+synthetic"
+     },
+     {
+      "table_name": "lb_region_risk",
+      "tag_name": "medallion_layer",
+      "tag_value": "gold"
+     },
+     {
+      "table_name": "silver_alerts_active",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "silver_alerts_active",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_alerts_active",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_alerts_active",
+      "tag_name": "medallion_layer",
+      "tag_value": "silver"
+     },
+     {
+      "table_name": "silver_assets",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "silver_assets",
+      "tag_name": "classification",
+      "tag_value": "internal"
+     },
+     {
+      "table_name": "silver_assets",
+      "tag_name": "data_source_type",
+      "tag_value": "synthetic"
+     },
+     {
+      "table_name": "silver_assets",
+      "tag_name": "medallion_layer",
+      "tag_value": "silver"
+     },
+     {
+      "table_name": "silver_fire_hotspots",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "silver_fire_hotspots",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_fire_hotspots",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_fire_hotspots",
+      "tag_name": "medallion_layer",
+      "tag_value": "silver"
+     },
+     {
+      "table_name": "silver_forecast_hourly",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "silver_forecast_hourly",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_forecast_hourly",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_forecast_hourly",
+      "tag_name": "medallion_layer",
+      "tag_value": "silver"
+     },
+     {
+      "table_name": "silver_forecast_text",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "silver_forecast_text",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_forecast_text",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_forecast_text",
+      "tag_name": "medallion_layer",
+      "tag_value": "silver"
+     },
+     {
+      "table_name": "silver_hydro_day",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "silver_hydro_day",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_hydro_day",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_hydro_day",
+      "tag_name": "medallion_layer",
+      "tag_value": "silver"
+     },
+     {
+      "table_name": "silver_oms_outages",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "silver_oms_outages",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_oms_outages",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_oms_outages",
+      "tag_name": "medallion_layer",
+      "tag_value": "silver"
+     },
+     {
+      "table_name": "silver_wx_hourly",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "silver_wx_hourly",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_wx_hourly",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_wx_hourly",
+      "tag_name": "medallion_layer",
+      "tag_value": "silver"
+     },
+     {
+      "table_name": "silver_wx_site_day",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "silver_wx_site_day",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_wx_site_day",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_wx_site_day",
+      "tag_name": "medallion_layer",
+      "tag_value": "silver"
+     },
+     {
+      "table_name": "silver_wx_sites",
+      "tag_name": "Domain",
+      "tag_value": "Operations"
+     },
+     {
+      "table_name": "silver_wx_sites",
+      "tag_name": "classification",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_wx_sites",
+      "tag_name": "data_source_type",
+      "tag_value": "public"
+     },
+     {
+      "table_name": "silver_wx_sites",
+      "tag_name": "medallion_layer",
+      "tag_value": "silver"
+     }
+    ]
+   }
+  },
+  {
+   "task_key": "train_score",
+   "result": "SUCCESS",
+   "duration_s": 95,
+   "notebook_exit_value": {
+    "training_rows": {
+     "train": 271795,
+     "train_pos": 15479,
+     "test": 108579,
+     "test_pos": 5791,
+     "neg_sample_rate": 0.04
+    },
+    "metrics": {
+     "test_roc_auc": 0.8585,
+     "test_pr_auc": 0.1495,
+     "test_brier": 0.0021,
+     "baseline_roc_auc": 0.5896,
+     "baseline_pr_auc": 0.0029
+    },
+    "registered_model": {
+     "name": "serverless_stable_bm48c2_catalog.grid_assurance.outage_risk_model",
+     "version": 8,
+     "alias": "champion",
+     "run_id": "f1c52c77ab3548c79c9535fb9096c6e8"
+    },
+    "backtest": [
+     {
+      "event_date": "2022-05-21",
+      "event": "Derecho (ON/QC)",
+      "assets": 1782,
+      "assets_failed": 114,
+      "customer_hours": 1571072,
+      "model_top10pct_recall": 0.632,
+      "baseline_top10pct_recall": 0.114,
+      "model_top10pct_customer_hours_share": 0.736,
+      "baseline_top10pct_customer_hours_share": 0.123,
+      "max_zr_hours_observed": 0.0,
+      "max_gust_kmh_observed": 121.0,
+      "max_fire_hotspots_10km": 0
+     },
+     {
+      "event_date": "2023-04-05",
+      "event": "Québec ice storm",
+      "assets": 1782,
+      "assets_failed": 131,
+      "customer_hours": 1903461,
+      "model_top10pct_recall": 0.443,
+      "baseline_top10pct_recall": 0.122,
+      "model_top10pct_customer_hours_share": 0.422,
+      "baseline_top10pct_customer_hours_share": 0.057,
+      "max_zr_hours_observed": 12.0,
+      "max_gust_kmh_observed": 78.0,
+      "max_fire_hotspots_10km": 0
+     },
+     {
+      "event_date": "2023-06-03",
+      "event": "Québec wildfires (peak hotspot day near assets)",
+      "assets": 1782,
+      "assets_failed": 10,
+      "customer_hours": 52972,
+      "model_top10pct_recall": 0.8,
+      "baseline_top10pct_recall": 0.2,
+      "model_top10pct_customer_hours_share": 0.879,
+      "baseline_top10pct_customer_hours_share": 0.175,
+      "max_zr_hours_observed": 0.0,
+      "max_gust_kmh_observed": 64.0,
+      "max_fire_hotspots_10km": 158
+     },
+     {
+      "event_date": "2025-03-30",
+      "event": "Ontario ice storm (Orillia/Peterborough)",
+      "assets": 1782,
+      "assets_failed": 161,
+      "customer_hours": 2644785,
+      "model_top10pct_recall": 0.472,
+      "baseline_top10pct_recall": 0.143,
+      "model_top10pct_customer_hours_share": 0.517,
+      "baseline_top10pct_customer_hours_share": 0.119,
+      "max_zr_hours_observed": 20.0,
+      "max_gust_kmh_observed": 52.0,
+      "max_fire_hotspots_10km": 0
+     },
+     {
+      "event_date": "2025-03-31",
+      "event": "Ontario ice storm day 2",
+      "assets": 1782,
+      "assets_failed": 20,
+      "customer_hours": 135498,
+      "model_top10pct_recall": 0.8,
+      "baseline_top10pct_recall": 0.2,
+      "model_top10pct_customer_hours_share": 0.67,
+      "baseline_top10pct_customer_hours_share": 0.102,
+      "max_zr_hours_observed": 7.0,
+      "max_gust_kmh_observed": 59.0,
+      "max_fire_hotspots_10km": 0
+     },
+     {
+      "event_date": "2013-12-22",
+      "event": "Toronto ice storm",
+      "assets": 1782,
+      "assets_failed": 77,
+      "customer_hours": 795324,
+      "model_top10pct_recall": 0.506,
+      "baseline_top10pct_recall": 0.13,
+      "model_top10pct_customer_hours_share": 0.593,
+      "baseline_top10pct_customer_hours_share": 0.108,
+      "max_zr_hours_observed": 9.0,
+      "max_gust_kmh_observed": 79.75,
+      "max_fire_hotspots_10km": 0
+     }
+    ],
+    "hazard_timeline_rows": {
+     "LIVE": 55,
+     "REPLAY_2013-12-22": 263,
+     "REPLAY_2022-05-21": 4,
+     "REPLAY_2023-04-05": 137,
+     "REPLAY_2023-06-03": 15,
+     "REPLAY_2025-03-30": 192,
+     "REPLAY_2025-03-31": 197
+    },
+    "scenario_summary": [
+     {
+      "scenario_label": "Live forecast 2026-12-15",
+      "critical": 5,
+      "high": 36,
+      "expected_customers_out": 25745,
+      "expected_customer_hours": 434333
+     },
+     {
+      "scenario_label": "Replay: Derecho (ON/QC) (2022-05-21)",
+      "critical": 192,
+      "high": 117,
+      "expected_customers_out": 225843,
+      "expected_customer_hours": 1557126
+     },
+     {
+      "scenario_label": "Replay: Ontario ice storm (Orillia/Peterborough) (2025-03-30)",
+      "critical": 307,
+      "high": 123,
+      "expected_customers_out": 266267,
+      "expected_customer_hours": 3033206
+     },
+     {
+      "scenario_label": "Replay: Ontario ice storm day 2 (2025-03-31)",
+      "critical": 2,
+      "high": 35,
+      "expected_customers_out": 11576,
+      "expected_customer_hours": 144092
+     },
+     {
+      "scenario_label": "Replay: Québec ice storm (2023-04-05)",
+      "critical": 230,
+      "high": 184,
+      "expected_customers_out": 195940,
+      "expected_customer_hours": 2485751
+     },
+     {
+      "scenario_label": "Replay: Québec wildfires (peak hotspot day near assets) (2023-06-03)",
+      "critical": 3,
+      "high": 15,
+      "expected_customers_out": 7812,
+      "expected_customer_hours": 92030
+     },
+     {
+      "scenario_label": "Replay: Toronto ice storm (2013-12-22)",
+      "critical": 49,
+      "high": 181,
+      "expected_customers_out": 94829,
+      "expected_customer_hours": 989145
+     }
+    ],
+    "timing": [
+     {
+      "scenario_label": "Live forecast 2026-12-15",
+      "as_of": "2026-12-15 18:00:00",
+      "first_onset": "2026-12-15 19:00:00",
+      "last_end": "2026-12-16 18:00:00",
+      "assets_with_timing": "204"
+     },
+     {
+      "scenario_label": "Replay: Derecho (ON/QC) (2022-05-21)",
+      "as_of": "2022-05-19 05:00:00",
+      "first_onset": "2022-05-21 17:00:00",
+      "last_end": "2022-05-21 22:00:00",
+      "assets_with_timing": "562"
+     },
+     {
+      "scenario_label": "Replay: Ontario ice storm (Orillia/Peterborough) (2025-03-30)",
+      "as_of": "2025-03-27 00:00:00",
+      "first_onset": "2025-03-29 12:00:00",
+      "last_end": "2025-03-31 12:00:00",
+      "assets_with_timing": "1711"
+     },
+     {
+      "scenario_label": "Replay: Ontario ice storm day 2 (2025-03-31)",
+      "as_of": "2025-03-28 00:00:00",
+      "first_onset": "2025-03-30 12:00:00",
+      "last_end": "2025-04-01 11:00:00",
+      "assets_with_timing": "1563"
+     },
+     {
+      "scenario_label": "Replay: Québec ice storm (2023-04-05)",
+      "as_of": "2023-04-02 22:00:00",
+      "first_onset": "2023-04-05 10:00:00",
+      "last_end": "2023-04-06 12:00:00",
+      "assets_with_timing": "1448"
+     },
+     {
+      "scenario_label": "Replay: Québec wildfires (peak hotspot day near assets) (2023-06-03)",
+      "as_of": "2023-05-31 09:00:00",
+      "first_onset": "2023-06-02 21:00:00",
+      "last_end": "2023-06-03 23:00:00",
+      "assets_with_timing": "149"
+     },
+     {
+      "scenario_label": "Replay: Toronto ice storm (2013-12-22)",
+      "as_of": "2013-12-19 00:00:00",
+      "first_onset": "2013-12-21 12:00:00",
+      "last_end": "2013-12-23 12:00:00",
+      "assets_with_timing": "1012"
+     }
+    ],
+    "top10_live": [
+     {
+      "risk_rank": 1,
+      "asset_id": "LGC-FD-0069-02",
+      "name": "La Malbaie F02",
+      "asset_type": "FEEDER",
+      "region": "La Malbaie area",
+      "risk_probability": 0.9838,
+      "risk_tier": "CRITICAL",
+      "dominant_hazard": "ICE",
+      "customers_served": 1082
+     },
+     {
+      "risk_rank": 2,
+      "asset_id": "LGC-FD-0073-03",
+      "name": "Dufour (Charlevoix) F03",
+      "asset_type": "FEEDER",
+      "region": "Baie-Saint-Paul area",
+      "risk_probability": 0.4651,
+      "risk_tier": "CRITICAL",
+      "dominant_hazard": "ICE",
+      "customers_served": 480
+     },
+     {
+      "risk_rank": 3,
+      "asset_id": "LGC-FD-0069-01",
+      "name": "La Malbaie F01",
+      "asset_type": "FEEDER",
+      "region": "La Malbaie area",
+      "risk_probability": 0.3526,
+      "risk_tier": "CRITICAL",
+      "dominant_hazard": "ICE",
+      "customers_served": 3981
+     },
+     {
+      "risk_rank": 4,
+      "asset_id": "LGC-FD-0069-03",
+      "name": "La Malbaie F03",
+      "asset_type": "FEEDER",
+      "region": "La Malbaie area",
+      "risk_probability": 0.3151,
+      "risk_tier": "CRITICAL",
+      "dominant_hazard": "ICE",
+      "customers_served": 4558
+     },
+     {
+      "risk_rank": 5,
+      "asset_id": "LGC-FD-0073-02",
+      "name": "Dufour (Charlevoix) F02",
+      "asset_type": "FEEDER",
+      "region": "Baie-Saint-Paul area",
+      "risk_probability": 0.3013,
+      "risk_tier": "CRITICAL",
+      "dominant_hazard": "ICE",
+      "customers_served": 2231
+     },
+     {
+      "risk_rank": 6,
+      "asset_id": "LGC-FD-0073-01",
+      "name": "Dufour (Charlevoix) F01",
+      "asset_type": "FEEDER",
+      "region": "Baie-Saint-Paul area",
+      "risk_probability": 0.2916,
+      "risk_tier": "HIGH",
+      "dominant_hazard": "ICE",
+      "customers_served": 599
+     },
+     {
+      "risk_rank": 7,
+      "asset_id": "LGC-FD-0096-03",
+      "name": "Baie-Saint-Paul F03",
+      "asset_type": "FEEDER",
+      "region": "Baie-Saint-Paul area",
+      "risk_probability": 0.264,
+      "risk_tier": "HIGH",
+      "dominant_hazard": "ICE",
+      "customers_served": 124
+     },
+     {
+      "risk_rank": 8,
+      "asset_id": "LGC-FD-0075-02",
+      "name": "Montmagny F02",
+      "asset_type": "FEEDER",
+      "region": "Montmagny - Saint-Jean-Port-Joli area",
+      "risk_probability": 0.2348,
+      "risk_tier": "HIGH",
+      "dominant_hazard": "ICE",
+      "customers_served": 94
+     },
+     {
+      "risk_rank": 9,
+      "asset_id": "LGC-FD-0117-01",
+      "name": "Bernières F01",
+      "asset_type": "FEEDER",
+      "region": "Lévis area",
+      "risk_probability": 0.2297,
+      "risk_tier": "HIGH",
+      "dominant_hazard": "ICE",
+      "customers_served": 4585
+     },
+     {
+      "risk_rank": 10,
+      "asset_id": "LGC-FD-0096-01",
+      "name": "Baie-Saint-Paul F01",
+      "asset_type": "FEEDER",
+      "region": "Baie-Saint-Paul area",
+      "risk_probability": 0.2239,
+      "risk_tier": "HIGH",
+      "dominant_hazard": "ICE",
+      "customers_served": 900
+     }
+    ]
+   }
+  },
+  {
+   "task_key": "pipeline_refresh",
+   "result": "DISABLED",
+   "duration_s": 0
+  },
+  {
+   "task_key": "lakebase_publish",
+   "result": "SUCCESS",
+   "duration_s": 68,
+   "notebook_exit_value": {
+    "instance": "grid-assurance-lb",
+    "state": "DatabaseInstanceState.AVAILABLE",
+    "pg_version": "PG_VERSION_16",
+    "postgres_app_grants": "granted read on grid_assurance.*, read/write on ops.* to app principal",
+    "postgres_checks": {
+     "lb_asset_risk": 12474,
+     "lb_region_risk": 798,
+     "lb_ai_briefs": 157,
+     "lb_crews": 153,
+     "lb_hazard_timeline": 863,
+     "app_user_events_latest": [
+      [
+       "2026-12-15 18:42:26.698446+00",
+       "WO-E5DF4900",
+       "CREATED",
+       "builder@example.com",
+       "{\"action\": \"INSPECT\", \"source\": \"app\", \"hours_to_onset\": 20.0}",
+       "APPROVED",
+       null,
+       null
+      ],
+      [
+       "2026-12-15 18:36:30.913524+00",
+       "WO-90541683",
+       "STATUS_COMPLETED",
+       "builder@example.com",
+       "{\"from\": \"ASSIGNED\", \"crew_id\": null}",
+       "COMPLETED",
+       "DEP-12-L01",
+       "2026-12-15 18:36:29.45977+00"
+      ],
+      [
+       "2026-12-15 18:36:29.556343+00",
+       "WO-90541683",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"from\": \"APPROVED\", \"crew_id\": \"DEP-12-L01\"}",
+       "COMPLETED",
+       "DEP-12-L01",
+       "2026-12-15 18:36:29.45977+00"
+      ],
+      [
+       "2026-12-15 18:36:26.626112+00",
+       "WO-90541683",
+       "CREATED",
+       "builder@example.com",
+       "{\"action\": \"INSPECT\", \"source\": \"app\", \"hours_to_onset\": 63.0}",
+       "COMPLETED",
+       "DEP-12-L01",
+       "2026-12-15 18:36:29.45977+00"
+      ],
+      [
+       "2026-12-14 20:26:16.005709+00",
+       "WO-R2023-04-05-LGC-FD-0011-03",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-14-L01\"}",
+       "ASSIGNED",
+       "DEP-14-L01",
+       "2026-12-14 20:26:15.903681+00"
+      ]
+     ],
+     "work_orders_by_status_action": [
+      [
+       "APPROVED",
+       "INSPECT",
+       1
+      ],
+      [
+       "ASSIGNED",
+       "PRE_STAGE_CREW",
+       1
+      ],
+      [
+       "COMPLETED",
+       "INSPECT",
+       1
+      ],
+      [
+       "PROPOSED",
+       "PRE_STAGE_CREW",
+       73
+      ],
+      [
+       "PROPOSED",
+       "VEGETATION_CLEAR",
+       89
+      ]
+     ],
+     "lb_asset_risk_by_scenario_tier": [
+      [
+       "LIVE",
+       "CRITICAL",
+       5
+      ],
+      [
+       "LIVE",
+       "ELEVATED",
+       66
+      ],
+      [
+       "LIVE",
+       "HIGH",
+       36
+      ],
+      [
+       "LIVE",
+       "LOW",
+       1675
+      ],
+      [
+       "REPLAY_2013-12-22",
+       "CRITICAL",
+       49
+      ],
+      [
+       "REPLAY_2013-12-22",
+       "ELEVATED",
+       265
+      ],
+      [
+       "REPLAY_2013-12-22",
+       "HIGH",
+       181
+      ],
+      [
+       "REPLAY_2013-12-22",
+       "LOW",
+       1287
+      ],
+      [
+       "REPLAY_2022-05-21",
+       "CRITICAL",
+       192
+      ],
+      [
+       "REPLAY_2022-05-21",
+       "ELEVATED",
+       154
+      ],
+      [
+       "REPLAY_2022-05-21",
+       "HIGH",
+       117
+      ],
+      [
+       "REPLAY_2022-05-21",
+       "LOW",
+       1319
+      ],
+      [
+       "REPLAY_2023-04-05",
+       "CRITICAL",
+       230
+      ],
+      [
+       "REPLAY_2023-04-05",
+       "ELEVATED",
+       107
+      ],
+      [
+       "REPLAY_2023-04-05",
+       "HIGH",
+       184
+      ],
+      [
+       "REPLAY_2023-04-05",
+       "LOW",
+       1261
+      ],
+      [
+       "REPLAY_2023-06-03",
+       "CRITICAL",
+       3
+      ],
+      [
+       "REPLAY_2023-06-03",
+       "ELEVATED",
+       22
+      ],
+      [
+       "REPLAY_2023-06-03",
+       "HIGH",
+       15
+      ],
+      [
+       "REPLAY_2023-06-03",
+       "LOW",
+       1742
+      ],
+      [
+       "REPLAY_2025-03-30",
+       "CRITICAL",
+       307
+      ],
+      [
+       "REPLAY_2025-03-30",
+       "ELEVATED",
+       201
+      ],
+      [
+       "REPLAY_2025-03-30",
+       "HIGH",
+       123
+      ],
+      [
+       "REPLAY_2025-03-30",
+       "LOW",
+       1151
+      ],
+      [
+       "REPLAY_2025-03-31",
+       "CRITICAL",
+       2
+      ],
+      [
+       "REPLAY_2025-03-31",
+       "ELEVATED",
+       58
+      ],
+      [
+       "REPLAY_2025-03-31",
+       "HIGH",
+       35
+      ],
+      [
+       "REPLAY_2025-03-31",
+       "LOW",
+       1687
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

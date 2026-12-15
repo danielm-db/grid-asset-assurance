@@ -1,0 +1,191 @@
+{
+ "job": "grid-assurance-02-setup-synthetic-utility",
+ "run_id": 880035361163774,
+ "state": "SUCCESS",
+ "start_ms": 1797281180260,
+ "end_ms": 1797281806511,
+ "duration_s": 626,
+ "tasks": [
+  {
+   "task_key": "pipeline_with_oms",
+   "result": "SUCCESS",
+   "duration_s": 153
+  },
+  {
+   "task_key": "ingest_incremental",
+   "result": "SUCCESS",
+   "duration_s": 99,
+   "notebook_exit_value": {
+    "run_ts": "20261214T204626Z",
+    "mode": "incremental",
+    "sources": {
+     "climate_stations": {
+      "records": 24
+     },
+     "eccc_hourly": {
+      "records": 166687,
+      "station_years": 24,
+      "seconds": 6
+     },
+     "eccc_daily": {
+      "records": 7656,
+      "station_years": 24,
+      "seconds": 1
+     },
+     "hydro_stations": {
+      "records": 389
+     },
+     "hydro_realtime": {
+      "records": 184318
+     },
+     "citypage_forecast": {
+      "records": 173
+     },
+     "forecast_hourly": {
+      "records": 4152
+     },
+     "forecast_text": {
+      "records": 2089
+     },
+     "weather_alerts": {
+      "records": 108
+     },
+     "cwfis_hotspots_recent": {
+      "records": 3
+     },
+     "cwfis_fwi": {
+      "records": 1635
+     }
+    }
+   }
+  },
+  {
+   "task_key": "pipeline_initial",
+   "result": "SUCCESS",
+   "duration_s": 173
+  },
+  {
+   "task_key": "synthetic_assets",
+   "result": "SUCCESS",
+   "duration_s": 14,
+   "notebook_exit_value": {
+    "assets": {
+     "TRANSMISSION_LINE_SEGMENT": 962,
+     "FEEDER": 575,
+     "DISTRIBUTION_SUBSTATION": 173,
+     "TRANSMISSION_SUBSTATION": 72
+    },
+    "depots": 36,
+    "crews": 153,
+    "customers_total": 1400005
+   }
+  },
+  {
+   "task_key": "simulate_oms_history",
+   "result": "SUCCESS",
+   "duration_s": 185,
+   "notebook_exit_value": {
+    "outages": 21270,
+    "by_cause": {
+     "OTHER": 6693,
+     "WIND": 6108,
+     "ICE": 6073,
+     "FIRE": 1641,
+     "FLOOD": 755
+    },
+    "top_days": [
+     {
+      "event_date": "2026-03-11",
+      "outages": 212,
+      "customers": 240582,
+      "customer_hours": 4035876.7,
+      "avg_duration_h": 16.71735849056604,
+      "cost_cad": 3348871.0,
+      "main_cause": "ICE"
+     },
+     {
+      "event_date": "2018-05-04",
+      "outages": 155,
+      "customers": 207649,
+      "customer_hours": 2263377.8,
+      "avg_duration_h": 10.930903225806452,
+      "cost_cad": 2087117.0,
+      "main_cause": "WIND"
+     },
+     {
+      "event_date": "2015-01-04",
+      "outages": 178,
+      "customers": 196565,
+      "customer_hours": 2936081.8,
+      "avg_duration_h": 15.323089887640451,
+      "cost_cad": 2797701.0,
+      "main_cause": "ICE"
+     },
+     {
+      "event_date": "2022-12-23",
+      "outages": 137,
+      "customers": 169579,
+      "customer_hours": 1419011.2,
+      "avg_duration_h": 9.05087591240876,
+      "cost_cad": 1711956.0,
+      "main_cause": "WIND"
+     },
+     {
+      "event_date": "2018-04-15",
+      "outages": 117,
+      "customers": 167653,
+      "customer_hours": 2332566.5,
+      "avg_duration_h": 13.415897435897437,
+      "cost_cad": 1819903.0,
+      "main_cause": "ICE"
+     },
+     {
+      "event_date": "2025-03-30",
+      "outages": 161,
+      "customers": 167094,
+      "customer_hours": 2644785.4,
+      "avg_duration_h": 15.578757763975155,
+      "cost_cad": 2588537.0,
+      "main_cause": "ICE"
+     },
+     {
+      "event_date": "2018-12-21",
+      "outages": 72,
+      "customers": 165494,
+      "customer_hours": 1406271.7,
+      "avg_duration_h": 11.849027777777778,
+      "cost_cad": 731459.0,
+      "main_cause": "ICE"
+     },
+     {
+      "event_date": "2019-11-01",
+      "outages": 125,
+      "customers": 160669,
+      "customer_hours": 1596004.7,
+      "avg_duration_h": 10.76896,
+      "cost_cad": 1633104.0,
+      "main_cause": "WIND"
+     },
+     {
+      "event_date": "2013-12-21",
+      "outages": 102,
+      "customers": 157986,
+      "customer_hours": 1866293.3,
+      "avg_duration_h": 11.992254901960784,
+      "cost_cad": 966352.0,
+      "main_cause": "ICE"
+     },
+     {
+      "event_date": "2022-05-21",
+      "outages": 114,
+      "customers": 155534,
+      "customer_hours": 1571071.6,
+      "avg_duration_h": 9.984736842105264,
+      "cost_cad": 907002.0,
+      "main_cause": "WIND"
+     }
+    ]
+   }
+  }
+ ]
+}

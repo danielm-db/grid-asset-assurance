@@ -1,0 +1,54 @@
+-- SELECT column_name, data_type, comment FROM serverless_stable_bm48c2_catalog.information_schema.columns
+        WHERE table_schema='grid_assurance' AND table_name='gold_asset_risk_scored' ORDER BY ordinal_position
+-- rows: 48
+
+column_name                    | data_type | comment                                                     
+-------------------------------+-----------+-------------------------------------------------------------
+asset_id                       | STRING    |                                                             
+risk_probability               | DOUBLE    | Model probability that the asset suffers at least one outage in the scenario window (calibrated; 0–1).
+dominant_hazard                | STRING    | Hazard group (ICE, WIND, FIRE, FLOOD) contributing most to risk, by feature-neutralisation attribution; BACKGROUND if none > 1 pt.
+contrib_ice                    | DOUBLE    |                                                             
+contrib_wind                   | DOUBLE    |                                                             
+contrib_fire                   | DOUBLE    |                                                             
+contrib_flood                  | DOUBLE    |                                                             
+scenario                       | STRING    | LIVE = scored from today's ECCC forecasts/alerts, CWFIS hotspots, river gauges. REPLAY_<date> = historical storm day scored as if its observed hazard had been forecast.
+scenario_label                 | STRING    |                                                             
+hz_zr_hours                    | DOUBLE    | Freezing-rain hours (observed for REPLAY; forecast-derived for LIVE).
+hz_ip_hours                    | LONG      |                                                             
+hz_max_gust_kmh                | DOUBLE    | Max wind gust km/h (observed for REPLAY; forecast-derived for LIVE).
+hz_fire_hotspots_10km          | LONG      | Satellite fire hotspots within ~10 km (CWFIS).              
+hz_river_pctile                | DOUBLE    | River discharge/level percentile vs the nearest gauge's own 2013+ history.
+hz_precip_mm                   | DOUBLE    |                                                             
+name                           | STRING    |                                                             
+asset_type                     | STRING    |                                                             
+lat                            | DOUBLE    |                                                             
+lon                            | DOUBLE    |                                                             
+province                       | STRING    |                                                             
+region                         | STRING    |                                                             
+city_name                      | STRING    |                                                             
+depot_id                       | STRING    |                                                             
+customers_served               | INT       |                                                             
+critical_facilities            | INT       |                                                             
+voltage_kv                     | INT       |                                                             
+last_veg_trim_date             | STRING    |                                                             
+days_since_trim                | INT       |                                                             
+structure_type                 | STRING    |                                                             
+hazard_onset_ts                | TIMESTAMP |                                                             
+hazard_peak_ts                 | TIMESTAMP |                                                             
+hazard_end_ts                  | TIMESTAMP |                                                             
+as_of_ts                       | TIMESTAMP |                                                             
+hours_to_onset                 | DOUBLE    |                                                             
+hazard_duration_h              | DOUBLE    |                                                             
+mutual_aid_decision_by_ts      | TIMESTAMP |                                                             
+hours_to_mutual_aid_decision   | DOUBLE    |                                                             
+crew_travel_h                  | DOUBLE    |                                                             
+crew_can_stage_before_onset    | BOOLEAN   |                                                             
+risk_tier                      | STRING    | CRITICAL ≥ 0.30, HIGH ≥ 0.12, ELEVATED ≥ 0.04, else LOW.    
+expected_customers_out         | DOUBLE    | risk_probability × typical share of customers interrupted for the asset type × customers_served.
+expected_duration_h            | DOUBLE    |                                                             
+expected_customer_hours        | DOUBLE    | expected_customers_out × expected restoration duration for the dominant hazard (from OMS history).
+value_at_risk_cad_conservative | DOUBLE    | expected_customer_hours × 1 kWh/h × C$4.20/kWh (LBNL ICE 2.2 residential 8 h floor, converted).
+value_at_risk_cad_base         | DOUBLE    | expected_customer_hours × 1 kWh/h × C$11.64/kWh (AESO/Brattle 2024 Alberta residential VoLL).
+risk_rank                      | LONG      | Rank of the asset within the scenario (1 = highest risk).   
+model_version                  | LONG      |                                                             
+scored_at                      | TIMESTAMP |                                                             

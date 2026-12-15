@@ -1,0 +1,86 @@
+-- SELECT table_name, table_type, comment FROM serverless_stable_bm48c2_catalog.information_schema.tables WHERE table_schema = 'grid_assurance' ORDER BY table_name
+-- rows: 81
+
+table_name                                                   | table_type        | comment                                                     
+-------------------------------------------------------------+-------------------+-------------------------------------------------------------
+__23caf977_6517_4d42_a25b_064f24a38e69_grid_ops_grid_assurance_lb_ai_briefs_81282afd_fff7_4621_8a10_4c42fb3f1b1c | MANAGED           |                                                             
+__5aa42e5d_fb9f_423a_8ea0_873267629efe_grid_ops_grid_assurance_lb_hazard_timeline_1668dd03_8129_4e4e_8faf_5c3e03b14ea6 | MANAGED           |                                                             
+__9184a393_80b9_4f75_8434_83accb18faf2_grid_ops_grid_assurance_lb_asset_risk_3653b58f_a42f_4f87_92b0_2fc19c743899 | MANAGED           |                                                             
+__a927c603_89c6_448b_93d2_d89ba1f32abb_grid_ops_grid_assurance_lb_region_risk_739b9d8a_e6fe_4064_b216_b22117c2923a | MANAGED           |                                                             
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_assets_1 | MANAGED           | SYNTHETIC LGC asset registry export (EAM/GIS), anchored to NRCan CanVec geometry
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_crews_1 | MANAGED           | SYNTHETIC LGC crews                                         
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_depots_1 | MANAGED           | SYNTHETIC LGC service depots                                
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_fire_hotspots_1 | MANAGED           | NRCan CWFIS satellite fire hotspots (archive + recent), territory bbox
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_forecast_hourly_1 | MANAGED           | ECCC city-page 24 h hourly forecasts (flattened)            
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_forecast_text_1 | MANAGED           | ECCC city-page multi-day text forecasts (flattened)         
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_hydro_daily_1 | MANAGED           | Hydrometric daily mean level/discharge (HYDAT)              
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_hydro_realtime_1 | MANAGED           | Hydrometric real-time (5-min) level/discharge, last 3 days per snapshot
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_hydro_stations_1 | MANAGED           | Water Survey of Canada hydrometric stations (active, real-time)
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_oms_outages_1 | MANAGED           | SYNTHETIC LGC outage management system (OMS) history, simulated from REAL hazard observations
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_weather_alerts_1 | MANAGED           | ECCC active weather alerts (polygons + text)                
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_wx_daily_1 | MANAGED           | ECCC climate-daily observations (max gust, precip). Source: api.weather.gc.ca
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_wx_hourly_1 | MANAGED           | ECCC climate-hourly observations (weather-type stations). Source: api.weather.gc.ca
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_wx_stations_1 | MANAGED           | ECCC climate station metadata                               
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_asset_forecast_features_1 | MANAGED           | Asset × NOW forecast hazard features (next 24–72 h) from ECCC forecasts, alerts, CWFIS hotspots, river gauges. Same feature names as training.
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_asset_hazard_daily_1 | MANAGED           | Asset × day hazard exposure 2013→today (REAL hazards × SYNTHETIC assets). Training base for the outage-risk model.
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_assets_1 | MANAGED           | Asset registry for analytics / Genie (SYNTHETIC)            
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_crews_1 | MANAGED           | Depots and crews (SYNTHETIC)                                
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_event_day_summary_1 | MANAGED           | Daily territory event summary from SYNTHETIC OMS (concurrency vs. restoration duration)
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_outage_training_1 | MANAGED           | Asset × day training set: hazard features + SYNTHETIC OMS outage label
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_alerts_active_1 | MANAGED           | Active ECCC alerts (latest snapshot) exploded to H3 res-6 cells
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_assets_1 | MANAGED           | SYNTHETIC LGC asset registry, typed, joined to nearest weather site, river gauge and forecast city
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_fire_hotspots_1 | MANAGED           | Fire hotspots with H3 cells (res 6 ≈ 3.2 km edge)           
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_forecast_hourly_1 | MANAGED           | Latest ECCC hourly forecast per city (most recent snapshot) 
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_forecast_text_1 | MANAGED           | Latest ECCC multi-day text forecast per city with regex-extracted hazard cues (GenAI extraction lives in gold_ai_forecast_hazards)
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_hydro_day_1 | MANAGED           | River daily value (discharge, else level) and its percentile vs. the station's own 2013+ history
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_oms_outages_1 | MANAGED           | SYNTHETIC OMS outages: latest simulation snapshot only (re-simulation replaces history)
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_hourly_1 | MANAGED           | Hourly observations, typed and de-duplicated, with freezing-rain / ice-pellet flags
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_site_day_1 | MANAGED           | Site × day weather hazards: freezing-rain hours, ice-pellet hours, gust, precip, temperature
+__materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_sites_1 | MANAGED           | Weather-observing stations grouped into sites (legacy + current climate IDs)
+bronze_assets                                                | STREAMING_TABLE   | SYNTHETIC LGC asset registry export (EAM/GIS), anchored to NRCan CanVec geometry
+bronze_crews                                                 | STREAMING_TABLE   | SYNTHETIC LGC crews                                         
+bronze_depots                                                | STREAMING_TABLE   | SYNTHETIC LGC service depots                                
+bronze_fire_hotspots                                         | STREAMING_TABLE   | NRCan CWFIS satellite fire hotspots (archive + recent), territory bbox
+bronze_forecast_hourly                                       | STREAMING_TABLE   | ECCC city-page 24 h hourly forecasts (flattened)            
+bronze_forecast_text                                         | STREAMING_TABLE   | ECCC city-page multi-day text forecasts (flattened)         
+bronze_hydro_daily                                           | STREAMING_TABLE   | Hydrometric daily mean level/discharge (HYDAT)              
+bronze_hydro_realtime                                        | STREAMING_TABLE   | Hydrometric real-time (5-min) level/discharge, last 3 days per snapshot
+bronze_hydro_stations                                        | STREAMING_TABLE   | Water Survey of Canada hydrometric stations (active, real-time)
+bronze_oms_outages                                           | STREAMING_TABLE   | SYNTHETIC LGC outage management system (OMS) history, simulated from REAL hazard observations
+bronze_weather_alerts                                        | STREAMING_TABLE   | ECCC active weather alerts (polygons + text)                
+bronze_wx_daily                                              | STREAMING_TABLE   | ECCC climate-daily observations (max gust, precip). Source: api.weather.gc.ca
+bronze_wx_hourly                                             | STREAMING_TABLE   | ECCC climate-hourly observations (weather-type stations). Source: api.weather.gc.ca
+bronze_wx_stations                                           | STREAMING_TABLE   | ECCC climate station metadata                               
+event_log_23caf977_6517_4d42_a25b_064f24a38e69               | MANAGED           |                                                             
+event_log_3961df15_156b_4318_bcd1_deb55a95289d               | MANAGED           |                                                             
+event_log_5aa42e5d_fb9f_423a_8ea0_873267629efe               | MANAGED           |                                                             
+event_log_9184a393_80b9_4f75_8434_83accb18faf2               | MANAGED           |                                                             
+event_log_a927c603_89c6_448b_93d2_d89ba1f32abb               | MANAGED           |                                                             
+event_log_cba855cd_a4bf_4a14_b3cb_1e6e027951b5               | MANAGED           |                                                             
+gold_ai_briefs                                               | MANAGED           | LLM-generated crew pre-staging briefs, grounded only on gold-table facts (facts_json column retained for audit).
+gold_ai_forecast_hazards                                     | MANAGED           |                                                             
+gold_asset_forecast_features                                 | MATERIALIZED_VIEW | Asset × NOW forecast hazard features (next 24–72 h) from ECCC forecasts, alerts, CWFIS hotspots, river gauges. Same feature names as training.
+gold_asset_hazard_daily                                      | MATERIALIZED_VIEW | Asset × day hazard exposure 2013→today (REAL hazards × SYNTHETIC assets). Training base for the outage-risk model.
+gold_asset_risk_scored                                       | MANAGED           | Asset outage-risk scores per scenario (LIVE + REPLAY of real storms). Laurentian Grid Co. is fictional; hazards are real ECCC/NRCan data.
+gold_assets                                                  | MATERIALIZED_VIEW | Asset registry for analytics / Genie (SYNTHETIC)            
+gold_crews                                                   | MATERIALIZED_VIEW | Depots and crews (SYNTHETIC)                                
+gold_event_day_summary                                       | MATERIALIZED_VIEW | Daily territory event summary from SYNTHETIC OMS (concurrency vs. restoration duration)
+gold_hazard_timeline                                         | MANAGED           |                                                             
+gold_model_backtest                                          | MANAGED           |                                                             
+gold_outage_training                                         | MATERIALIZED_VIEW | Asset × day training set: hazard features + SYNTHETIC OMS outage label
+gold_region_risk_summary                                     | MANAGED           |                                                             
+lb_ai_briefs                                                 | FOREIGN           |                                                             
+lb_asset_risk                                                | FOREIGN           |                                                             
+lb_crews                                                     | FOREIGN           |                                                             
+lb_hazard_timeline                                           | FOREIGN           | Database table synced from another UC table                 
+lb_region_risk                                               | FOREIGN           |                                                             
+silver_alerts_active                                         | MATERIALIZED_VIEW | Active ECCC alerts (latest snapshot) exploded to H3 res-6 cells
+silver_assets                                                | MATERIALIZED_VIEW | SYNTHETIC LGC asset registry, typed, joined to nearest weather site, river gauge and forecast city
+silver_fire_hotspots                                         | MATERIALIZED_VIEW | Fire hotspots with H3 cells (res 6 ≈ 3.2 km edge)           
+silver_forecast_hourly                                       | MATERIALIZED_VIEW | Latest ECCC hourly forecast per city (most recent snapshot) 
+silver_forecast_text                                         | MATERIALIZED_VIEW | Latest ECCC multi-day text forecast per city with regex-extracted hazard cues (GenAI extraction lives in gold_ai_forecast_hazards)
+silver_hydro_day                                             | MATERIALIZED_VIEW | River daily value (discharge, else level) and its percentile vs. the station's own 2013+ history
+silver_oms_outages                                           | MATERIALIZED_VIEW | SYNTHETIC OMS outages: latest simulation snapshot only (re-simulation replaces history)
+silver_wx_hourly                                             | MATERIALIZED_VIEW | Hourly observations, typed and de-duplicated, with freezing-rain / ice-pellet flags
+silver_wx_site_day                                           | MATERIALIZED_VIEW | Site × day weather hazards: freezing-rain hours, ice-pellet hours, gust, precip, temperature
+silver_wx_sites                                              | MATERIALIZED_VIEW | Weather-observing stations grouped into sites (legacy + current climate IDs)

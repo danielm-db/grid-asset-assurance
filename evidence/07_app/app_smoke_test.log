@@ -1,0 +1,131 @@
+# LGC Storm Readiness app smoke test  2026-12-15T18:36:21Z
+## GET /api/health
+{"ok":true,"time":"2026-12-15T18:36:22.548830+00:00"}
+## GET /api/scenarios
+[{"id":"LIVE","label":"Live forecast","kind":"live"},{"id":"REPLAY_2013-12-22","label":"Toronto ice storm (2013-12-22)","kind":"past"},{"id":"REPLAY_2022-05-21","label":"Derecho (ON/QC) (2022-05-21)","kind":"past"},{"id":"REPLAY_2023-04-05","label":"Québec ice storm (2023-04-05)","kind":"past"},{"id":"REPLAY_2023-06-03","label":"Québec wildfires (peak hotspot day near assets) (2023-06-03)","kind":"past"},{"id":"REPLAY_2025-03-30","label":"Ontario ice storm (Orillia/Peterborough) (2025-03-30)","kind":"past"},{"id":"REPLAY_2025-03-31","label":"Ontario ice storm day 2 (2025-03-31)","kind":"past"}]
+## GET /api/overview?scenario=LIVE (event + outside-crew decision)
+{
+ "as_of": "2026-12-15T13:00:00-05:00",
+ "event": {
+  "hazard": "Freezing rain",
+  "hazards": {
+   "Freezing rain": 41
+  },
+  "onset": "2026-12-15T14:00:00-05:00",
+  "peak": "2026-12-16T09:00:00-05:00",
+  "end": "2026-12-16T13:00:00-05:00",
+  "assets_at_risk": 41,
+  "very_high": 5,
+  "high": 36,
+  "watch": 66,
+  "customers_on_at_risk_feeders": 38068,
+  "customers_expected_out": 10027
+ },
+ "outside_crews": {
+  "state": "too_late",
+  "line_crews_needed_24h": 7,
+  "line_crews_available": 4,
+  "shortfall": 3,
+  "surplus_at_affected_depots": 0,
+  "depot_gaps": [
+   {
+    "depot_id": "DEP-19",
+    "town": "La Malbaie",
+    "short": 3
+   }
+  ],
+  "spare_at_unaffected_depots": [
+   {
+    "depot_id": "DEP-01",
+    "town": "Toronto",
+    "line_crews": 6
+   },
+   {
+    "depot_id": "DEP-02",
+    "town": "Montréal",
+    "line_crews": 3
+   },
+   {
+    "depot_id": "DEP-03",
+    "town": "Gatineau",
+    "line_crews": 2
+   },
+   {
+    "depot_id": "DEP-05",
+    "town": "Lake of Two Rivers",
+    "line_crews": 2
+   },
+   {
+    "depot_id": "DEP-06",
+    "town": "Saint-Michel-des-Saints",
+    "line_crews": 2
+   }
+  ],
+  "spare_total": 73,
+  "decide_by": "2026-12-13T14:00:00-05:00",
+  "arrival_if_requested_now": "2026-12-17T13:00:00-05:00",
+  "arrives_before_onset": false,
+  "lead_time_h": 48,
+  "planning_rate": 1.5
+ }
+}
+depots: [('DEP-19', 'La Malbaie', 5, 2, 3), ('DEP-04', 'Québec', 2, 2, 0)]
+## GET /api/assets?scenario=REPLAY_2023-04-05 (top 5 by expected customer outage hours)
+assets returned: 521
+LGC-DS-0019 Toronto substation high 0.125 None 0.5 87664
+LGC-FD-0140-07 Mascouche feeder 7 very_high 0.821 2023-04-05T08:00:00-04:00 1.0 12577
+LGC-FD-0149-03 Rosemère feeder 3 very_high 0.937 2023-04-05T08:00:00-04:00 1.0 7244
+LGC-FD-0167-02 Saint-Timothée feeder 2 very_high 0.738 2023-04-05T08:00:00-04:00 0.6 7108
+LGC-FD-0065-01 Morrisburg feeder 1 very_high 0.678 2023-04-05T09:00:00-04:00 0.9 7130
+## POST /api/workorders  (create INSPECT for LGC-FD-0065-01)
+{"created":["WO-90541683"],"skipped_existing":[]}
+## POST again (duplicate guard: must skip)
+{"created":[],"skipped_existing":["LGC-FD-0065-01"]}
+## POST /api/workorders/WO-90541683/status -> ASSIGNED (crew DEP-12-L01)
+{"ok":true}
+## POST backward transition ASSIGNED -> APPROVED (must be rejected: 409)
+{"detail":"cannot move from ASSIGNED to APPROVED"}HTTP 409
+## POST -> COMPLETED
+{"ok":true}
+## GET /api/asset (work order history read back from Lakebase)
+Morrisburg feeder 1 very_high 0.678 onset 2023-04-05T09:00:00-04:00 drive_h 0.9
+[
+ {
+  "id": "WO-90541683",
+  "action": "Inspect",
+  "status": "COMPLETED",
+  "crew": "DEP-12-L01",
+  "created_at": "2026-12-15T13:36:26.525062-05:00",
+  "assigned_at": "2026-12-15T13:36:29.459770-05:00",
+  "completed_at": "2026-12-15T13:36:30.821188-05:00",
+  "created_by": "builder@example.com"
+ }
+]
+## GET /api/workorders summary (REPLAY_2023-04-05)
+{'open': 85, 'assigned': 2, 'completed': 1, 'median_create_to_assign_h': 0.11}
+## GET /api/briefs?scenario=LIVE (first brief)
+6 briefs
+Baie-Saint-Paul area
+### Situation
+Freezing rain (ICE) is expected from Wed 16 Dec 09:00 ET to 13:00 ET at the latest, with 4,334 customers on high-risk or critical feeders; asset files show a 14:00 onset, so plan to the earlier 09:00.
+
+### Actions
+1. DEP-19 (La Malbaie): stage line crew 1 of 2 for Dufour F02 (2,231 customers) and F03 (480 customers) by Wed 07:00 ET, 2 h before onset.
+2. DEP-19: send the inspection crew (1) to patrol Dufour F01 and Baie-Saint-Paul F01 and F03 by Tue 20:00 ET.
+3. DEP-19: assign line crew 2 of 2 to line segs 00233 and 00283 (10,853 customers each) by Wed 07:00 ET.
+4. DEP-19: hold the vegetation crew (1) for Dufour F02 and F03 by Wed 07:00 ET.
+5. DEP-04 (Québec): stage 2 line crews for line seg 00186 (936 customers, 1.8 h travel) by Wed 06:30 ET.
+
+### Outside crews
+No request. The deadline (Mon 14 Dec 09:00 ET) passed 28 h ago, so move the DEP-04 vegetation and inspection crews to DEP-19 instead.
+
+### Watch
+- Dufour F03 serves 1 critical facility.
+- Overdue trims (over 1,095 days): Dufour F02 (1,964), Baie-Saint-Paul F03 (1,630), Dufour F01 (1,455), seg 00233 (1,378), Dufour F03 (1,153).
+## POST /api/ask (Genie)
+You want to see which depots currently have fewer line crews than the number of critical or high-risk assets they need to cover in the live forecast scenario.
+['depot_id', 'town', 'line_crews', 'critical_high_assets', 'shortfall']
+['DEP-19', 'La Malbaie', '2', '29', '27']
+['DEP-04', 'Québec', '2', '12', '10']
+## GET /api/model
+[{"event":"Toronto ice storm","event_date":"2013-12-22","assets_failed":"77","model_top10pct_recall":"0.506","baseline_top10pct_recall":"0.13","model_top10pct_customer_hours_share":"0.593"},{"event":"Derecho (ON/QC)","event_date":"2022-05-21","assets_failed":"114","model_top10pct_recall":"0.632","baseline_top10pct_recall":"0.114","model_top10pct_customer_hours_share":"0.736"},{"event":"Québec ice storm","event_date":"2023-04-05","assets_failed":"131","model_top10pct_recall":"0.443","baseline_top10pct_recall":"0.122","model_top10pct_customer_hours_share":"0.422"},{"event":"Québec wildfires (peak hotspot day near assets)","event_date":"2023-06-03","assets_failed":"10","model_top10pct_recall":"0.8","baseline_top10pct_recall":"0.2","model_top10pct_customer_hours_share":"0.879"},{"event":"Ontario ice storm (Orillia/Peterborough)","event_date":"2025-03-30","assets_failed":"161","model_top10pct_recall":"0.472","baseline_top10pct_recall":"0.143","model_top10pct_customer_hours_share":"0.517"},{"event":"Ontario ice storm day 2","event_date":"2025-03-31","assets_failed":"20","model_top10pct_recall":"0.8","baseline_top10pct_recall":"0.2","model_top10pct_customer_hours_share":"0.67"}]

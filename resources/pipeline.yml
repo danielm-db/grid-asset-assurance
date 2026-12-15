@@ -1,0 +1,18 @@
+resources:
+  pipelines:
+    grid_assurance_pipeline:
+      name: grid-assurance-lakeflow-pipeline
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      photon: true
+      channel: CURRENT
+      continuous: false
+      libraries:
+        - file:
+            path: ../src/pipeline/grid_assurance_pipeline.py
+      configuration:
+        grid.raw_path: /Volumes/${var.catalog}/${var.schema}/raw
+        grid.history_start: "2013-01-01"
+      tags:
+        project: grid-asset-assurance

@@ -1,0 +1,80 @@
+resources:
+  jobs:
+    grid_assurance_backfill:
+      name: grid-assurance-01-backfill-public-data
+      description: One-time backfill of public hazard history (2013 → today) and static reference data.
+      tasks:
+        - task_key: ingest_public_backfill
+          notebook_task:
+            notebook_path: ../src/00_ingest_public.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}", mode: backfill}
+          timeout_seconds: 7200
+      tags: {project: grid-asset-assurance}
+
+    grid_assurance_setup:
+      name: grid-assurance-02-setup-synthetic-utility
+      description: Build the synthetic LGC asset registry and simulated OMS history on top of the real hazard history.
+      tasks:
+        - task_key: ingest_incremental
+          notebook_task:
+            notebook_path: ../src/00_ingest_public.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}", mode: incremental}
+        - task_key: synthetic_assets
+          depends_on: [{task_key: ingest_incremental}]
+          notebook_task:
+            notebook_path: ../src/01_synthetic_assets.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}"}
+        - task_key: pipeline_initial
+          depends_on: [{task_key: synthetic_assets}]
+          pipeline_task: {pipeline_id: "${resources.pipelines.grid_assurance_pipeline.id}", full_refresh: false}
+        - task_key: simulate_oms_history
+          depends_on: [{task_key: pipeline_initial}]
+          notebook_task:
+            notebook_path: ../src/02_simulate_oms_history.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}"}
+        - task_key: pipeline_with_oms
+          depends_on: [{task_key: simulate_oms_history}]
+          pipeline_task: {pipeline_id: "${resources.pipelines.grid_assurance_pipeline.id}", full_refresh: false}
+      tags: {project: grid-asset-assurance}
+
+    grid_assurance_refresh:
+      name: grid-assurance-03-refresh-score-brief
+      description: "Operational run: ingest live forecasts/alerts/hotspots → pipeline → GenAI hazard extraction → train/score → GenAI briefs → Lakebase publish → governance."
+      schedule:
+        quartz_cron_expression: "0 0 5,11,17,23 * * ?"
+        timezone_id: America/Toronto
+        pause_status: UNPAUSED
+      tasks:
+        - task_key: ingest_incremental
+          notebook_task:
+            notebook_path: ../src/00_ingest_public.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}", mode: incremental}
+        - task_key: pipeline_refresh
+          depends_on: [{task_key: ingest_incremental}]
+          pipeline_task: {pipeline_id: "${resources.pipelines.grid_assurance_pipeline.id}", full_refresh: false}
+        - task_key: ai_forecast_extraction
+          depends_on: [{task_key: pipeline_refresh}]
+          notebook_task:
+            notebook_path: ../src/04a_ai_forecast_extraction.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}", llm_endpoint: "${var.llm_endpoint}"}
+        - task_key: train_score
+          depends_on: [{task_key: ai_forecast_extraction}]
+          notebook_task:
+            notebook_path: ../src/03_train_score.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}"}
+        - task_key: ai_briefs
+          depends_on: [{task_key: train_score}]
+          notebook_task:
+            notebook_path: ../src/04b_ai_briefs.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}", llm_endpoint: "${var.llm_endpoint}"}
+        - task_key: lakebase_publish
+          depends_on: [{task_key: ai_briefs}]
+          notebook_task:
+            notebook_path: ../src/05_lakebase_publish.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}", instance: "${var.lakebase_instance}", app_principal: "${var.app_principal}"}
+        - task_key: governance
+          depends_on: [{task_key: lakebase_publish}]
+          notebook_task:
+            notebook_path: ../src/06_governance.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}", app_principal: "${var.app_principal}"}
+      tags: {project: grid-asset-assurance}

@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@page { size: 13.333in 7.5in; margin: 0; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #16191D; }
+.slide { width: 13.333in; height: 7.5in; box-sizing: border-box; padding: 0.55in 0.75in; page-break-after: always; overflow: hidden; position: relative; }
+.slide::after { content: "Storm Readiness · Laurentian Grid Co. (illustrative)"; position: absolute; bottom: 0.25in; left: 0.75in; font-size: 10pt; color: #8A9099; }
+.cover { background: #0B2A4A; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+.cover h1 { font-size: 40pt; margin: 0 0 12pt; } .cover p { font-size: 18pt; color: #C9D6E6; }
+h1 { font-size: 26pt; margin: 0 0 14pt; color: #0B2A4A; border-bottom: 3px solid #0B5CAD; padding-bottom: 6pt; }
+h1 + h1 { margin-top: 20pt; }
+p, li { font-size: 14pt; line-height: 1.4; } li { margin-bottom: 5pt; }
+table { border-collapse: collapse; width: 100%; font-size: 12pt; margin: 8pt 0; }
+th { background: #F1F4F8; text-align: left; } th, td { border: 1px solid #D9DEE5; padding: 5pt 8pt; vertical-align: top; }
+blockquote { margin: 10pt 0; padding: 8pt 12pt; background: #F6F8FA; border-left: 4px solid #8A9099; font-size: 12pt; color: #374151; }
+blockquote p { font-size: 12pt; }
+pre { background: #F6F8FA; padding: 10pt; font-size: 11pt; white-space: pre-wrap; } code { font-size: 11pt; }
+strong { color: #0B2A4A; }</style></head><body>
+<section class="slide cover"><h1>Storm Readiness: act on the storm before it hits</h1><p>Grid Asset Assurance & Risk Evaluator · Laurentian Grid Co. (illustrative utility) · built on Databricks</p></section><section class="slide"><h1>1 · The outcome</h1>
+<p><strong>Know which grid assets will fail, and when, before the storm arrives. Then get crews there first.</strong></p>
+<ul>
+<li><strong>~C$21M avoided per major ice storm, conservatively</strong> (C$56M base case), through three levers: crews arriving earlier, clearing the riskiest lines first, and lower regulatory exposure.</li>
+<li><strong>Proven on real Canadian storms.</strong> Replaying the actual weather of the April 2023 Québec ice storm, the tool&#39;s top-10% risk list contained <strong>44% of the assets that failed</strong>, against <strong>12%</strong> for today&#39;s condition-based ranking. For the 2022 derecho the figures were <strong>63% vs 11%</strong>, and for the 2025 Ontario ice storm <strong>47% vs 14%</strong>.</li>
+<li><strong>Ahead of the deadline.</strong> 60 h before the April 2023 storm, the tool said: <em>&quot;Request 96 outside line crews by Mon 07:00, 13 h left.&quot;</em></li>
+<li><strong>One governed platform</strong> from raw Environment Canada data to a crew work order, built on Lakeflow, Unity Catalog, ML/GenAI, Lakebase, Genie and Databricks Apps.</li>
+</ul>
+<blockquote>
+<p>Laurentian Grid Co. (LGC) is fictional. Its 1,782 assets, 1.4M customers, 153 crews and outage history are synthetic, placed on real NRCan grid geography. All weather, wildfire, river and alert data, and all industry figures, are real and cited.</p>
+</blockquote>
+</section>
+<section class="slide"><h1>2 · The problem, in the buyer&#39;s numbers</h1>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Customers out</th>
+<th>Restoration</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Apr 2023 Québec ice storm</td>
+<td><strong>1.125M at once</strong></td>
+<td>23% still out after 48 h</td>
+<td>~115,000 line-worker hours</td>
+</tr>
+<tr>
+<td>Mar 2025 Ontario ice storm (Hydro One)</td>
+<td>&gt;600k cumulative</td>
+<td>Last outage closed May 8</td>
+<td><strong>C$223M</strong>; <strong>C$69.4M of recovery denied</strong> by the OEB</td>
+</tr>
+<tr>
+<td>May 2022 derecho (Hydro One)</td>
+<td>~780k</td>
+<td>~10 days to 90%</td>
+<td>C$92.7M, <strong>2× the storm budget</strong></td>
+</tr>
+<tr>
+<td>Hurricane Fiona (NS Power)</td>
+<td>~415k (80%)</td>
+<td>16 days to the last customer</td>
+<td>C$115M utility cost; C$846M insured</td>
+</tr>
+</tbody></table>
+<p><strong>Why it keeps happening: the warning exists, but nobody acts on it at asset level.</strong></p>
+<ul>
+<li>FERC–NERC on the 2021 Texas freeze: grid operators <em>&quot;all knew from weather forecasts … that an arctic cold front was expected.&quot;</em></li>
+<li>Con Edison / O&amp;R (2023): outside crews <em>&quot;take two or more days to drive … with some crews arriving days after the event.&quot;</em></li>
+<li>Connecticut PURA on Eversource (Isaias) found a failure <em>&quot;to secure adequate resources in a timely manner&quot;</em>. The result was a <strong>US$28.4M penalty plus a 90 bp ROE cut</strong>.</li>
+</ul>
+</section>
+<section class="slide"><h1>3 · What the storm desk gets</h1>
+<p><strong>Opening screen: what is coming, where, when, and what to do now.</strong></p>
+<ol>
+<li><strong>Event bar:</strong> hazard, first asset affected (and how soon), peak, last asset clear, assets and customers at risk.</li>
+<li><strong>Map with time slider:</strong> play the storm hour by hour, using the hourly forecast for live events and the observed record for past storms. Each asset shows as under hazard now, upcoming or passed.</li>
+<li><strong>Outside-crew decision</strong> for the operations director: crews needed vs available, the request deadline, and when crews would arrive. If it is too late for outside crews, it says so and points to spare local crews.</li>
+<li><strong>Depot readiness</strong> for depot supervisors: crews needed vs available, the shortfall, drive times and open work orders.</li>
+<li><strong>Prioritised asset list</strong> for the storm desk coordinator: outage chance, hazard start, drive time, customers and overdue trims. Select assets and create work orders in Lakebase.</li>
+<li><strong>Shift briefing:</strong> an AI-written action plan per region, with a deadline on every action. It uses only the scored facts.</li>
+<li><strong>Ask:</strong> plain-language questions answered by Genie over governed data.</li>
+</ol>
+</section>
+<section class="slide"><h1>4 · Proof: replaying real Canadian storms</h1>
+<p>Each replay treats the weather that was observed as if it had been forecast. The baseline is today&#39;s approach: ranking assets by vegetation and condition, with no weather.</p>
+<table>
+<thead>
+<tr>
+<th>Real storm (date)</th>
+<th>Assets failed</th>
+<th>In the tool&#39;s top 10%</th>
+<th>In the baseline&#39;s top 10%</th>
+<th>Outage hours covered by the tool&#39;s top 10%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Toronto ice storm (2013-12-22)</td>
+<td>77</td>
+<td><strong>51%</strong></td>
+<td>13%</td>
+<td>59%</td>
+</tr>
+<tr>
+<td>Derecho, ON/QC (2022-05-21)</td>
+<td>114</td>
+<td><strong>63%</strong></td>
+<td>11%</td>
+<td>74%</td>
+</tr>
+<tr>
+<td>Québec ice storm (2023-04-05)</td>
+<td>131</td>
+<td><strong>44%</strong></td>
+<td>12%</td>
+<td>42%</td>
+</tr>
+<tr>
+<td>Québec wildfires (2023-06-03)</td>
+<td>10</td>
+<td><strong>80%</strong></td>
+<td>20%</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>Ontario ice storm (2025-03-30)</td>
+<td>161</td>
+<td><strong>47%</strong></td>
+<td>14%</td>
+<td>52%</td>
+</tr>
+</tbody></table>
+<p>Model on unseen 2023–2026 data: ROC-AUC <strong>0.86</strong>, against 0.59 for the baseline. Failures here come from a simulated outage history driven by real weather, calibrated to SAIFI 1.1–2.0 and SAIDI 8–23 h/yr. <strong>The pilot replaces this with LGC&#39;s real outage history.</strong></p>
+</section>
+<section class="slide"><h1>5 · Value: why knowing early is worth money</h1>
+<table>
+<thead>
+<tr>
+<th>Lever</th>
+<th>What changes</th>
+<th>Conservative assumption (evidence)</th>
+<th>Per 2023-scale storm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Crews arriving earlier</strong></td>
+<td>Outside crews requested and staged 24–48 h sooner</td>
+<td>0.5 day saved for the 23% of customers still out at 48 h (industry estimate: &quot;2+ days&quot;)</td>
+<td><strong>C$12.8M</strong></td>
+</tr>
+<tr>
+<td><strong>Clearing the riskiest lines first</strong></td>
+<td>Patrol and clear the top-ranked corridors before the storm</td>
+<td>5% fewer damage locations (trimming studies: 16–48%)</td>
+<td><strong>C$2.5–11.2M</strong></td>
+</tr>
+<tr>
+<td><strong>Lower regulatory exposure</strong></td>
+<td>Timestamped record of what was known and done in the first 48 h</td>
+<td>Avoid one adverse finding in five events (US$28.4M; C$69.4M)</td>
+<td><strong>C$6–14M</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>~C$21M conservative · ~C$56M base</strong></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Payback:</strong> a C$5M/yr programme breaks even on one conservative event every four years. Published infrastructure-mitigation benefit-cost ratios are around <strong>4:1</strong> (NIBS 2019; Global Commission on Adaptation 2019).</li>
+<li><strong>What we don&#39;t claim:</strong> no study isolates &quot;tool → X% faster restoration.&quot; The pilot measures it directly (slide 8).</li>
+</ul>
+</section>
+<section class="slide"><h1>6 · For the executive sponsor (CEO / CFO / VP Operations)</h1>
+<ul>
+<li><strong>Protect the P&amp;L from unrecoverable storm costs.</strong> Regulators now ask whether you were <em>prepared</em>, not just whether costs were <em>incurred</em>.</li>
+<li><strong>Lower SAIDI on major-event days:</strong> about 3M customer-hours avoided per 2023-scale storm in the conservative case.</li>
+<li><strong>Defensible record.</strong> Every score, brief and work order traces back to its source data through Unity Catalog lineage, which is the evidence a prudence review asks for.</li>
+</ul>
+<h1>7 · For the domain owner (Director, Distribution Operations / Vegetation / Asset Management)</h1>
+<ul>
+<li><strong>A ranked list of what to do in the next 24 h</strong>, with a deadline on each action, not a weather map.</li>
+<li><strong>An outside-crew call in seconds:</strong> request by when, how many, or &quot;too late, move these local crews&quot;.</li>
+<li><strong>Vegetation budget aimed at risk:</strong> overdue trims on high-risk feeders surface first.</li>
+<li><strong>Self-serve answers</strong> with Genie, for example <em>&quot;Which depots are short of line crews tonight?&quot;</em></li>
+</ul>
+</section>
+<section class="slide"><h1>8 · Pilot (12 weeks, one winter in shadow mode)</h1>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>Measured from</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hours from risk alert to crew assigned</td>
+<td>Lakebase work-order events</td>
+<td>&lt; 6 h</td>
+</tr>
+<tr>
+<td>Share of very-high-risk assets patrolled or cleared before the hazard</td>
+<td>Work-order completion time vs hazard start</td>
+<td>&gt; 60%</td>
+</tr>
+<tr>
+<td>Top-10% capture on the next real storm</td>
+<td>Model check</td>
+<td>&gt; 2× condition ranking</td>
+</tr>
+<tr>
+<td>Customer-hours vs comparable past storms</td>
+<td>LGC outage system</td>
+<td>−5%</td>
+</tr>
+</tbody></table>
+<p><strong>Next steps:</strong></p>
+<ul>
+<li>Connect LGC&#39;s outage system, asset registry and GIS in place of the synthetic sources. The bronze contracts stay the same.</li>
+<li>Calibrate on 5 years of real outages.</li>
+<li>Add Environment Canada&#39;s high-resolution forecast grids (HRDPS) for denser freezing-rain coverage.</li>
+</ul>
+</section>
+<section class="slide"><h1>Appendix · Architecture</h1>
+<pre><code>Public data (real): ECCC hourly obs, forecasts, alerts · NRCan wildfire hotspots · Water Survey gauges · NRCan grid geometry
+Synthetic LGC systems: asset registry, depots/crews, outage history (simulated from real hazards)
+   → Lakeflow Job + Declarative Pipeline (Auto Loader; bronze → silver → gold; expectations; H3 spatial joins)
+   → Unity Catalog (governed tags, column comments, least-privilege grants, lineage, model registry @champion)
+   → ML (gradient-boosted outage model, time split, real-storm backtests) + GenAI (ai_query hazard extraction, grounded briefs)
+   → Lakebase Postgres (synced risk, briefs, crews and hourly hazard timeline; native work orders and audit trail)
+   → Genie space (8 gold tables) · Databricks App (FastAPI + web UI: map with time slider, crew decision, depots, work orders)
+Refreshed every 6 h (05/11/17/23 ET) by one scheduled job.
+</code></pre>
+<p><strong>Sources:</strong> ECCC MSC GeoMet · NRCan CWFIS, CanVec · LBNL ICE 2.2 · AESO/Brattle 2024 · Con Edison/O&amp;R 2023 Climate Change Resilience Plan · FERC–NERC 2021 · PURA Docket 20-08-03 · OEB EB-2025-0030 · Global Commission on Adaptation 2019 · Canadian Climate Institute 2022 · public releases from Hydro-Québec, Hydro One, NS Power and Toronto Hydro. Full list: <code>docs/sources.md</code>.</p>
+</section></body></html>

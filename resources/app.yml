@@ -1,0 +1,34 @@
+variables:
+  genie_space_id:
+    description: Genie space id (created by scripts/genie_setup.py)
+    default: "01f1f7f89bb514d28b09de0fb296313c"
+
+resources:
+  apps:
+    grid_assurance_app:
+      name: lgc-grid-assurance
+      description: "Laurentian Grid Co. (fictional): grid asset risk evaluator, crew pre-staging and work orders (Lakebase + Genie + GenAI)."
+      source_code_path: ../app
+      resources:
+        - name: lakebase
+          description: Lakebase operational store (synced risk scores + work orders)
+          database:
+            instance_name: ${var.lakebase_instance}
+            database_name: grid_ops
+            permission: CAN_CONNECT_AND_CREATE
+        - name: warehouse
+          description: SQL warehouse for backtest queries
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: llm
+          description: Foundation Model endpoint for on-demand briefs
+          serving_endpoint:
+            name: ${var.llm_endpoint}
+            permission: CAN_QUERY
+        - name: genie
+          description: Genie space over gold tables
+          genie_space:
+            name: LGC Grid Asset Assurance
+            space_id: ${var.genie_space_id}
+            permission: CAN_RUN

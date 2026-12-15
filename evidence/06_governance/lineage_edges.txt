@@ -1,0 +1,50 @@
+-- SELECT DISTINCT source_table_full_name source, target_table_full_name target, entity_type
+        FROM system.access.table_lineage
+        WHERE (target_table_full_name LIKE 'serverless_stable_bm48c2_catalog.grid_assurance.%' OR source_table_full_name LIKE 'serverless_stable_bm48c2_catalog.grid_assurance.%')
+          AND source_table_full_name IS NOT NULL AND target_table_full_name IS NOT NULL ORDER BY target, source
+-- rows: 42
+
+source                                                       | target                                                       | entity_type
+-------------------------------------------------------------+--------------------------------------------------------------+------------
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_hourly | serverless_stable_bm48c2_catalog.grid_assurance.gold_ai_forecast_hazards | JOB        
+serverless_stable_bm48c2_catalog.grid_assurance.silver_alerts_active | serverless_stable_bm48c2_catalog.grid_assurance.gold_ai_forecast_hazards | JOB        
+serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_text | serverless_stable_bm48c2_catalog.grid_assurance.gold_ai_forecast_hazards | JOB        
+serverless_stable_bm48c2_catalog.grid_assurance.silver_alerts_active | serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_assets | serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_fire_hotspots | serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_hourly | serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_text | serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_hydro_day | serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_assets | serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_fire_hotspots | serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_hydro_day | serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_site_day | serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_assets | serverless_stable_bm48c2_catalog.grid_assurance.gold_assets  | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_crews | serverless_stable_bm48c2_catalog.grid_assurance.gold_crews   | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_depots | serverless_stable_bm48c2_catalog.grid_assurance.gold_crews   | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_oms_outages | serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary | serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_oms_outages | serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_oms_outages | serverless_stable_bm48c2_catalog.grid_assurance.gold_outage_training | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily | serverless_stable_bm48c2_catalog.grid_assurance.gold_outage_training | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_oms_outages | serverless_stable_bm48c2_catalog.grid_assurance.gold_outage_training | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.gold_ai_briefs | serverless_stable_bm48c2_catalog.grid_assurance.lb_ai_briefs | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_risk_scored | serverless_stable_bm48c2_catalog.grid_assurance.lb_asset_risk | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.gold_crews   | serverless_stable_bm48c2_catalog.grid_assurance.lb_crews     | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.gold_region_risk_summary | serverless_stable_bm48c2_catalog.grid_assurance.lb_region_risk | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_weather_alerts | serverless_stable_bm48c2_catalog.grid_assurance.silver_alerts_active | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_assets | serverless_stable_bm48c2_catalog.grid_assurance.silver_assets | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_hourly | serverless_stable_bm48c2_catalog.grid_assurance.silver_assets | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_stations | serverless_stable_bm48c2_catalog.grid_assurance.silver_assets | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_sites | serverless_stable_bm48c2_catalog.grid_assurance.silver_assets | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_fire_hotspots | serverless_stable_bm48c2_catalog.grid_assurance.silver_fire_hotspots | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_hourly | serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_hourly | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_text | serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_text | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_daily | serverless_stable_bm48c2_catalog.grid_assurance.silver_hydro_day | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_realtime | serverless_stable_bm48c2_catalog.grid_assurance.silver_hydro_day | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_oms_outages | serverless_stable_bm48c2_catalog.grid_assurance.silver_oms_outages | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_hourly | serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_hourly | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_daily | serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_site_day | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_hourly | serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_site_day | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_sites | serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_site_day | PIPELINE   
+serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_stations | serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_sites | PIPELINE   

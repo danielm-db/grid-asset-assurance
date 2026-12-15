@@ -1,0 +1,11 @@
+-- SELECT asset_type, count(*) assets, sum(customers_served) customers, round(avg(condition_score),2) avg_condition,
+               round(avg(veg_density),2) avg_veg, count(DISTINCT wx_site) wx_sites, round(avg(wx_site_km),1) avg_km_to_wx_site
+        FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_assets GROUP BY asset_type ORDER BY assets DESC
+-- rows: 4
+
+asset_type                | assets | customers | avg_condition | avg_veg | wx_sites | avg_km_to_wx_site
+--------------------------+--------+-----------+---------------+---------+----------+------------------
+TRANSMISSION_LINE_SEGMENT | 962    | 13151052  | 3.28          | 0.54    | 20       | 51.3             
+FEEDER                    | 575    | 1399949   | 3.21          | 0.65    | 20       | 49.5             
+DISTRIBUTION_SUBSTATION   | 173    | 1400005   | 3.22          | 0.07    | 19       | 49.8             
+TRANSMISSION_SUBSTATION   | 72     | 1400005   | 3.25          | 0.08    | 17       | 50.2             

@@ -1,0 +1,79 @@
+{
+  "run_ts": "20261214T190148Z",
+  "mode": "backfill",
+  "sources": {
+    "climate_stations": {
+      "records": 24
+    },
+    "eccc_hourly": {
+      "records": 2419546,
+      "station_years": 336,
+      "seconds": 78
+    },
+    "eccc_daily": {
+      "records": 103130,
+      "station_years": 336,
+      "seconds": 11
+    },
+    "hydro_stations": {
+      "records": 389
+    },
+    "hydro_daily": {
+      "records": 1643644,
+      "stations": 389,
+      "seconds": 36
+    },
+    "hydro_realtime": {
+      "records": 183740
+    },
+    "citypage_forecast": {
+      "records": 173
+    },
+    "weather_alerts": {
+      "records": 56
+    },
+    "cwfis_hotspots_2019": {
+      "records": 423,
+      "archive_mb": 55
+    },
+    "cwfis_hotspots_2020": {
+      "records": 642,
+      "archive_mb": 63
+    },
+    "cwfis_hotspots_2021": {
+      "records": 411,
+      "archive_mb": 116
+    },
+    "cwfis_hotspots_2022": {
+      "records": 334,
+      "archive_mb": 55
+    },
+    "cwfis_hotspots_2023": {
+      "records": 7174,
+      "archive_mb": 216
+    },
+    "cwfis_hotspots_2024": {
+      "records": 411,
+      "archive_mb": 135
+    },
+    "cwfis_hotspots_2025": {
+      "records": 898,
+      "archive_mb": 146
+    },
+    "cwfis_hotspots_recent": {
+      "records": 3
+    },
+    "cwfis_fwi": {
+      "records": 1635
+    },
+    "canvec_QC": {
+      "bytes": 550653
+    },
+    "canvec_ON": {
+      "bytes": 614463
+    },
+    "canadian_disaster_database": {
+      "bytes": 551792
+    }
+  }
+}

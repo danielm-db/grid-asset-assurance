@@ -1,0 +1,14 @@
+command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+env:
+  - name: UC_CATALOG
+    value: serverless_stable_bm48c2_catalog
+  - name: UC_SCHEMA
+    value: grid_assurance
+  - name: LAKEBASE_INSTANCE
+    value: grid-assurance-lb
+  - name: LLM_ENDPOINT
+    valueFrom: llm
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: warehouse
+  - name: GENIE_SPACE_ID
+    valueFrom: genie

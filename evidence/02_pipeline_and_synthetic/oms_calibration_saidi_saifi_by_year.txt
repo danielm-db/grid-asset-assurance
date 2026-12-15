@@ -1,0 +1,21 @@
+-- SELECT year(obs_date) AS year, sum(outages) AS outages, round(sum(customers_interrupted)/1.4e6, 2) AS saifi,
+               round(sum(customer_hours)/1.4e6, 2) AS saidi_hours, round(sum(restoration_cost_cad)/1e6, 2) AS restoration_cost_cad_m
+        FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary GROUP BY 1 ORDER BY 1
+-- rows: 14
+
+year | outages | saifi | saidi_hours | restoration_cost_cad_m
+-----+---------+-------+-------------+-----------------------
+2013 | 1177    | 1.13  | 9.55        | 8.64                  
+2014 | 1190    | 1.32  | 14.84       | 9.48                  
+2015 | 1283    | 1.14  | 9.97        | 10.76                 
+2016 | 1570    | 1.38  | 12.76       | 12.32                 
+2017 | 1473    | 1.47  | 15.74       | 13.53                 
+2018 | 1987    | 1.98  | 20.48       | 18.81                 
+2019 | 2237    | 2.0   | 22.84       | 23.62                 
+2020 | 1531    | 1.35  | 13.88       | 14.47                 
+2021 | 1480    | 1.29  | 11.55       | 12.14                 
+2022 | 1551    | 1.34  | 11.16       | 13.05                 
+2023 | 1273    | 1.25  | 17.16       | 13.52                 
+2024 | 1266    | 1.14  | 8.85        | 10.7                  
+2025 | 1952    | 1.58  | 15.59       | 21.74                 
+2026 | 1300    | 1.08  | 7.75        | 9.9                   

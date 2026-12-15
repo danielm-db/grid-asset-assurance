@@ -1,0 +1,32 @@
+-- SELECT 'bronze_wx_hourly' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_hourly UNION ALL SELECT 'bronze_wx_daily' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_daily UNION ALL SELECT 'bronze_hydro_daily' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_daily UNION ALL SELECT 'bronze_hydro_realtime' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_realtime UNION ALL SELECT 'bronze_forecast_hourly' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_hourly UNION ALL SELECT 'bronze_forecast_text' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_text UNION ALL SELECT 'bronze_weather_alerts' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.bronze_weather_alerts UNION ALL SELECT 'bronze_fire_hotspots' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.bronze_fire_hotspots UNION ALL SELECT 'bronze_assets' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.bronze_assets UNION ALL SELECT 'bronze_oms_outages' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.bronze_oms_outages UNION ALL SELECT 'silver_wx_hourly' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_hourly UNION ALL SELECT 'silver_wx_site_day' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_site_day UNION ALL SELECT 'silver_hydro_day' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.silver_hydro_day UNION ALL SELECT 'silver_fire_hotspots' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.silver_fire_hotspots UNION ALL SELECT 'silver_assets' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.silver_assets UNION ALL SELECT 'silver_forecast_hourly' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_hourly UNION ALL SELECT 'silver_alerts_active' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.silver_alerts_active UNION ALL SELECT 'silver_oms_outages' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.silver_oms_outages UNION ALL SELECT 'gold_asset_hazard_daily' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily UNION ALL SELECT 'gold_asset_forecast_features' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features UNION ALL SELECT 'gold_outage_training' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_outage_training UNION ALL SELECT 'gold_event_day_summary' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary UNION ALL SELECT 'gold_asset_risk_scored' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_risk_scored UNION ALL SELECT 'gold_region_risk_summary' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_region_risk_summary UNION ALL SELECT 'gold_model_backtest' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_model_backtest UNION ALL SELECT 'gold_ai_forecast_hazards' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_ai_forecast_hazards UNION ALL SELECT 'gold_ai_briefs' AS table_name, count(*) AS rows FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_ai_briefs
+-- rows: 27
+
+table_name                   | rows   
+-----------------------------+--------
+silver_wx_hourly             | 2419749
+silver_fire_hotspots         | 10274  
+silver_oms_outages           | 21270  
+bronze_wx_hourly             | 3753522
+bronze_wx_daily              | 164400 
+bronze_hydro_daily           | 1643644
+bronze_hydro_realtime        | 1653119
+bronze_forecast_hourly       | 33216  
+bronze_forecast_text         | 17598  
+bronze_weather_alerts        | 819    
+bronze_fire_hotspots         | 10320  
+bronze_assets                | 7145   
+bronze_oms_outages           | 122156 
+silver_wx_site_day           | 101533 
+silver_hydro_day             | 1635936
+silver_assets                | 1782   
+silver_forecast_hourly       | 4152   
+silver_alerts_active         | 1620   
+gold_asset_hazard_daily      | 9000685
+gold_asset_forecast_features | 1782   
+gold_outage_training         | 9000685
+gold_event_day_summary       | 4237   
+gold_asset_risk_scored       | 12474  
+gold_region_risk_summary     | 798    
+gold_model_backtest          | 6      
+gold_ai_forecast_hazards     | 173    
+gold_ai_briefs               | 157    

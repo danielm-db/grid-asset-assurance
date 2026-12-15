@@ -1,0 +1,27 @@
+-- SELECT risk_rank, asset_id, name, asset_type, region, round(risk_probability,3) p, risk_tier, dominant_hazard,
+               hz_zr_hours, round(hz_max_gust_kmh) gust, customers_served
+        FROM serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_risk_scored WHERE scenario='REPLAY_2023-04-05' ORDER BY risk_rank LIMIT 20
+-- rows: 20
+
+risk_rank | asset_id       | name                                       | asset_type                | region                              | p     | risk_tier | dominant_hazard | hz_zr_hours | gust | customers_served
+----------+----------------+--------------------------------------------+---------------------------+-------------------------------------+-------+-----------+-----------------+-------------+------+-----------------
+1         | LGC-FD-0169-01 | Terrebonne F01                             | FEEDER                    | Saint-Eustache area                 | 0.963 | CRITICAL  | ICE             | 12.0        | 33.0 | 210             
+2         | LGC-TL-00595   | Line seg 00595                             | TRANSMISSION_LINE_SEGMENT | Saint-Jérôme area                   | 0.959 | CRITICAL  | ICE             | 12.0        | 33.0 | 23500           
+3         | LGC-FD-0114-01 | Beauharnois F01                            | FEEDER                    | Vaudreuil area                      | 0.958 | CRITICAL  | ICE             | 12.0        | 33.0 | 552             
+4         | LGC-FD-0140-03 | Mascouche F03                              | FEEDER                    | Saint-Eustache area                 | 0.954 | CRITICAL  | ICE             | 12.0        | 33.0 | 3596            
+5         | LGC-FD-0156-04 | Sainte-Sophie (La Rivière-du-Nord) F04     | FEEDER                    | Saint-Eustache area                 | 0.951 | CRITICAL  | ICE             | 12.0        | 33.0 | 2380            
+6         | LGC-FD-0129-02 | Vaudreuil-Dorion F02                       | FEEDER                    | Vaudreuil area                      | 0.95  | CRITICAL  | ICE             | 12.0        | 33.0 | 447             
+7         | LGC-FD-0161-03 | Saint-Lin–Laurentides F03                  | FEEDER                    | Saint-Eustache area                 | 0.943 | CRITICAL  | ICE             | 12.0        | 33.0 | 1095            
+8         | LGC-FD-0166-01 | Saint-Sauveur (Les Pays-d'en-Haut) F01     | FEEDER                    | Sainte-Adèle - Saint-Sauveur area   | 0.94  | CRITICAL  | ICE             | 12.0        | 33.0 | 396             
+9         | LGC-FD-0074-03 | Mirabel F03                                | FEEDER                    | Vaudreuil area                      | 0.938 | CRITICAL  | ICE             | 12.0        | 33.0 | 1995            
+10        | LGC-FD-0157-02 | Sainte-Thérèse (Thérèse-De Blainville) F02 | FEEDER                    | Laval area                          | 0.937 | CRITICAL  | ICE             | 12.0        | 33.0 | 3743            
+11        | LGC-FD-0149-03 | Rosemère F03                               | FEEDER                    | Laval area                          | 0.937 | CRITICAL  | ICE             | 12.0        | 33.0 | 7244            
+12        | LGC-FD-0156-02 | Sainte-Sophie (La Rivière-du-Nord) F02     | FEEDER                    | Saint-Eustache area                 | 0.935 | CRITICAL  | ICE             | 12.0        | 33.0 | 4386            
+13        | LGC-FD-0153-01 | Sainte-Anne-des-Plaines F01                | FEEDER                    | Saint-Jérôme area                   | 0.931 | CRITICAL  | ICE             | 12.0        | 33.0 | 628             
+14        | LGC-FD-0161-01 | Saint-Lin–Laurentides F01                  | FEEDER                    | Rawdon - Joliette area              | 0.926 | CRITICAL  | ICE             | 12.0        | 33.0 | 1751            
+15        | LGC-FD-0098-01 | Mont-Tremblant F01                         | FEEDER                    | Mont-Tremblant - Sainte-Agathe area | 0.924 | CRITICAL  | ICE             | 12.0        | 33.0 | 1415            
+16        | LGC-FD-0157-03 | Sainte-Thérèse (Thérèse-De Blainville) F03 | FEEDER                    | Saint-Eustache area                 | 0.924 | CRITICAL  | ICE             | 12.0        | 33.0 | 2135            
+17        | LGC-TL-00267   | Line seg 00267                             | TRANSMISSION_LINE_SEGMENT | Saint-Eustache area                 | 0.922 | CRITICAL  | ICE             | 12.0        | 33.0 | 6676            
+18        | LGC-FD-0119-01 | Boisbriand F01                             | FEEDER                    | Mascouche area                      | 0.92  | CRITICAL  | ICE             | 12.0        | 33.0 | 4070            
+19        | LGC-FD-0107-03 | Sainte-Agathe-des-Monts F03                | FEEDER                    | Mont-Tremblant - Sainte-Agathe area | 0.917 | CRITICAL  | ICE             | 12.0        | 33.0 | 2354            
+20        | LGC-FD-0153-03 | Sainte-Anne-des-Plaines F03                | FEEDER                    | Rawdon - Joliette area              | 0.915 | CRITICAL  | ICE             | 12.0        | 33.0 | 1313            

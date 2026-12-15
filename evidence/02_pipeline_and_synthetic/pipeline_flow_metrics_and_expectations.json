@@ -1,0 +1,246 @@
+[
+ {
+  "ts": "2026-12-15T18:20:50.184Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.gold_outage_training",
+  "num_output_rows": 9000685,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:20:33.794Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_hazard_daily",
+  "num_output_rows": 9000685,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:20:12.120Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.gold_asset_forecast_features",
+  "num_output_rows": 1782,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:20:12.068Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.gold_assets",
+  "num_output_rows": 1782,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:58.154Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_site_day",
+  "num_output_rows": 101533,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:48.301Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.silver_assets",
+  "num_output_rows": 1782,
+  "expectations": [
+   {
+    "dataset": "serverless_stable_bm48c2_catalog.grid_assurance.silver_assets",
+    "failed_records": 0,
+    "name": "has_customers",
+    "passed_records": 1782
+   },
+   {
+    "dataset": "serverless_stable_bm48c2_catalog.grid_assurance.silver_assets",
+    "failed_records": 0,
+    "name": "unique_asset_ids",
+    "passed_records": 1782
+   }
+  ],
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:38.527Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.gold_event_day_summary",
+  "num_output_rows": 4237,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:38.084Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.silver_hydro_day",
+  "num_output_rows": 1635936,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:32.550Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.silver_fire_hotspots",
+  "num_output_rows": 10274,
+  "expectations": [
+   {
+    "dataset": "serverless_stable_bm48c2_catalog.grid_assurance.silver_fire_hotspots",
+    "failed_records": 0,
+    "name": "valid_point",
+    "passed_records": 10274
+   }
+  ],
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:32.526Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_hourly",
+  "num_output_rows": 4152,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:32.455Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_hourly",
+  "num_output_rows": 2419749,
+  "expectations": [
+   {
+    "dataset": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_hourly",
+    "failed_records": 2,
+    "name": "valid_ts",
+    "passed_records": 2419749
+   }
+  ],
+  "dropped_records": 2
+ },
+ {
+  "ts": "2026-12-15T18:19:32.418Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.silver_alerts_active",
+  "num_output_rows": 1620,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:32.387Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.silver_forecast_text",
+  "num_output_rows": 2249,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:28.474Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.silver_wx_sites",
+  "num_output_rows": 24,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:28.469Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.gold_crews",
+  "num_output_rows": 153,
+  "expectations": null,
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:28.336Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.silver_oms_outages",
+  "num_output_rows": 21270,
+  "expectations": [
+   {
+    "dataset": "serverless_stable_bm48c2_catalog.grid_assurance.silver_oms_outages",
+    "failed_records": 0,
+    "name": "valid_outage",
+    "passed_records": 21270
+   }
+  ],
+  "dropped_records": 0
+ },
+ {
+  "ts": "2026-12-15T18:19:10.560Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_daily",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:08.128Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_hourly",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:08.064Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_text",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:08.032Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_assets",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:08.024Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_fire_hotspots",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:08.003Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_crews",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:07.993Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_weather_alerts",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:07.972Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_realtime",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:07.963Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_daily",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:07.943Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_hydro_stations",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:07.934Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_forecast_hourly",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:19:01.644Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_oms_outages",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:18:59.284Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_depots",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ },
+ {
+  "ts": "2026-12-15T18:18:58.683Z",
+  "flow": "serverless_stable_bm48c2_catalog.grid_assurance.bronze_wx_stations",
+  "num_output_rows": null,
+  "expectations": null,
+  "dropped_records": null
+ }
+]
