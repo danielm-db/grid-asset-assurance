@@ -5,7 +5,7 @@
 # MAGIC * **Train/test split:** time-based. Train on 2013–2022, test on 2023 → today. The test set contains the real Apr-2023 ice storm,
 # MAGIC   the Jun-2023 Québec wildfires and the Mar-2025 Ontario ice storm.
 # MAGIC * **Baseline:** what a utility does without hazard forecasts, i.e. rank assets by static vegetation/condition ("calendar" programme).
-# MAGIC * **Registry:** MLflow → Unity Catalog `<catalog>.<schema>.outage_risk_model`, alias `champion`.
+# MAGIC * **Registry:** MLflow → Unity Catalog `<catalog>.<schema>.outage_risk_model`, aliases `challenger` (every run) and `champion` (promoted only through the backtest gate).
 # MAGIC * **Scoring:** (a) **LIVE**, from today's ECCC forecasts/alerts + CWFIS hotspots + river gauges; (b) **REPLAY**, historical storm days
 # MAGIC   scored as if the observed hazard had been forecast. Replay shows what the tool would have flagged 24–48 h ahead.
 
@@ -92,38 +92,83 @@ EVIDENCE["metrics"] = {k: round(v, 4) for k, v in m.items()}
 
 from mlflow import MlflowClient
 client = MlflowClient()
-latest = max(int(v.version) for v in client.search_model_versions(f"name='{FQ}.outage_risk_model'"))
-client.set_registered_model_alias(f"{FQ}.outage_risk_model", "champion", latest)
-EVIDENCE["registered_model"] = {"name": f"{FQ}.outage_risk_model", "version": latest, "alias": "champion", "run_id": run_id}
+MODEL_NAME = f"{FQ}.outage_risk_model"
+challenger_version = max(int(v.version) for v in client.search_model_versions(f"name='{MODEL_NAME}'"))
+client.set_registered_model_alias(MODEL_NAME, "challenger", challenger_version)
 
 # COMMAND ----------
 
-# MAGIC %md ## Event backtests on REAL storm days: of the assets that failed, how many were in the model's top-10% risk list?
-# MAGIC The comparison is against the calendar baseline on the same day. The prediction is 24–48 h ahead if the observed hazard had been forecast.
+# MAGIC %md ## Event backtests on REAL storm days, and the champion/challenger promotion gate
+# MAGIC Of the assets that failed on each real storm day, how many were in the top 10% of the risk list, compared with the calendar baseline?
+# MAGIC Every run trains a **challenger**. It replaces `@champion` only if it is materially better on these storms
+# MAGIC (mean top-10% recall at least +0.02) and no worse on unseen 2023+ data (ROC-AUC within 0.005). Otherwise the champion keeps scoring.
+# MAGIC Retraining noise therefore cannot change the scores operations rely on, and a genuine drift improvement is promoted automatically. Every decision is logged.
 
 # COMMAND ----------
 
 EVENTS = {"2022-05-21": "Derecho (ON/QC)", "2023-04-05": "Québec ice storm", "2023-06-03": "Québec wildfires (peak hotspot day near assets)",
           "2025-03-30": "Ontario ice storm (Orillia/Peterborough)", "2025-03-31": "Ontario ice storm day 2", "2013-12-22": "Toronto ice storm"}
-bt_rows = []
-for day, label in EVENTS.items():
-    d = t.where(F.col("obs_date") == day).toPandas()
-    if d.empty:
-        continue
-    d["p"] = model.predict_proba(prep(d))[:, 1]
-    d["base"] = d.veg_density.fillna(0.5) * d.overhead_pct.fillna(0.5) * (6 - d.condition_score)
-    k = max(1, int(0.10 * len(d)))
-    top_m, top_b = d.nlargest(k, "p"), d.nlargest(k, "base")
-    pos = d.label_outage.sum()
-    ch = d.customer_hours.sum()
-    bt_rows.append({"event_date": day, "event": label, "assets": len(d), "assets_failed": int(pos),
-                    "customer_hours": round(float(ch)),
-                    "model_top10pct_recall": round(top_m.label_outage.sum() / pos, 3) if pos else None,
-                    "baseline_top10pct_recall": round(top_b.label_outage.sum() / pos, 3) if pos else None,
-                    "model_top10pct_customer_hours_share": round(top_m.customer_hours.sum() / ch, 3) if ch else None,
-                    "baseline_top10pct_customer_hours_share": round(top_b.customer_hours.sum() / ch, 3) if ch else None,
-                    "max_zr_hours_observed": float(d.zr_hours.max()), "max_gust_kmh_observed": float(d.max_gust_kmh.max()),
-                    "max_fire_hotspots_10km": int(d.fire_hotspots_10km.max())})
+EVENT_DATA = {day: t.where(F.col("obs_date") == day).toPandas() for day in EVENTS}
+
+
+def backtest(mdl):
+    rows = []
+    for day, label in EVENTS.items():
+        d = EVENT_DATA[day].copy()
+        if d.empty:
+            continue
+        d["p"] = mdl.predict_proba(prep(d))[:, 1]
+        d["base"] = d.veg_density.fillna(0.5) * d.overhead_pct.fillna(0.5) * (6 - d.condition_score)
+        k = max(1, int(0.10 * len(d)))
+        top_m, top_b = d.nlargest(k, "p"), d.nlargest(k, "base")
+        pos, ch = d.label_outage.sum(), d.customer_hours.sum()
+        rows.append({"event_date": day, "event": label, "assets": len(d), "assets_failed": int(pos),
+                     "customer_hours": round(float(ch)),
+                     "model_top10pct_recall": round(top_m.label_outage.sum() / pos, 3) if pos else None,
+                     "baseline_top10pct_recall": round(top_b.label_outage.sum() / pos, 3) if pos else None,
+                     "model_top10pct_customer_hours_share": round(top_m.customer_hours.sum() / ch, 3) if ch else None,
+                     "baseline_top10pct_customer_hours_share": round(top_b.customer_hours.sum() / ch, 3) if ch else None,
+                     "max_zr_hours_observed": float(d.zr_hours.max()), "max_gust_kmh_observed": float(d.max_gust_kmh.max()),
+                     "max_fire_hotspots_10km": int(d.fire_hotspots_10km.max())})
+    return rows
+
+
+def mean_recall(rows):
+    v = [r["model_top10pct_recall"] for r in rows if r["model_top10pct_recall"] is not None]
+    return float(np.mean(v)) if v else 0.0
+
+
+challenger = model
+ch_rows, ch_auc = backtest(challenger), m["test_roc_auc"]
+try:
+    champion_version = int(client.get_model_version_by_alias(MODEL_NAME, "champion").version)
+    champion = mlflow.sklearn.load_model(f"models:/{MODEL_NAME}@champion")
+    cp_rows = backtest(champion)
+    cp_auc = roc_auc_score(test.label_outage, champion.predict_proba(Xte)[:, 1], sample_weight=test.w)
+except Exception as e:  # first run: no champion yet
+    print("no champion yet:", e)
+    champion_version, champion, cp_rows, cp_auc = None, None, [], -1.0
+
+RECALL_MARGIN, AUC_TOLERANCE = 0.02, 0.005
+promote = champion is None or (mean_recall(ch_rows) >= mean_recall(cp_rows) + RECALL_MARGIN and ch_auc >= cp_auc - AUC_TOLERANCE)
+if promote:
+    client.set_registered_model_alias(MODEL_NAME, "champion", challenger_version)
+    model, bt_rows, serving_version = challenger, ch_rows, challenger_version
+else:
+    model, bt_rows, serving_version = champion, cp_rows, champion_version
+decision = {"evaluated_at": pd.Timestamp.utcnow().isoformat(), "champion_version_before": champion_version,
+            "challenger_version": challenger_version, "promoted": bool(promote), "serving_version": serving_version,
+            "champion_mean_top10_recall": round(mean_recall(cp_rows), 4), "challenger_mean_top10_recall": round(mean_recall(ch_rows), 4),
+            "champion_test_roc_auc": round(float(cp_auc), 4), "challenger_test_roc_auc": round(float(ch_auc), 4),
+            "rule": f"promote if mean recall >= champion + {RECALL_MARGIN} and ROC-AUC >= champion - {AUC_TOLERANCE}"}
+print(json.dumps(decision, indent=2))
+spark.createDataFrame(pd.DataFrame([decision]).astype(str)).write.mode("append").option("mergeSchema", "true").saveAsTable(f"{FQ}.gold_model_promotion_log")
+EVIDENCE["promotion_decision"] = decision
+EVIDENCE["registered_model"] = {"name": MODEL_NAME, "version": serving_version, "alias": "champion", "challenger_version": challenger_version, "run_id": run_id}
+if not promote:  # report the serving model's metrics, not the rejected challenger's
+    EVIDENCE["challenger_metrics"] = {k: round(v, 4) for k, v in m.items()}
+    EVIDENCE["metrics"] = {**EVIDENCE["metrics"], "test_roc_auc": round(float(cp_auc), 4)}
+
 bt = pd.DataFrame(bt_rows)
 print(bt.to_string(index=False))
 spark.createDataFrame(bt).write.mode("overwrite").option("overwriteSchema", "true").saveAsTable(f"{FQ}.gold_model_backtest")
@@ -242,7 +287,7 @@ S["expected_customer_hours"] = (S.expected_customers_out * S.expected_duration_h
 S["value_at_risk_cad_conservative"] = (S.expected_customer_hours * 4.20).round(0)  # ICE floor C$/kWh × 1 kWh/h
 S["value_at_risk_cad_base"] = (S.expected_customer_hours * 11.64).round(0)          # Alberta residential VoLL
 S["risk_rank"] = S.groupby("scenario").risk_probability.rank(ascending=False, method="first").astype(int)
-S["model_version"] = latest
+S["model_version"] = serving_version
 S["scored_at"] = pd.Timestamp.utcnow().tz_localize(None)
 # ── hourly hazard timeline for the map time-slider (observed for REPLAY, forecast for LIVE) ─────────────
 win = S.groupby("scenario").agg(t0=("as_of_ts", "min"), t1=("hazard_end_ts", "max")).reset_index()

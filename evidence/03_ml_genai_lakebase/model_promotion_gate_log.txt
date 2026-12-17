@@ -1,0 +1,8 @@
+# Champion/challenger promotion gate (src/03_train_score.py), table gold_model_promotion_log
+# Every run trains a challenger; @champion moves only on a material backtest improvement. Rows 20:25-20:27 are retries of one run that failed later in scoring; 20:29 is the successful re-run. All kept version 8.
+
+evaluated_at | champion_version_before | challenger_version | promoted | serving_version | champion_mean_top10_recall | challenger_mean_top10_recall | champion_test_roc_auc | challenger_test_roc_auc | rule
+2026-12-17T20:25:22.448331+00:00 | 8 | 17 | False | 8 | 0.6088 | 0.6072 | 0.8583 | 0.8592 | promote if mean recall >= champion + 0.02 and ROC-AUC >= champion - 0.005
+2026-12-17T20:26:34.173415+00:00 | 8 | 18 | False | 8 | 0.6088 | 0.6072 | 0.8583 | 0.8592 | promote if mean recall >= champion + 0.02 and ROC-AUC >= champion - 0.005
+2026-12-17T20:27:27.879995+00:00 | 8 | 19 | False | 8 | 0.6088 | 0.6072 | 0.8583 | 0.8592 | promote if mean recall >= champion + 0.02 and ROC-AUC >= champion - 0.005
+2026-12-17T20:29:01.970750+00:00 | 8 | 20 | False | 8 | 0.6088 | 0.6072 | 0.8583 | 0.8592 | promote if mean recall >= champion + 0.02 and ROC-AUC >= champion - 0.005

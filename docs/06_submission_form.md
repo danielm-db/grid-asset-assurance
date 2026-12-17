@@ -46,9 +46,11 @@ Where I changed course because of what it produced:
 
 5. I also used AI to check the AI. I added an LLM-judge groundedness check that compares every AI briefing with the facts it was written from, and fails the job if more than 20% are flagged. Its first run failed with 106 of 161 briefs flagged: my prompt demanded a deadline for every action, so the model invented clock times when the forecast had none. I moved deadline calculation into code and passed the results in as facts. Flagged briefs fell to 13, and numbers not found in the facts fell to zero.
 
+6. When the scheduled retrain shifted the storm backtests from run to run, I added a champion/challenger gate. A new model is promoted only if it is materially better on the real-storm backtests, so the scores operations rely on stay stable.
+
 What I decided myself: the use case, the fictional utility on real geography, the conservative value haircuts, human confirmation for every write, and no sales content or emojis in the operator app.
 
-Key decisions and trade-offs (20 are documented in docs/03_decisions_tradeoffs.md):
+Key decisions and trade-offs (22 are documented in docs/03_decisions_tradeoffs.md):
 
 - Real public hazard data with synthetic utility data. Customer data was not allowed, and the real storm footprints keep the case credible. Trade-off: accuracy reflects a simulated damage function, until real outage history is swapped in through the fixed bronze schemas.
 - Time-split training and replays of real storms, compared with today's condition-based ranking. This measures lift against what utilities actually do. Trade-off: fewer test storms.
