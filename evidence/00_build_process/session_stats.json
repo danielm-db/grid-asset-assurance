@@ -1,0 +1,70 @@
+{
+  "tool": "Claude Code (CLI agent)",
+  "session_start_utc": "2026-12-14T18:30:30.947Z",
+  "session_end_utc": "2026-12-17T19:56:22.443Z",
+  "human_prompts": 55,
+  "tool_calls_by_type": {
+    "Bash": 238,
+    "Write": 51,
+    "Read": 21,
+    "browser:wait_for": 19,
+    "browser:navigate_page": 16,
+    "browser:take_screenshot": 16,
+    "browser:click": 11,
+    "Agent": 8,
+    "browser:evaluate_script": 8,
+    "browser:take_snapshot": 6,
+    "ToolSearch": 4,
+    "WebSearch": 3,
+    "browser:fill": 3,
+    "AskUserQuestion": 2,
+    "WebFetch": 2,
+    "Edit": 1,
+    "Skill": 1,
+    "browser:new_page": 1,
+    "browser:resize_page": 1,
+    "browser:list_console_messages": 1
+  },
+  "notable_commands": {
+    "curl": 28,
+    "pdftotext": 6,
+    "bundle deploy": 42,
+    "bundle run": 26,
+    "apps deploy": 23,
+    "git push": 6
+  },
+  "sub_agents": [
+    {
+      "started_utc": "2026-12-14T18:39:17.721Z",
+      "task": "Research utility outage cost news"
+    },
+    {
+      "started_utc": "2026-12-14T18:39:30.002Z",
+      "task": "Verify Canadian open datasets"
+    },
+    {
+      "started_utc": "2026-12-14T18:49:05.660Z",
+      "task": "Research advance-warning mitigation value"
+    },
+    {
+      "started_utc": "2026-12-14T20:40:15.374Z",
+      "task": "Ops director UX review of app"
+    },
+    {
+      "started_utc": "2026-12-14T20:40:29.144Z",
+      "task": "Product designer UX review of app"
+    },
+    {
+      "started_utc": "2026-12-15T18:02:03.857Z",
+      "task": "Persona review of rebuilt app screenshots"
+    },
+    {
+      "started_utc": "2026-12-15T20:57:22.260Z",
+      "task": "Judge app productivity and readiness"
+    },
+    {
+      "started_utc": "2026-12-15T21:20:28.400Z",
+      "task": "Re-judge rebuilt assistant-centric app"
+    }
+  ]
+}

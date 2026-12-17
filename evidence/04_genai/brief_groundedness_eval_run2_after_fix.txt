@@ -1,0 +1,21 @@
+# Run 2 (after fix): same LLM-judge groundedness check after grounding deadlines and the trim threshold in facts_json
+
+briefs | avg_score | needs_review | supported | derived | unsupported | numbers_checked | numbers_not_in_facts | parse_failures
+161 | 4.91 | 13 | 2632 | 813 | 14 | 3446 | 0 | 0
+
+score | briefs
+3 | 1
+4 | 12
+5 | 148
+
+# Remaining flagged briefs (sample)
+Replay: Ontario ice storm (Orillia/Peterborough) (2025-03-30) | Rawdon - Joliette area | 3 | [{"claim":"Only 9 local crews","label":"unsupported","why":"Depot totals are 6 + 4 = 10 crews, not 9."}]
+
+Replay: Derecho (ON/QC) (2022-05-21) | Sainte-Marie-de-Beauce area | 4 | [{"claim":"Hold one line crew in reserve for F01, Saint-Georges F02 and LGC-TL-00290","label":"unsupported","why":"Both line crews already staged in action 1; none left for reserve"}]
+
+Replay: Québec ice storm (2023-04-05) | Dorval Lodge area | 4 | [{"claim":"Vegetation work completed by Wed 05 Apr 09:00 ET","label":"unsupported","why":"09:00 is the action deadline, not a completion time; travel alone is 2.9 h."}]
+
+Replay: Derecho (ON/QC) (2022-05-21) | Saint-Georges-de-Beauce area | 4 | [{"claim":"The deadline has not passed","label":"unsupported","why":"With a null deadline, it cannot be known whether it has passed"}]
+
+Replay: Derecho (ON/QC) (2022-05-21) | Vaughan - Richmond Hill - Markham | 4 | [{"claim":"Stage 4 LINE crews at DEP-01","label":"unsupported","why":"DEP-01 has 6 LINE crews; the figure 4 is not in the facts."}]
+

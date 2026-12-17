@@ -277,6 +277,45 @@ strong { color: #0B2A4A; }</style></head><body>
 </tbody></table>
 <p><strong>The ask:</strong> agree on the two storms to replay and name a data owner on your side.</p>
 </section>
+<section class="slide"><h1>9 · How I built it: AI as a force multiplier</h1>
+<p><strong>One builder, about three days, with Claude Code (CLI coding agent) as pair-builder.</strong> I set direction and made the calls; the agent researched, coded, deployed, tested in a browser, and reviewed.</p>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>What the AI did</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Value research</td>
+<td>3 sub-agents in parallel on outage costs, open-data checks and early-warning evidence, then re-verified the primary PDFs</td>
+<td>The lever model behind C$21M, in minutes instead of days</td>
+</tr>
+<tr>
+<td>API probing</td>
+<td>Found freezing rain only at 21 staffed stations, a filter that silently returned nothing, and a wildfire service down (502)</td>
+<td>Station-based hazard footprints and archive files, decided before writing code</td>
+</tr>
+<tr>
+<td>Calibration</td>
+<td>Flagged my first simulation as impossible (SAIDI 67–226 h/yr vs about 8 in Canada)</td>
+<td>Fixed the double counting; recalibrated to SAIDI 8–23 h</td>
+</tr>
+<tr>
+<td>Independent review</td>
+<td>Persona agents plus 2 judge agents: &quot;not pilot-ready&quot;</td>
+<td>Rebuilt as an assistant that proposes and a person who confirms; database guard rails</td>
+</tr>
+<tr>
+<td>AI checks AI</td>
+<td>LLM-judge groundedness gate on 161 briefs failed: the model invented deadlines</td>
+<td>Deadlines computed in code; flagged briefs 106 → 13, invented numbers → 0</td>
+</tr>
+</tbody></table>
+<p><strong>Mine, not the AI&#39;s:</strong> the use case, the conservative haircuts, human confirmation for every write, and no sales content or emojis in the operator app.
+55 prompts · 8 sub-agents · 237 shell commands · 42 bundle deploys. Full log: <code>evidence/00_build_process/</code>.</p>
+</section>
 <section class="slide"><h1>Appendix · Architecture</h1>
 <pre><code>Public data (real): ECCC hourly obs, forecasts, alerts · NRCan wildfire hotspots · Water Survey gauges · NRCan grid geometry
 Synthetic LGC systems: asset registry, depots/crews, outage history (simulated from real hazards)

@@ -33,20 +33,22 @@ Architecture: public data APIs feed a Unity Catalog Volume, then the Lakeflow pi
 Safety by design: the AI can read and propose but only a named person can confirm a change. The database blocks double-booking a crew and the app cannot delete records. A training mode replays real past storms for drills, kept separate from live operations.
 
 ## What AI tools did you use, and what was your workflow? What decisions and trade-offs did you have to make for your build?
-**AI tools and workflow.** I built the prototype with Claude Code (a CLI agent) as a pair-builder. I set direction and made the judgement calls; the agent did research, API probing, coding, deployment and debugging.
+<!-- Plain text: paste as is. -->
+I built this alone in about three days with Claude Code, Anthropic's command-line coding agent, as my pair-builder. My workflow: I set the direction and made the judgement calls. The agent researched, probed the data APIs, wrote and deployed every stage through Databricks Asset Bundles and the CLI, drove the deployed app in a browser with Chrome DevTools MCP to check it, and ran sub-agents to review my work. Over the session that came to 55 prompts from me, 8 sub-agents, 237 shell commands, 42 bundle deployments and 23 app deployments. The full log, with session stats generated from the transcript, is in evidence/00_build_process/.
 
-- **Parallel research agents.** These agents gathered:
-  - outage costs from Canadian news and regulator filings;
-  - checks that each open-data endpoint actually responds;
-  - the evidence chain linking advance warning, mitigation and avoided cost.
+Where it was a genuine force multiplier:
+1. Research. Three sub-agents ran in parallel on Canadian outage costs, on checking that each open-data API actually responds, and on evidence linking advance warning to avoided damage. When I pushed ("there is a connection between knowing an event is coming and mitigating cost, find it"), that became the three-lever value model. The agent then reopened the primary PDFs to verify the key quotes, and used SEC filings to resolve a conflict between sources on the Eversource penalty.
+2. API probing before building. The agent found that freezing rain is only reported at 21 staffed airport stations, that one API filter silently returned nothing, and that the wildfire map service was down. I changed the design to station-based hazard footprints and archive files before writing any pipeline code.
 
-  The agent then reopened the primary PDFs to verify key quotes; unverified items are labelled.
-- **Probe before building.** Live API probes found that freezing rain is only reported at staffed airport stations, that one filter silently returned nothing, and that the wildfire WFS endpoint was down. Each finding changed the design before code was written.
-- **Validate against the real world.** The first outage simulation produced unrealistic reliability numbers (SAIDI of 67–226 h/yr). The agent diagnosed the causes, which were customer double counting and drizzle weighted like rain, and recalibrated to SAIFI 1.1–2.0 and SAIDI 8–23 h.
-- **Independent persona reviews.** Separate agents reviewed the app as a storm-desk coordinator, depot supervisor, operations director and product designer, and a judge agent rated pilot readiness. That led to two rebuilds, from Streamlit to a custom web front end, and finally to an assistant-centric design.
-- **Infrastructure as code.** Everything is deployed with a Databricks Asset Bundle and CLI, and every run's output is captured as text evidence.
+Where I changed course because of what it produced:
+3. My first outage simulation gave SAIDI of 67 to 226 hours per customer per year, which is impossible (Canada is about 8). The agent flagged it, traced it to customers counted twice and drizzle weighted like freezing rain, and recalibrated it to 8 to 23 hours. Without that, every backtest and deck number would have rested on bad data.
+4. I asked independent persona agents and two judge agents to rate the app as a real storm-desk tool. The first judge said it was not pilot-ready. That is why the app became an assistant that proposes work orders and a person who confirms them. The second judge's findings became database-level guard rails: an atomic confirm, no double-booking of crews, a safety buffer on the crew-request deadline, and a reset that refuses live data.
 
-**Key decisions and trade-offs** (20 are documented in `docs/03_decisions_tradeoffs.md`):
+5. I also used AI to check the AI. I added an LLM-judge groundedness check that compares every AI briefing with the facts it was written from, and fails the job if more than 20% are flagged. Its first run failed with 106 of 161 briefs flagged: my prompt demanded a deadline for every action, so the model invented clock times when the forecast had none. I moved deadline calculation into code and passed the results in as facts. Flagged briefs fell to 13, and numbers not found in the facts fell to zero.
+
+What I decided myself: the use case, the fictional utility on real geography, the conservative value haircuts, human confirmation for every write, and no sales content or emojis in the operator app.
+
+Key decisions and trade-offs (20 are documented in docs/03_decisions_tradeoffs.md):
 
 - Real public hazard data with synthetic utility data. Customer data was not allowed, and the real storm footprints keep the case credible. Trade-off: accuracy reflects a simulated damage function, until real outage history is swapped in through the fixed bronze schemas.
 - Time-split training and replays of real storms, compared with today's condition-based ranking. This measures lift against what utilities actually do. Trade-off: fewer test storms.
@@ -57,7 +59,7 @@ Safety by design: the AI can read and propose but only a named person can confir
 - Airport stations for freezing-rain observations. Direct, auditable observations. Trade-off: sparse coverage, which production would fill with HRDPS forecast grids.
 - A conservative value model with explicit haircuts. Defensible, sourced figures. Trade-off: a lower headline number.
 
-**Measured run cost:** about 300 DBU/day, roughly US$15k a year at list price. About 85% of that is LLM extraction every 6 hours, which a re-read-only-changed-forecasts gate would cut.
+Measured run cost: about 300 DBU/day, roughly US$15k a year at list price. About 85% of that is LLM extraction every 6 hours, which a re-read-only-changed-forecasts gate would cut.
 
 ## What are the business outcomes and impact?
 - **About C$21M avoided per major ice storm, conservatively (C$56M base case),** from three sourced levers:

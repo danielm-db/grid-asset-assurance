@@ -67,6 +67,11 @@ resources:
           notebook_task:
             notebook_path: ../src/04b_ai_briefs.py
             base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}", llm_endpoint: "${var.llm_endpoint}"}
+        - task_key: ai_brief_eval
+          depends_on: [{task_key: ai_briefs}]
+          notebook_task:
+            notebook_path: ../src/04c_ai_brief_eval.py
+            base_parameters: {catalog: "${var.catalog}", schema: "${var.schema}", llm_endpoint: "${var.llm_endpoint}"}
         - task_key: lakebase_publish
           depends_on: [{task_key: ai_briefs}]
           notebook_task:

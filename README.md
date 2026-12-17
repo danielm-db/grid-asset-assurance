@@ -18,6 +18,18 @@
 
 **Evaluators: start with [`evidence/`](evidence/README.md)**. It holds text output from every stage of the real run. **Deck:** [`deck/deck.pdf`](deck/deck.pdf).
 
+## How I built it (AI-first)
+I built this in about three days, alone, with **Claude Code** (Anthropic's CLI coding agent) as my pair-builder. I set the direction and made the calls; the agent researched, probed the APIs, wrote and deployed every stage, drove the app in a browser, and ran independent reviews. Full account: [`evidence/00_build_process/ai_build_log.md`](evidence/00_build_process/ai_build_log.md), with counts generated from the session transcript in `session_stats.json`.
+
+- **Force multiplier:**
+  - Three research sub-agents ran in parallel and built the cost and early-warning evidence chain in minutes. The agent then reopened the primary PDFs to verify the key quotes.
+  - Live API probes changed the design before any code was written. Freezing rain turned out to be reported only at 21 staffed stations, one filter silently returned nothing, and the wildfire WFS was down.
+- **Course changes from AI output:**
+  - The agent flagged my first outage simulation as impossible (SAIDI 67–226 h/yr) and recalibrated it to 8–23 h.
+  - Persona and judge agents rated the app "not pilot-ready". That led to the assistant-centric propose-and-confirm design and to database-level guard rails.
+- **AI checking AI:** an LLM-judge groundedness gate (`src/04c_ai_brief_eval.py`) failed its first run because the briefs contained invented deadlines. I moved deadline maths into code; flagged briefs went from 106 to 13 of 161.
+- **Session totals:** 55 prompts · 8 sub-agents · 237 shell commands · 42 bundle deploys · 23 app deploys · 16 agent-driven browser screenshots.
+
 ## The app (Databricks App on Lakebase): an assistant you can give orders to
 Built for three personas: the **storm desk coordinator**, the **depot supervisor** and the **operations director**.
 - **The assistant is the centerpiece.** Ask in plain language, for example *"Position crews now at the 10 feeders with the most customers at risk"*. It calls tools: situation, asset search, crew availability, and Genie for history and analytics. It returns **one proposal** to create the work orders *and* assign crews, with an impact preview: customers covered, customer-hours at stake and avoided, value to customers, crews arriving before the hazard, and depot capacity warnings. **Nothing is written until you click Confirm.** Every proposal and decision is logged in `ops.ai_proposals`.

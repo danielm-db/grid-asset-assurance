@@ -54,6 +54,11 @@ for (scen, label, region), g in S.groupby(["scenario", "scenario_label", "region
         "outside_crew_request_deadline_eastern": et(hc.mutual_aid_decision_by_ts.min()),
         "hours_left_to_decide_mutual_aid": None if pd.isna(hc.hours_to_mutual_aid_decision.min()) else float(hc.hours_to_mutual_aid_decision.min()),
         "max_crew_travel_h_from_depot": float(hc.crew_travel_h.max()),
+        # Deadlines are computed here, never by the LLM (04c groundedness eval caught invented clock times when onset was missing)
+        "action_deadline_eastern": None if pd.isna(hc.hazard_onset_ts.min()) else et(pd.Timestamp(hc.hazard_onset_ts.min()) - pd.Timedelta(hours=float(hc.crew_travel_h.max()) + 2)),
+        "action_deadline_rule": "earliest hazard onset minus the longest crew drive time minus a 2 h safety buffer",
+        "vegetation_overdue_threshold_days": 1095,
+        "overdue_trim_assets": [a for a in top.asset_id.astype(str)[top.days_since_trim.fillna(0) > 1095]],
         "observed_or_forecast_hazards": {"max_freezing_rain_h": float(g.hz_zr_hours.max()), "max_gust_kmh": float(g.hz_max_gust_kmh.max()),
                                          "max_fire_hotspots_10km": int(g.hz_fire_hotspots_10km.max()), "max_river_pctile": round(float(g.hz_river_pctile.max()), 3)},
         "top_assets": top[["asset_id", "name", "asset_type", "risk_tier", "dominant_hazard", "customers_served",
@@ -69,11 +74,12 @@ Use exactly this structure in markdown, max 200 words:
 ### Situation
 One sentence: hazard, when it starts and ends, customers on high-risk feeders.
 ### Actions
-3-5 numbered actions. Each names assets or depots, the crew type and count, and a deadline (e.g. "by Mon 17:00 ET, 2 h before onset").
+3-5 numbered actions. Each names assets or depots and the crew type and count, using only crews listed in depots_and_crews.
+Deadlines: use only action_deadline_eastern or outside_crew_request_deadline_eastern, quoted exactly. If both are null, write "as soon as possible (no onset time in the forecast)". Never write any other clock time.
 ### Outside crews
 One line: request or not, how many, and why. If the request deadline has passed, say so and recommend moving crews from other depots instead.
 ### Watch
-1-2 bullets (critical facilities, overdue vegetation trims, i.e. days_since_trim > 1095).
+1-2 bullets (critical facilities; overdue vegetation trims, using overdue_trim_assets and vegetation_overdue_threshold_days).
 FACTS:
 """
 pdf = pd.DataFrame({"scenario": [f["scenario"] for f in facts], "scenario_label": [f["scenario_label"] for f in facts],

@@ -123,6 +123,23 @@ Model on unseen 2023–2026 data: ROC-AUC **0.86**, against 0.59 for the baselin
 
 ---
 
+# 9 · How I built it: AI as a force multiplier
+
+**One builder, about three days, with Claude Code (CLI coding agent) as pair-builder.** I set direction and made the calls; the agent researched, coded, deployed, tested in a browser, and reviewed.
+
+| Moment | What the AI did | What changed |
+|---|---|---|
+| Value research | 3 sub-agents in parallel on outage costs, open-data checks and early-warning evidence, then re-verified the primary PDFs | The lever model behind C$21M, in minutes instead of days |
+| API probing | Found freezing rain only at 21 staffed stations, a filter that silently returned nothing, and a wildfire service down (502) | Station-based hazard footprints and archive files, decided before writing code |
+| Calibration | Flagged my first simulation as impossible (SAIDI 67–226 h/yr vs about 8 in Canada) | Fixed the double counting; recalibrated to SAIDI 8–23 h |
+| Independent review | Persona agents plus 2 judge agents: "not pilot-ready" | Rebuilt as an assistant that proposes and a person who confirms; database guard rails |
+| AI checks AI | LLM-judge groundedness gate on 161 briefs failed: the model invented deadlines | Deadlines computed in code; flagged briefs 106 → 13, invented numbers → 0 |
+
+**Mine, not the AI's:** the use case, the conservative haircuts, human confirmation for every write, and no sales content or emojis in the operator app.
+55 prompts · 8 sub-agents · 237 shell commands · 42 bundle deploys. Full log: `evidence/00_build_process/`.
+
+---
+
 # Appendix · Architecture
 
 ```

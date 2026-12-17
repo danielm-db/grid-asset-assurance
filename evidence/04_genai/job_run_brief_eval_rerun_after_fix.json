@@ -1,0 +1,583 @@
+{
+ "job": "grid-assurance-03-refresh-score-brief",
+ "run_id": 405648997242321,
+ "state": "SUCCESS",
+ "start_ms": 1797538173937,
+ "end_ms": 1797538703447,
+ "duration_s": 530,
+ "tasks": [
+  {
+   "task_key": "ai_forecast_extraction",
+   "result": "DISABLED",
+   "duration_s": 0,
+   "notebook_exit_value": null
+  },
+  {
+   "task_key": "ingest_incremental",
+   "result": "DISABLED",
+   "duration_s": 0,
+   "notebook_exit_value": null
+  },
+  {
+   "task_key": "ai_briefs",
+   "result": "SUCCESS",
+   "duration_s": 281,
+   "notebook_exit_value": {
+    "briefs": 161,
+    "samples": [
+     {
+      "scenario_label": "Replay: Ontario ice storm (Orillia/Peterborough) (2025-03-30)",
+      "region": "Sainte-Adèle - Saint-Sauveur area",
+      "brief_md": "### Situation\nIce (up to 15 h of freezing rain) is forecast for Sun 30 Mar 08:00 ET to Sun 30 Mar 23:00 ET, with 12,662 customers on high or critical feeders in the Sainte-Adèle - Saint-Sauveur area.\n\n### Actions\n1. DEP-02 (Montréal): send 3 LINE crews to Prévost F01, F02, F03 and Sainte-Sophie F01, in place by Sun 30 Mar 04:06 ET.\n2. DEP-16 (Saint-Timothée): send 2 LINE crews to Saint-Sauveur F01 and F03, in place by Sun 30 Mar 04:06 ET.\n3. DEP-32 (Chénéville): send 2 LINE crews to transmission segment LGC-TL-00266, in place by Sun 30 Mar 04:06 ET.\n4. DEP-02: send 2 VEGETATION crews to Saint-Sauveur F02 and Prévost F03, finishing by Sun 30 Mar 04:06 ET.\n5. Send the INSPECTION crews (1 each at DEP-02, DEP-16, DEP-32) to the feeders their LINE crews cover, by Sun 30 Mar 04:06 ET.\n\n### Outside crews\nRequest them by Fri 28 Mar 08:00 ET (not yet passed). The forecast is 4,021 customers out and 45,840 customer-hours, against 7 LINE crews. The data gives no crew count for the request, so size it against the crews listed.\n\n### Watch\n- Critical facilities on LGC-FD-0166-01, LGC-FD-0145-02 and LGC-FD-0145-01.\n- Trims overdue beyond 1095 days: LGC-FD-0166-03, LGC-FD-0145-02, LGC-FD-0166-02, LGC-TL-00266, LGC-FD-0145-03."
+     },
+     {
+      "scenario_label": "Replay: Québec ice storm (2023-04-05)",
+      "region": "Sainte-Adèle - Saint-Sauveur area",
+      "brief_md": "### Situation\nFreezing rain (up to 12 h) is forecast from Wed 05 Apr 08:00 ET to Thu 06 Apr 06:00 ET, with 12,662 customers on high-risk or critical feeders and about 5,038 expected to lose power.\n\n### Actions\n1. DEP-02 (Montréal): stage 3 LINE crews for Sainte-Sophie F01 (LGC-FD-0156-01), Prévost F01-F03 and Saint-Sauveur F02 (LGC-FD-0166-02) by Wed 05 Apr 04:06 ET.\n2. DEP-16 (Saint-Timothée): stage 2 LINE crews for Saint-Sauveur F01 and F03 by Wed 05 Apr 04:06 ET.\n3. DEP-32 (Chénéville): stage 2 LINE crews for line segment LGC-TL-00266 (3,969 customers) by Wed 05 Apr 04:06 ET.\n4. Send VEGETATION crews (2 from DEP-02, 1 from DEP-16, 1 from DEP-32) to the overdue-trim assets below, finishing by Wed 05 Apr 04:06 ET.\n5. Hold the 3 INSPECTION crews (one per depot) for post-onset patrols.\n\n### Outside crews\nRequest them by Mon 03 Apr 08:00 ET (14 h remain). The facts give no headcount, so size the request against the 7 local LINE crews and the 5,038 expected outages.\n\n### Watch\n- Critical facilities: one each on LGC-FD-0166-01, LGC-FD-0145-02 and LGC-FD-0145-01.\n- Trims overdue beyond 1095 days: LGC-FD-0166-03, LGC-FD-0145-02, LGC-FD-0166-02, LGC-FD-0145-03 and LGC-TL-00266."
+     },
+     {
+      "scenario_label": "Replay: Québec ice storm (2023-04-05)",
+      "region": "Mont-Tremblant - Sainte-Agathe area",
+      "brief_md": "### Situation\nFreezing rain (up to 12 h) is forecast from Wed 05 Apr 08:00 ET to Thu 06 Apr 06:00 ET, putting 6,409 customers on high or critical feeders at risk.\n\n### Actions\n1. DEP-32 (Chénéville): stage 2 LINE crews for LGC-FD-0098-01, LGC-FD-0098-03, LGC-FD-0107-01, LGC-FD-0107-02, LGC-TL-00325 and LGC-TL-00329, ready by Wed 05 Apr 04:06 ET.\n2. DEP-32: send the 1 VEGETATION crew to the overdue trims listed under Watch, and the 1 INSPECTION crew to the same feeders, finishing by Wed 05 Apr 04:06 ET.\n3. DEP-06 (Saint-Michel-des-Saints): position 2 LINE crews and 1 INSPECTION crew for LGC-FD-0107-03 (2,354 customers) by Wed 05 Apr 04:06 ET.\n4. DEP-34 (Mont-Laurier): position 2 LINE crews and 1 INSPECTION crew for LGC-TL-00334 (9,784 customers) by Wed 05 Apr 04:06 ET.\n\n### Outside crews\nRequest: yes, by Mon 03 Apr 08:00 ET (14 h left). The data gives no crew count, so size the ask yourself. Only 6 LINE crews are available across the three depots, against 4,642 expected customers out.\n\n### Watch\n- Critical facilities sit on LGC-FD-0107-03, LGC-FD-0107-02, LGC-FD-0107-01 and LGC-FD-0098-03.\n- Trims overdue (over 1095 days): LGC-TL-00325, LGC-FD-0107-02, LGC-FD-0107-01, LGC-FD-0098-03, LGC-FD-0098-01, LGC-TL-00329."
+     }
+    ]
+   }
+  },
+  {
+   "task_key": "ai_brief_eval",
+   "result": "SUCCESS",
+   "duration_s": 248,
+   "notebook_exit_value": {
+    "summary": {
+     "briefs": 161,
+     "avg_groundedness": 4.91,
+     "needs_review": 13,
+     "supported": 2632,
+     "derived": 813,
+     "unsupported": 14,
+     "numbers_checked": 3446,
+     "numbers_not_in_facts": 0,
+     "judge_parse_failures": 0
+    },
+    "flagged": [
+     {
+      "scenario_label": "Replay: Derecho (ON/QC) (2022-05-21)",
+      "region": "Mont-Tremblant - Sainte-Agathe area",
+      "groundedness_1_to_5": 4,
+      "unsupported_claims": [
+       [
+        "DEP-34's 4 crews cover the expected 364 customers out",
+        "unsupported",
+        "Facts give no crew capacity or coverage assessment."
+       ]
+      ],
+      "numbers_not_in_facts": []
+     },
+     {
+      "scenario_label": "Replay: Derecho (ON/QC) (2022-05-21)",
+      "region": "Sainte-Marie-de-Beauce area",
+      "groundedness_1_to_5": 4,
+      "unsupported_claims": [
+       [
+        "Hold one line crew in reserve for F01, Saint-Georges F02 and LGC-TL-00290",
+        "unsupported",
+        "Both line crews already staged in action 1; none left for reserve"
+       ]
+      ],
+      "numbers_not_in_facts": []
+     },
+     {
+      "scenario_label": "Replay: Québec ice storm (2023-04-05)",
+      "region": "Dorval Lodge area",
+      "groundedness_1_to_5": 4,
+      "unsupported_claims": [
+       [
+        "Vegetation work completed by Wed 05 Apr 09:00 ET",
+        "unsupported",
+        "09:00 is the action deadline, not a completion time; travel alone is 2.9 h."
+       ]
+      ],
+      "numbers_not_in_facts": []
+     },
+     {
+      "scenario_label": "Replay: Derecho (ON/QC) (2022-05-21)",
+      "region": "Saint-Georges-de-Beauce area",
+      "groundedness_1_to_5": 4,
+      "unsupported_claims": [
+       [
+        "The deadline has not passed",
+        "unsupported",
+        "With a null deadline, it cannot be known whether it has passed"
+       ]
+      ],
+      "numbers_not_in_facts": []
+     },
+     {
+      "scenario_label": "Replay: Derecho (ON/QC) (2022-05-21)",
+      "region": "Vaughan - Richmond Hill - Markham",
+      "groundedness_1_to_5": 4,
+      "unsupported_claims": [
+       [
+        "Stage 4 LINE crews at DEP-01",
+        "unsupported",
+        "DEP-01 has 6 LINE crews; the figure 4 is not in the facts."
+       ]
+      ],
+      "numbers_not_in_facts": []
+     },
+     {
+      "scenario_label": "Replay: Québec ice storm (2023-04-05)",
+      "region": "Ottawa South - Richmond - Metcalfe",
+      "groundedness_1_to_5": 4,
+      "unsupported_claims": [
+       [
+        "These two assets are likely to fail first under ice load",
+        "unsupported",
+        "A failure-order prediction is not in the facts."
+       ]
+      ],
+      "numbers_not_in_facts": []
+     },
+     {
+      "scenario_label": "Replay: Derecho (ON/QC) (2022-05-21)",
+      "region": "Pickering - Oshawa - Southern Durham Region",
+      "groundedness_1_to_5": 4,
+      "unsupported_claims": [
+       [
+        "Send 4 of the 6 DEP-01 line crews to LGC-TL-00704 and LGC-TL-00828",
+        "unsupported",
+        "The split of 4 crews is invented; the facts give no such number."
+       ],
+       [
+        "Hold the other 2 in reserve",
+        "unsupported",
+        "Depends on the invented 4-crew split."
+       ]
+      ],
+      "numbers_not_in_facts": []
+     },
+     {
+      "scenario_label": "Replay: Ontario ice storm (Orillia/Peterborough) (2025-03-30)",
+      "region": "Thetford Mines area",
+      "groundedness_1_to_5": 4,
+      "unsupported_claims": [
+       [
+        "8 high-risk assets",
+        "unsupported",
+        "assets_high is 9. Only 8 are listed in top_assets."
+       ]
+      ],
+      "numbers_not_in_facts": []
+     },
+     {
+      "scenario_label": "Replay: Ontario ice storm (Orillia/Peterborough) (2025-03-30)",
+      "region": "Oxtongue Lake - Fort Irwin - Northern Haliburton County",
+      "groundedness_1_to_5": 4,
+      "unsupported_claims": [
+       [
+        "Two LINE crews are the only ones listed for this storm",
+        "unsupported",
+        "Facts also list 1 inspection and 1 vegetation crew at DEP-05."
+       ]
+      ],
+      "numbers_not_in_facts": []
+     },
+     {
+      "scenario_label": "Replay: Derecho (ON/QC) (2022-05-21)",
+      "region": "Lévis area",
+      "groundedness_1_to_5": 4,
+      "unsupported_claims": [
+       [
+        "Request deadline is null, so it has not passed",
+        "unsupported",
+        "A null deadline does not show that it has not passed."
+       ]
+      ],
+      "numbers_not_in_facts": []
+     }
+    ]
+   }
+  },
+  {
+   "task_key": "governance",
+   "result": "DISABLED",
+   "duration_s": 0,
+   "notebook_exit_value": null
+  },
+  {
+   "task_key": "train_score",
+   "result": "DISABLED",
+   "duration_s": 0,
+   "notebook_exit_value": null
+  },
+  {
+   "task_key": "pipeline_refresh",
+   "result": "DISABLED",
+   "duration_s": 0
+  },
+  {
+   "task_key": "lakebase_publish",
+   "result": "SUCCESS",
+   "duration_s": 35,
+   "notebook_exit_value": {
+    "instance": "grid-assurance-lb",
+    "state": "DatabaseInstanceState.AVAILABLE",
+    "pg_version": "PG_VERSION_16",
+    "postgres_app_grants": "granted read on grid_assurance.*, read/write on ops.* to app principal",
+    "postgres_checks": {
+     "lb_asset_risk": 12474,
+     "lb_region_risk": 798,
+     "lb_ai_briefs": 161,
+     "lb_crews": 153,
+     "lb_hazard_timeline": 809,
+     "app_user_events_latest": [
+      [
+       "2026-12-16 19:24:43.353514+00",
+       "WO-CE631AAF",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-15-L02\", \"proposal_id\": \"P-31112449\", \"from_other_depot\": false}",
+       "ASSIGNED",
+       "DEP-15-L02",
+       "2026-12-16 19:24:43.308288+00"
+      ],
+      [
+       "2026-12-16 19:24:43.263937+00",
+       "WO-CE631AAF",
+       "CREATED",
+       "builder@example.com",
+       "{\"source\": \"assistant\", \"proposal_id\": \"P-31112449\", \"protected_ch\": 198}",
+       "ASSIGNED",
+       "DEP-15-L02",
+       "2026-12-16 19:24:43.308288+00"
+      ],
+      [
+       "2026-12-16 19:24:43.124097+00",
+       "WO-BA32D2D2",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-15-L01\", \"proposal_id\": \"P-31112449\", \"from_other_depot\": true}",
+       "ASSIGNED",
+       "DEP-15-L01",
+       "2026-12-16 19:24:43.080462+00"
+      ],
+      [
+       "2026-12-16 19:24:43.029975+00",
+       "WO-BA32D2D2",
+       "CREATED",
+       "builder@example.com",
+       "{\"source\": \"assistant\", \"proposal_id\": \"P-31112449\", \"protected_ch\": 403}",
+       "ASSIGNED",
+       "DEP-15-L01",
+       "2026-12-16 19:24:43.080462+00"
+      ],
+      [
+       "2026-12-16 19:24:42.894833+00",
+       "WO-335CAADC",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-22-L01\", \"proposal_id\": \"P-31112449\", \"from_other_depot\": true}",
+       "ASSIGNED",
+       "DEP-22-L01",
+       "2026-12-16 19:24:42.839799+00"
+      ],
+      [
+       "2026-12-16 19:24:42.791267+00",
+       "WO-335CAADC",
+       "CREATED",
+       "builder@example.com",
+       "{\"source\": \"assistant\", \"proposal_id\": \"P-31112449\", \"protected_ch\": 568}",
+       "ASSIGNED",
+       "DEP-22-L01",
+       "2026-12-16 19:24:42.839799+00"
+      ],
+      [
+       "2026-12-16 19:24:42.662802+00",
+       "WO-990F5FC4",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-33-L02\", \"proposal_id\": \"P-31112449\", \"from_other_depot\": true}",
+       "ASSIGNED",
+       "DEP-33-L02",
+       "2026-12-16 19:24:42.619937+00"
+      ],
+      [
+       "2026-12-16 19:24:42.573746+00",
+       "WO-990F5FC4",
+       "CREATED",
+       "builder@example.com",
+       "{\"source\": \"assistant\", \"proposal_id\": \"P-31112449\", \"protected_ch\": 698}",
+       "ASSIGNED",
+       "DEP-33-L02",
+       "2026-12-16 19:24:42.619937+00"
+      ],
+      [
+       "2026-12-16 19:24:42.428551+00",
+       "WO-6D2C7E3F",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-36-L02\", \"proposal_id\": \"P-31112449\", \"from_other_depot\": false}",
+       "ASSIGNED",
+       "DEP-36-L02",
+       "2026-12-16 19:24:42.381413+00"
+      ],
+      [
+       "2026-12-16 19:24:42.337896+00",
+       "WO-6D2C7E3F",
+       "CREATED",
+       "builder@example.com",
+       "{\"source\": \"assistant\", \"proposal_id\": \"P-31112449\", \"protected_ch\": 775}",
+       "ASSIGNED",
+       "DEP-36-L02",
+       "2026-12-16 19:24:42.381413+00"
+      ],
+      [
+       "2026-12-16 19:24:42.20242+00",
+       "WO-F383CB72",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-33-L01\", \"proposal_id\": \"P-31112449\", \"from_other_depot\": false}",
+       "ASSIGNED",
+       "DEP-33-L01",
+       "2026-12-16 19:24:42.160377+00"
+      ],
+      [
+       "2026-12-16 19:24:42.119942+00",
+       "WO-F383CB72",
+       "CREATED",
+       "builder@example.com",
+       "{\"source\": \"assistant\", \"proposal_id\": \"P-31112449\", \"protected_ch\": 1252}",
+       "ASSIGNED",
+       "DEP-33-L01",
+       "2026-12-16 19:24:42.160377+00"
+      ],
+      [
+       "2026-12-16 19:24:41.990812+00",
+       "WO-37253046",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-13-L02\", \"proposal_id\": \"P-31112449\", \"from_other_depot\": false}",
+       "ASSIGNED",
+       "DEP-13-L02",
+       "2026-12-16 19:24:41.948972+00"
+      ],
+      [
+       "2026-12-16 19:24:41.90974+00",
+       "WO-37253046",
+       "CREATED",
+       "builder@example.com",
+       "{\"source\": \"assistant\", \"proposal_id\": \"P-31112449\", \"protected_ch\": 1268}",
+       "ASSIGNED",
+       "DEP-13-L02",
+       "2026-12-16 19:24:41.948972+00"
+      ],
+      [
+       "2026-12-16 19:24:41.780504+00",
+       "WO-7D3D8CF1",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-36-L01\", \"proposal_id\": \"P-31112449\", \"from_other_depot\": true}",
+       "ASSIGNED",
+       "DEP-36-L01",
+       "2026-12-16 19:24:41.735538+00"
+      ],
+      [
+       "2026-12-16 19:24:41.689725+00",
+       "WO-7D3D8CF1",
+       "CREATED",
+       "builder@example.com",
+       "{\"source\": \"assistant\", \"proposal_id\": \"P-31112449\", \"protected_ch\": 3036}",
+       "ASSIGNED",
+       "DEP-36-L01",
+       "2026-12-16 19:24:41.735538+00"
+      ],
+      [
+       "2026-12-16 19:24:41.558192+00",
+       "WO-1385F98A",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-05-L02\", \"proposal_id\": \"P-31112449\", \"from_other_depot\": false}",
+       "ASSIGNED",
+       "DEP-05-L02",
+       "2026-12-16 19:24:41.512116+00"
+      ],
+      [
+       "2026-12-16 19:24:41.465594+00",
+       "WO-1385F98A",
+       "CREATED",
+       "builder@example.com",
+       "{\"source\": \"assistant\", \"proposal_id\": \"P-31112449\", \"protected_ch\": 3096}",
+       "ASSIGNED",
+       "DEP-05-L02",
+       "2026-12-16 19:24:41.512116+00"
+      ],
+      [
+       "2026-12-16 19:24:41.328693+00",
+       "WO-21ED1C40",
+       "STATUS_ASSIGNED",
+       "builder@example.com",
+       "{\"crew_id\": \"DEP-05-L01\", \"proposal_id\": \"P-31112449\", \"from_other_depot\": false}",
+       "ASSIGNED",
+       "DEP-05-L01",
+       "2026-12-16 19:24:41.28971+00"
+      ],
+      [
+       "2026-12-16 19:24:41.246512+00",
+       "WO-21ED1C40",
+       "CREATED",
+       "builder@example.com",
+       "{\"source\": \"assistant\", \"proposal_id\": \"P-31112449\", \"protected_ch\": 7714}",
+       "ASSIGNED",
+       "DEP-05-L01",
+       "2026-12-16 19:24:41.28971+00"
+      ]
+     ],
+     "work_orders_by_status_action": [
+      [
+       "ASSIGNED",
+       "PRE_STAGE_CREW",
+       23
+      ],
+      [
+       "CANCELLED",
+       "INSPECT",
+       1
+      ]
+     ],
+     "lb_asset_risk_by_scenario_tier": [
+      [
+       "LIVE",
+       "ELEVATED",
+       2
+      ],
+      [
+       "LIVE",
+       "LOW",
+       1780
+      ],
+      [
+       "REPLAY_2013-12-22",
+       "CRITICAL",
+       79
+      ],
+      [
+       "REPLAY_2013-12-22",
+       "ELEVATED",
+       182
+      ],
+      [
+       "REPLAY_2013-12-22",
+       "HIGH",
+       165
+      ],
+      [
+       "REPLAY_2013-12-22",
+       "LOW",
+       1356
+      ],
+      [
+       "REPLAY_2022-05-21",
+       "CRITICAL",
+       243
+      ],
+      [
+       "REPLAY_2022-05-21",
+       "ELEVATED",
+       163
+      ],
+      [
+       "REPLAY_2022-05-21",
+       "HIGH",
+       84
+      ],
+      [
+       "REPLAY_2022-05-21",
+       "LOW",
+       1292
+      ],
+      [
+       "REPLAY_2023-04-05",
+       "CRITICAL",
+       315
+      ],
+      [
+       "REPLAY_2023-04-05",
+       "ELEVATED",
+       79
+      ],
+      [
+       "REPLAY_2023-04-05",
+       "HIGH",
+       164
+      ],
+      [
+       "REPLAY_2023-04-05",
+       "LOW",
+       1224
+      ],
+      [
+       "REPLAY_2023-06-03",
+       "CRITICAL",
+       16
+      ],
+      [
+       "REPLAY_2023-06-03",
+       "ELEVATED",
+       27
+      ],
+      [
+       "REPLAY_2023-06-03",
+       "HIGH",
+       5
+      ],
+      [
+       "REPLAY_2023-06-03",
+       "LOW",
+       1734
+      ],
+      [
+       "REPLAY_2025-03-30",
+       "CRITICAL",
+       305
+      ],
+      [
+       "REPLAY_2025-03-30",
+       "ELEVATED",
+       147
+      ],
+      [
+       "REPLAY_2025-03-30",
+       "HIGH",
+       142
+      ],
+      [
+       "REPLAY_2025-03-30",
+       "LOW",
+       1188
+      ],
+      [
+       "REPLAY_2025-03-31",
+       "CRITICAL",
+       1
+      ],
+      [
+       "REPLAY_2025-03-31",
+       "ELEVATED",
+       47
+      ],
+      [
+       "REPLAY_2025-03-31",
+       "HIGH",
+       40
+      ],
+      [
+       "REPLAY_2025-03-31",
+       "LOW",
+       1694
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

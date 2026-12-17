@@ -1,5 +1,5 @@
 -- SELECT grantee, table_name, privilege_type FROM serverless_stable_bm48c2_catalog.information_schema.table_privileges WHERE table_schema='grid_assurance' ORDER BY 2,1
--- rows: 520
+-- rows: 526
 
 grantee                              | table_name                                                   | privilege_type
 -------------------------------------+--------------------------------------------------------------+---------------
@@ -111,8 +111,8 @@ aec5be3d-de3c-404c-8e60-feed0f265fd3 | __materialization_mat_cba855cd_a4bf_4a14_
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_wx_stations_1 | MANAGE        
 builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_wx_stations_1 | MANAGE        
 builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_bronze_wx_stations_1 | ALL_PRIVILEGES
-22934dca-a375-4596-897b-67eca2bb9c6b | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_asset_forecast_features_1 | MANAGE        
 22934dca-a375-4596-897b-67eca2bb9c6b | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_asset_forecast_features_1 | SELECT        
+22934dca-a375-4596-897b-67eca2bb9c6b | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_asset_forecast_features_1 | MANAGE        
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_asset_forecast_features_1 | ALL_PRIVILEGES
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_asset_forecast_features_1 | MANAGE        
 builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_asset_forecast_features_1 | MANAGE        
@@ -143,8 +143,8 @@ builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e0
 builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_event_day_summary_1 | ALL_PRIVILEGES
 22934dca-a375-4596-897b-67eca2bb9c6b | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_outage_training_1 | SELECT        
 22934dca-a375-4596-897b-67eca2bb9c6b | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_outage_training_1 | MANAGE        
-aec5be3d-de3c-404c-8e60-feed0f265fd3 | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_outage_training_1 | MANAGE        
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_outage_training_1 | ALL_PRIVILEGES
+aec5be3d-de3c-404c-8e60-feed0f265fd3 | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_outage_training_1 | MANAGE        
 builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_outage_training_1 | MANAGE        
 builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_gold_outage_training_1 | ALL_PRIVILEGES
 22934dca-a375-4596-897b-67eca2bb9c6b | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_alerts_active_1 | MANAGE        
@@ -193,8 +193,8 @@ builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e0
 22934dca-a375-4596-897b-67eca2bb9c6b | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_hourly_1 | SELECT        
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_hourly_1 | MANAGE        
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_hourly_1 | ALL_PRIVILEGES
-builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_hourly_1 | ALL_PRIVILEGES
 builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_hourly_1 | MANAGE        
+builder@example.com        | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_hourly_1 | ALL_PRIVILEGES
 22934dca-a375-4596-897b-67eca2bb9c6b | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_site_day_1 | MANAGE        
 22934dca-a375-4596-897b-67eca2bb9c6b | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_site_day_1 | SELECT        
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | __materialization_mat_cba855cd_a4bf_4a14_b3cb_1e6e027951b5_silver_wx_site_day_1 | ALL_PRIVILEGES
@@ -319,14 +319,20 @@ builder@example.com        | event_log_9184a393_80b9_4f75_8434_83accb18faf2     
 22934dca-a375-4596-897b-67eca2bb9c6b | event_log_a927c603_89c6_448b_93d2_d89ba1f32abb               | MANAGE        
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | event_log_a927c603_89c6_448b_93d2_d89ba1f32abb               | MANAGE        
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | event_log_a927c603_89c6_448b_93d2_d89ba1f32abb               | ALL_PRIVILEGES
-builder@example.com        | event_log_a927c603_89c6_448b_93d2_d89ba1f32abb               | ALL_PRIVILEGES
 builder@example.com        | event_log_a927c603_89c6_448b_93d2_d89ba1f32abb               | MANAGE        
+builder@example.com        | event_log_a927c603_89c6_448b_93d2_d89ba1f32abb               | ALL_PRIVILEGES
 22934dca-a375-4596-897b-67eca2bb9c6b | event_log_cba855cd_a4bf_4a14_b3cb_1e6e027951b5               | MANAGE        
 22934dca-a375-4596-897b-67eca2bb9c6b | event_log_cba855cd_a4bf_4a14_b3cb_1e6e027951b5               | SELECT        
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | event_log_cba855cd_a4bf_4a14_b3cb_1e6e027951b5               | ALL_PRIVILEGES
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | event_log_cba855cd_a4bf_4a14_b3cb_1e6e027951b5               | MANAGE        
 builder@example.com        | event_log_cba855cd_a4bf_4a14_b3cb_1e6e027951b5               | ALL_PRIVILEGES
 builder@example.com        | event_log_cba855cd_a4bf_4a14_b3cb_1e6e027951b5               | MANAGE        
+22934dca-a375-4596-897b-67eca2bb9c6b | gold_ai_brief_eval                                           | SELECT        
+22934dca-a375-4596-897b-67eca2bb9c6b | gold_ai_brief_eval                                           | MANAGE        
+aec5be3d-de3c-404c-8e60-feed0f265fd3 | gold_ai_brief_eval                                           | MANAGE        
+aec5be3d-de3c-404c-8e60-feed0f265fd3 | gold_ai_brief_eval                                           | ALL_PRIVILEGES
+builder@example.com        | gold_ai_brief_eval                                           | ALL_PRIVILEGES
+builder@example.com        | gold_ai_brief_eval                                           | MANAGE        
 22934dca-a375-4596-897b-67eca2bb9c6b | gold_ai_briefs                                               | MANAGE        
 22934dca-a375-4596-897b-67eca2bb9c6b | gold_ai_briefs                                               | SELECT        
 981d812e-2af2-46a1-8e0e-196f5f7cdba8 | gold_ai_briefs                                               | SELECT        
@@ -453,8 +459,8 @@ builder@example.com        | lb_crews                                           
 account users                        | lb_hazard_timeline                                           | SELECT        
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | lb_hazard_timeline                                           | MANAGE        
 aec5be3d-de3c-404c-8e60-feed0f265fd3 | lb_hazard_timeline                                           | ALL_PRIVILEGES
-builder@example.com        | lb_hazard_timeline                                           | ALL_PRIVILEGES
 builder@example.com        | lb_hazard_timeline                                           | MANAGE        
+builder@example.com        | lb_hazard_timeline                                           | ALL_PRIVILEGES
 22934dca-a375-4596-897b-67eca2bb9c6b | lb_region_risk                                               | SELECT        
 22934dca-a375-4596-897b-67eca2bb9c6b | lb_region_risk                                               | MANAGE        
 981d812e-2af2-46a1-8e0e-196f5f7cdba8 | lb_region_risk                                               | SELECT        

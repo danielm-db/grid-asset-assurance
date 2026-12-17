@@ -1,0 +1,32 @@
+# Run 1 (before fix): LLM-judge groundedness of 161 AI shift briefs vs their stored facts_json (src/04c_ai_brief_eval.py)
+# Job gate: fail if >20% need review. Result: FAILED, 106 of 161 flagged.
+
+groundedness_1_to_5 | briefs | supported | derived | unsupported
+2 | 1 | 20 | 2 | 7
+3 | 37 | 551 | 190 | 113
+4 | 72 | 1073 | 456 | 83
+5 | 51 | 800 | 383 | 0
+
+# Most frequent numbers in briefs that are not in facts_json
+1095 | 133
+29 | 30
+14 | 22
+18 | 20
+17 | 16
+28 | 14
+12 | 10
+13 | 8
+
+# Sample flagged briefs
+Live forecast 2026-12-17 | Napanee - Consecon | 2 | [{"claim":"Inspection crew arrival by Thu 13:00 ET","label":"unsupported","why":"No deadline in facts; invented time, not derivable without onset."},{"claim":"Clear vegetation by Thu 17:00 ET","label":"unsupported","why":"Invented deadline; no onset data."},{"claim":"Stage line crews ready by Thu 15:00 ET","label":"unsupported","why":"Invented time with no supporting data."},{"claim":"Ask forecasting for onset/end by Thu 12:00 ET","label":"unsupported","why":"Invented deadline, though the recommendation is reasonable."},{"claim":"Reset deadlines to 2 h before onset","label":"unsupported","why":"2 h buffer not in facts."},{"claim":"Crews cover expected 368 customers out","label":"unsupported","why":"Adequacy of crews to cover outages is not established by facts."},{"claim":"1,095-day trim limit","label":"unsupported","why":"Limit not in facts."}]
+
+Live forecast 2026-12-17 | Cobourg - Colborne - Western Northumberland County | 3 | [{"claim":"Cobourg F02 is a high-risk feeder","label":"unsupported","why":"Feeder tier is ELEVATED; assets_high is 0."},{"claim":"Patrol F02 for flood exposure by Thu 15:00 ET","label":"unsupported","why":"The 15:00 deadline is not in the facts."},{"claim":"Line crews ready to roll by Thu 17:00 ET","label":"unsupported","why":"The 17:00 time is invented."},{"claim":"Ask forecast desk to confirm onset/end by Thu 13:00 ET","label":"unsupported","why":"The 13:00 deadline is invented, though asking is reasonable."},{"claim":"Not overdue; threshold 1,095 days","label":"unsupported","why":"No trim threshold appears in the facts."}]
+
+Replay: Derecho (ON/QC) (2022-05-21) | Baie-Saint-Paul area | 3 | [{"claim":"Vegetation crew deadline Thu 19 May 09:00 ET","label":"unsupported","why":"No onset or deadline in facts; time invented."},{"claim":"Line crew pre-staging by Thu 19 May 12:00 ET","label":"unsupported","why":"12:00 deadline not in facts."},{"claim":"Inspection patrol by Thu 19 May 12:00 ET","label":"unsupported","why":"Time not in facts."},{"claim":"Standby by Thu 19 May 12:00 ET","label":"unsupported","why":"Time not in facts."},{"claim":"Post-event patrol from Thu 19 May 12:00 ET","label":"unsupported","why":"Time not in facts."},{"claim":"F03 is overdue for trimming (1,155 days since trim)","label":"unsupported","why":"Days are given, but no overdue threshold is stated."},{"claim":"These segments are not overdue","label":"unsupported","why":"No trimming threshold in facts."}]
+
+Replay: Derecho (ON/QC) (2022-05-21) | Brockville - Prescott | 3 | [{"claim":"Deadline Fri 20 May 01:00 ET (24 h from briefing)","label":"unsupported","why":"No deadline exists in the facts; the 24 h window is invented."},{"claim":"1,095-day overdue threshold for trimming","label":"unsupported","why":"No trim threshold appears in the facts."},{"claim":"Trim age of 1,020 days is under the threshold","label":"unsupported","why":"Depends on the invented 1,095-day threshold."}]
+
+# Diagnosis
+# 1. Invented deadlines: the prompt demanded a deadline per action, but many facts have no hazard onset, so the model made up clock times.
+# 2. Prompt-only rule: the 1,095-day overdue-trim threshold lived in the prompt, not in facts_json, so the judge could not verify it.
+# Fix (src/04b_ai_briefs.py): put the threshold and a computed action deadline (onset - crew travel - 2 h) into facts_json, and forbid times not in the facts.
