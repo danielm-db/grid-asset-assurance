@@ -76,7 +76,7 @@ Water Survey river gauges, NRCan CanVec grid              from the real hazard r
 
 ## Docs
 - [Value case and sources](docs/01_value_case.md) · [Early-warning evidence chain and value model](docs/02_early_warning_value.md) · [Sources](docs/sources.md)
-- [Decisions and trade-offs](docs/03_decisions_tradeoffs.md) · [AI as a force multiplier](docs/04_ai_force_multiplier.md) · [Demo script and objection handling](docs/05_demo_script.md)
+- [Decisions and trade-offs](docs/03_decisions_tradeoffs.md) · [AI as a force multiplier](docs/04_ai_force_multiplier.md) · [Roleplay playbook: demo script and objection handling](docs/05_demo_script.md)
 
 ## Run it
 ```bash

@@ -1,7 +1,7 @@
 # Run evidence (text only)
 
 All files are real outputs from runs on the Databricks workspace (FEVM serverless, AWS us-west-2), collected by
-`scripts/collect_evidence.py`, `scripts/genie_benchmark.py` and `scripts/app_smoke_test.py`. Nothing here is hand-written except this index.
+`scripts/collect_evidence.py`, `scripts/genie_benchmark.py` and `scripts/app_smoke_test.sh` and `scripts/run_cost.py`. Nothing here is hand-written except this index.
 
 | Folder | Stage | Key files | What it proves |
 |---|---|---|---|
@@ -12,3 +12,4 @@ All files are real outputs from runs on the Databricks workspace (FEVM serverles
 | `05_genie/` | **Genie** | `genie_benchmark.md` / `.json` | Natural-language questions → Genie SQL → results |
 | `06_governance/` | **Unity Catalog** | `table_tags.txt`, `column_comments_*.txt`, `grants.txt`, `lineage_edges.txt` | Tags, comments, least-privilege grants, end-to-end lineage (raw → served) |
 | `07_app/` | **Databricks App**: assistant, Lakebase writes, guard rails | `app_smoke_test.log` | Natural-language request → assistant tool calls → proposal (nothing written) → confirm → orders created and crews assigned in one step → crew coverage, customers readied and customer-hours avoided before/after. Guard rails: double confirm, skipped step, cancel without reason, busy crew, unknown asset. Genie via the assistant. Audit trail and handover export |
+| `08_cost/` | **Run cost** (`scripts/run_cost.py`) | `run_cost.txt` | Measured DBUs per day for this build from `system.billing.usage`: about 300 DBU/day, of which ~85% is LLM forecast extraction every 6 h |

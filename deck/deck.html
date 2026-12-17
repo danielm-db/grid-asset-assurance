@@ -18,7 +18,7 @@ strong { color: #0B2A4A; }</style></head><body>
 <ul>
 <li><strong>~C$21M avoided per major ice storm, conservatively</strong> (C$56M base case), through three levers: crews arriving earlier, clearing the riskiest lines first, and lower regulatory exposure.</li>
 <li><strong>Proven on real Canadian storms.</strong> Replaying the actual weather of the April 2023 Québec ice storm, the tool&#39;s top-10% risk list contained <strong>44% of the assets that failed</strong>, against <strong>12%</strong> for today&#39;s condition-based ranking. For the 2022 derecho the figures were <strong>63% vs 11%</strong>, and for the 2025 Ontario ice storm <strong>47% vs 14%</strong>.</li>
-<li><strong>Ahead of the deadline.</strong> 60 h before the April 2023 storm, the tool said: <em>&quot;Request 96 outside line crews by Mon 07:00, 13 h left.&quot;</em></li>
+<li><strong>Ahead of the deadline.</strong> 60 h before the April 2023 storm, the tool said: <em>&quot;Request 96 outside line crews by Mon 01:00, 7 h left&quot;</em> (including a 6 h safety buffer).</li>
 <li><strong>One governed platform</strong> from raw Environment Canada data to a crew work order, built on Lakeflow, Unity Catalog, ML/GenAI, Lakebase, Genie and Databricks Apps.</li>
 </ul>
 <blockquote>
@@ -173,21 +173,79 @@ strong { color: #0B2A4A; }</style></head><body>
 <li><strong>What we don&#39;t claim:</strong> no study isolates &quot;tool → X% faster restoration.&quot; The pilot measures it directly (slide 8).</li>
 </ul>
 </section>
-<section class="slide"><h1>6 · For the executive sponsor (CEO / CFO / VP Operations)</h1>
+<section class="slide"><h1>6 · What each leader gets</h1>
+<p><strong>Executive sponsor (COO / CFO / VP Operations)</strong></p>
 <ul>
 <li><strong>Protect the P&amp;L from unrecoverable storm costs.</strong> Regulators now ask whether you were <em>prepared</em>, not just whether costs were <em>incurred</em>.</li>
 <li><strong>Lower SAIDI on major-event days:</strong> about 3M customer-hours avoided per 2023-scale storm in the conservative case.</li>
-<li><strong>Defensible record.</strong> Every score, brief and work order traces back to its source data through Unity Catalog lineage, which is the evidence a prudence review asks for.</li>
+<li><strong>Defensible record.</strong> Every score, brief and work order traces back to its source data and to the person who confirmed it.</li>
 </ul>
-<h1>7 · For the domain owner (Director, Distribution Operations / Vegetation / Asset Management)</h1>
+<p><strong>Domain owner (Director, Distribution Operations / Vegetation / Asset Management)</strong></p>
 <ul>
 <li><strong>A ranked list of what to do in the next 24 h</strong>, with a deadline on each action, not a weather map.</li>
 <li><strong>An outside-crew call in seconds:</strong> request by when, how many, or &quot;too late, move these local crews&quot;.</li>
-<li><strong>Vegetation budget aimed at risk:</strong> overdue trims on high-risk feeders surface first.</li>
-<li><strong>Self-serve answers</strong> with Genie, for example <em>&quot;Which depots are short of line crews tonight?&quot;</em></li>
+<li><strong>Vegetation budget aimed at risk</strong>, and self-serve answers with Genie (<em>&quot;Which depots are short of line crews tonight?&quot;</em>).</li>
 </ul>
 </section>
-<section class="slide"><h1>8 · Pilot (12 weeks, one winter in shadow mode)</h1>
+<section class="slide"><h1>7 · For the architect and data lead: what you would run</h1>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>How it is built</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Architecture</strong></td>
+<td>One Asset Bundle: serverless Lakeflow jobs and a declarative pipeline → Unity Catalog gold → ML + <code>ai_query</code> → Lakebase → Databricks App and Genie. No clusters or separate databases to run; one command redeploys.</td>
+</tr>
+<tr>
+<td><strong>Data quality</strong></td>
+<td>Expectations on every pipeline hop, Auto Loader schema rescue, the job fails if a brief is empty, deterministic synthetic loads, and a backtest gate before promoting <code>@champion</code>.</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>The AI reads and proposes only; writes need a named user&#39;s confirmation. The app&#39;s service principal has no DELETE; the training reset is a narrow function that refuses LIVE; a database constraint blocks double-booking crews. No secrets in code.</td>
+</tr>
+<tr>
+<td><strong>Governance</strong></td>
+<td>Governed tags (Domain, classification, medallion layer, Sensitivity), column comments, least-privilege grants, lineage from raw data to Lakebase, and a UC-registered model with an alias.</td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td>Bronze file contracts for the OMS, asset registry, GIS and crew roster: swap the source and nothing downstream changes. Work orders export to CSV today, with an EAM API (Maximo / SAP PM) next.</td>
+</tr>
+<tr>
+<td><strong>Run cost (measured)</strong></td>
+<td><strong>about 300 DBU/day: roughly US$40/day, or US$15k/yr, at list price</strong>: jobs, pipeline, app and LLM measured in <code>system.billing.usage</code>, plus Lakebase at 1 capacity unit (estimated). 85% of the DBUs are LLM forecast extraction every 6 h; re-reading only changed forecasts cuts that.</td>
+</tr>
+</tbody></table>
+</section>
+<section class="slide"><h1>8 · Pilot: 12 weeks, one winter, go/no-go at week 6</h1>
+<table>
+<thead>
+<tr>
+<th>Weeks</th>
+<th>What happens</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–2</td>
+<td>Connect OMS, asset registry and crew roster <strong>exports</strong> to the bronze contracts. Deploy in a Canadian region</td>
+<td>Your grid in the app</td>
+</tr>
+<tr>
+<td>3–6</td>
+<td>Retrain on 5 years of real outages and replay your own 2023 and 2025 storms</td>
+<td><strong>Go/no-go:</strong> beats your condition ranking on your storms</td>
+</tr>
+<tr>
+<td>7–12</td>
+<td>Shadow mode next to the storm desk, with training drills before winter</td>
+<td>The four KPIs below, measured live</td>
+</tr>
+</tbody></table>
 <table>
 <thead>
 <tr>
@@ -202,8 +260,8 @@ strong { color: #0B2A4A; }</style></head><body>
 <td>&lt; 6 h</td>
 </tr>
 <tr>
-<td>Share of very-high-risk assets patrolled or cleared before the hazard</td>
-<td>Work-order completion time vs hazard start</td>
+<td>Very-high-risk assets patrolled or cleared before the hazard</td>
+<td>Work-order time vs hazard start</td>
 <td>&gt; 60%</td>
 </tr>
 <tr>
@@ -217,12 +275,7 @@ strong { color: #0B2A4A; }</style></head><body>
 <td>−5%</td>
 </tr>
 </tbody></table>
-<p><strong>Next steps:</strong></p>
-<ul>
-<li>Connect LGC&#39;s outage system, asset registry and GIS in place of the synthetic sources. The bronze contracts stay the same.</li>
-<li>Calibrate on 5 years of real outages.</li>
-<li>Add Environment Canada&#39;s high-resolution forecast grids (HRDPS) for denser freezing-rain coverage.</li>
-</ul>
+<p><strong>The ask:</strong> agree on the two storms to replay and name a data owner on your side.</p>
 </section>
 <section class="slide"><h1>Appendix · Architecture</h1>
 <pre><code>Public data (real): ECCC hourly obs, forecasts, alerts · NRCan wildfire hotspots · Water Survey gauges · NRCan grid geometry

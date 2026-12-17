@@ -1,0 +1,19 @@
+# Measured DBUs for this build (system.billing.usage), last 7 days
+# MODEL_SERVING under the refresh job = ai_query forecast extraction + briefs (4 runs/day)
+# Not included: Lakebase instance grid-assurance-lb (CU_1, always on; not attributable by instance in billing metadata)
+
+usage_date | billing_origin_product | resource | dbu
+2026-12-14 | APPS | lgc-grid-assurance | 2.00
+2026-12-14 | DLT | lakeflow pipeline | 5.91
+2026-12-14 | JOBS | grid-assurance-02-setup-synthetic-utility | 1.09
+2026-12-14 | JOBS | grid-assurance-03-refresh-score-brief | 8.78
+2026-12-14 | JOBS | grid-assurance-01-backfill-public-data | 0.07
+2026-12-14 | MODEL_SERVING | grid-assurance-03-refresh-score-brief | 202.86
+2026-12-15 | APPS | lgc-grid-assurance | 12.00
+2026-12-15 | DLT | lakeflow pipeline | 1.18
+2026-12-15 | JOBS | grid-assurance-03-refresh-score-brief | 6.90
+2026-12-15 | MODEL_SERVING | grid-assurance-03-refresh-score-brief | 288.62
+2026-12-16 | APPS | lgc-grid-assurance | 8.00
+2026-12-16 | DLT | lakeflow pipeline | 1.66
+2026-12-16 | JOBS | grid-assurance-03-refresh-score-brief | 5.07
+2026-12-16 | MODEL_SERVING | grid-assurance-03-refresh-score-brief | 235.21
